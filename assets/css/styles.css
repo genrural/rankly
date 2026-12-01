@@ -1968,3 +1968,59 @@ body.cc-open .mobile-cta { display: none; }
 .gcard__price { text-align: right; padding: 8px 12px; border-radius: 10px; background: rgba(12, 12, 15, .82); backdrop-filter: blur(4px); }
 .gcard__price b { font-family: var(--f-display); font-style: italic; font-size: 1.7rem; color: #fff; line-height: 1; }
 @media (max-width: 900px) { .gift__inner { grid-template-columns: 1fr; gap: 36px; } .gcard { margin: 0 auto; transform: none; } }
+
+/* Reserva en 3 pasos (Rally Experience) */
+.book { padding: 26px; }
+.book__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+.book__head .book__title { margin: 4px 0 0; }
+.book__from { text-align: right; line-height: 1.1; }
+.book__from b { display: block; font-family: var(--f-display); font-style: italic; font-size: 1.8rem; color: #fff; }
+.book__from small { color: var(--muted); font-size: .78rem; }
+.book__seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; gap: 4px; border-radius: 12px; background: #0d0d11; border: 1px solid var(--line-2); margin-bottom: 20px; }
+.book__seg label { position: relative; }
+.book__seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.book__seg span { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 10px; border-radius: 9px; font-weight: 700; font-size: .92rem; color: var(--muted); transition: background .2s, color .2s; }
+.book__seg svg { width: 17px; height: 17px; }
+.book__seg input:checked + span { background: var(--pink); color: #000; }
+.book__seg input:focus-visible + span { outline: 2px solid var(--pink); outline-offset: 2px; }
+.book__step { padding: 0 0 18px; }
+.book__step + .book__step { padding-top: 18px; border-top: 1px solid var(--line); }
+.book__lbl { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-family: var(--f-display); font-style: italic; text-transform: uppercase; font-weight: 800; color: #fff; font-size: .95rem; letter-spacing: .02em; }
+.book__n { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--pink-soft); color: var(--pink); font-size: .8rem; font-style: normal; }
+.book__slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; }
+.slot { position: relative; }
+.slot input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.slot__box { display: grid; justify-items: center; gap: 2px; padding: 14px 8px 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--ink-2); text-align: center; transition: border-color .2s, background .2s, transform .15s; }
+.slot__day { font-size: .74rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+.slot__num { font-family: var(--f-display); font-style: italic; font-size: 2rem; line-height: 1; color: #fff; }
+.slot__month { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.slot__turn { margin-top: 6px; padding: 3px 10px; border-radius: 100px; background: rgba(255, 255, 255, .06); font-size: .82rem; font-weight: 700; color: #fff; }
+.slot__state { margin-top: 4px; font-size: .7rem; color: var(--muted); }
+.slot:hover .slot__box { border-color: rgba(255, 102, 196, .6); }
+.slot input:checked + .slot__box { border-color: var(--pink); background: var(--pink-soft); box-shadow: inset 0 0 0 1px var(--pink); }
+.slot input:checked + .slot__box .slot__turn { background: var(--pink); color: #000; }
+.slot input:focus-visible + .slot__box { outline: 2px solid var(--pink); outline-offset: 2px; }
+.slot.is-full .slot__box { opacity: .45; cursor: not-allowed; }
+.book__giftinfo { display: flex; gap: 10px; margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: var(--pink-soft); color: #fff; font-size: .9rem; }
+.book__giftinfo svg { width: 20px; height: 20px; color: var(--pink); flex: none; margin-top: 1px; }
+.book__sum { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; margin-bottom: 14px; border-radius: 12px; background: #0d0d11; border: 1px solid var(--line-2); }
+.book__sum small { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 2px; }
+.book__sum div b { color: #fff; font-size: .95rem; }
+.book__sum-price { font-family: var(--f-display); font-style: italic; font-size: 1.6rem; color: #fff; white-space: nowrap; }
+.book__cta { margin-top: 14px; }
+.book__cta svg { width: 18px; height: 18px; }
+.book__trust { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin: 12px 0 0; padding: 0; font-size: .78rem; color: var(--muted); }
+.book__trust li { display: flex; align-items: center; gap: 6px; }
+.book__trust svg { width: 14px; height: 14px; color: var(--pink); }
+.book-info { padding: 26px; border-radius: 18px; background: var(--ink-2); border: 1px solid var(--line); }
+.book-info__list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; }
+.book-info__list li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.book-info__list li:last-child { border-bottom: 0; }
+.book-info__list .ic { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--pink-soft); color: var(--pink); }
+.book-info__list .ic svg { width: 22px; height: 22px; }
+.book-info__list b { display: block; color: #fff; margin-bottom: 2px; }
+.book-info__list span { color: var(--muted); font-size: .92rem; }
+.book-info .dates__note { margin-top: 8px; }
+.book-info__wa { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--pink); font-weight: 600; }
+.book-info__wa svg { width: 18px; height: 18px; }
+@media (max-width: 520px) { .book { padding: 18px 16px; } .book-info { padding: 20px 16px; } .book__from b { font-size: 1.5rem; } .slot__box { padding: 12px 4px 10px; } .slot__num { font-size: 1.7rem; } .slot__turn { padding: 3px 8px; font-size: .76rem; } .slot__state { font-size: .64rem; } }

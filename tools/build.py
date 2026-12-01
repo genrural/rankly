@@ -1579,40 +1579,79 @@ def gift_block(slug):
 </section>"""
 
 
+def book_info(slug):
+    """Columna izquierda de la reserva: lo esencial del curso antes de pagar (sin repetir la lista de fechas)."""
+    items = [("clock", "4 horas de conducción", "2 h de ejercicios en 4 zonas y 2 h de circuito completo."),
+             ("pin", "Circuito El Hito (Cuenca)", "A 1 hora de Madrid. Te enviamos el horario exacto al confirmar."),
+             ("car", "4 coches de rally", "2 de tracción delantera y 2 de propulsión trasera, con monitor en pista."),
+             ("users", "Grupos reducidos", "Máximo 16 participantes por turno. Si un turno no se completa, te reubicamos en otro."),
+             ("shield", "Seguro incluido", "Seguro de responsabilidad civil del día. Solo necesitas carnet de conducir.")]
+    li = "".join(f'<li><span class="ic">{I[ic]}</span><div><b>{t}</b><span>{d}</span></div></li>' for ic, t, d in items)
+    return f"""<div class="book-info reveal">
+        <span class="eyebrow">Antes de reservar</span>
+        <ul class="book-info__list">{li}</ul>
+        <p class="dates__note">{I["cal"]} <span>{WEATHER_NOTE}</span></p>
+        <a class="book-info__wa" data-wa="{escape(EVENTS[slug]['name'])}" data-loc="reserva" href="#">{I['wa']} ¿Dudas? Escríbenos por WhatsApp</a>
+      </div>"""
+
+
+def book_left(slug):
+    if slug == "ds-pilot-course":
+        return book_info(slug)
+    return f'<div>{dates_block(slug)}<p class="dates__note">{I["cal"]} <span>{WEATHER_NOTE}</span></p></div>'
+
+
 def buy_dialog(eds):
-    """Formulario único de reserva: datos + día + turno → lead en el CRM → enlace de pago general."""
+    """Formulario de reserva en 3 pasos: turno (o regalo con fecha abierta) → datos → resumen y pago."""
     data = {e["id"]: ed_public(e) for e in eds}
     ed_json = json.dumps(data, ensure_ascii=False).replace("</", "<" + chr(92) + "/")
     if not eds:
         return ""
-    days = list(dict.fromkeys(e["fecha"] for e in eds))
-    turns = list(dict.fromkeys(e.get("turno", "") for e in eds))
-    day_opts = "".join(f'<label class="pill"><input type="radio" name="dia" value="{d}" required{" checked" if i == 0 else ""}><span>{ed_date({"fecha": d})}</span></label>' for i, d in enumerate(days))
-    turn_opts = "".join(f'<label class="pill"><input type="radio" name="turno_pref" value="{t}" required{" checked" if i == 0 else ""}><span>Turno de {t.lower()}</span></label>' for i, t in enumerate(turns))
+    ev = EVENTS[eds[0]["experiencia"]]
     price = money_eur(eds[0].get("precio"))
+    dias_c = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]
+
+    def slot(e):
+        y, m, d = map(int, e["fecha"].split("-"))
+        full = e.get("estado") == "Completa"
+        return (f'<label class="slot{" is-full" if full else ""}"><input type="radio" name="ed" value="{e["id"]}"{" disabled" if full else ""}>'
+                f'<span class="slot__box"><span class="slot__day">{dias_c[date(y, m, d).weekday()]}</span><b class="slot__num">{d}</b>'
+                f'<span class="slot__month">{MESES[m - 1][:3]}</span><span class="slot__turn">{escape(e.get("turno", ""))}</span>'
+                f'<small class="slot__state" data-slot-state>{"Completo" if full else "Plazas limitadas"}</small></span></label>')
+    slots = "".join(slot(e) for e in eds)
     return f"""<div class="book reveal" id="reservar" data-book>
   <form class="book__form" data-checkout novalidate>
-    <span class="eyebrow">Reserva tu plaza</span>
-    <h3 class="book__title">{escape(EVENTS[eds[0]["experiencia"]]["name"])} · {price}</h3>
-    <div class="form-grid">
-      <fieldset class="book__modes full">{legend("¿Qué quieres hacer?")}
-        <label class="book__mode"><input type="radio" name="modo" value="turno" checked><span><b>{I['cal']} Reservar un turno</b><small>Eliges día y turno ahora</small></span></label>
-        <label class="book__mode book__mode--gift"><input type="radio" name="modo" value="regalo"><span><b>{I['gift']} Regalar · fecha abierta</b><small>Quien lo recibe elige la fecha</small></span></label>
-      </fieldset>
-      <div class="field full"><label for="buy-n"><span data-name-label>Nombre y apellidos de quien conduce</span> <span class="req">*</span></label><input class="input" id="buy-n" name="nombre" autocomplete="name" required></div>
-      <div class="field"><label for="buy-t">Teléfono <span class="req">*</span></label>{tel_input("buy-t")}</div>
-      <div class="field"><label for="buy-e">Email <span class="req">*</span></label><input class="input" id="buy-e" name="email" type="email" autocomplete="email" required placeholder="tu@email.com"></div>
-      <div class="field full" data-mode-regalo hidden><label for="buy-para">¿Para quién es el regalo? <span class="muted">(opcional)</span></label><input class="input" id="buy-para" name="para" autocomplete="off" placeholder="Nombre de quien va a conducir"></div>
-      <fieldset class="pills full" data-mode-turno>{legend("Día que prefieres")}{day_opts}</fieldset>
-      <fieldset class="pills full" data-mode-turno>{legend("Turno que prefieres")}{turn_opts}</fieldset>
-      <p class="book__avail full" data-book-avail aria-live="polite"></p>
-      <label class="check full" data-mode-turno><input type="checkbox" name="regalo" value="sí"> <span>Es un regalo para esta fecha</span></label>
-      {consent()}
+    <div class="book__head"><div><span class="eyebrow">Reserva tu plaza</span><h3 class="book__title">{escape(ev["name"])}</h3></div>
+      <div class="book__from"><b>{price}</b><small>por persona</small></div></div>
+    <div class="book__seg" role="radiogroup" aria-label="Tipo de reserva">
+      <label><input type="radio" name="modo" value="turno" checked><span>{I['cal']} Reservar turno</span></label>
+      <label><input type="radio" name="modo" value="regalo"><span>{I['gift']} Regalar</span></label>
     </div>
-    <p class="book__note" data-mode-turno>{I["users"]} <span>Grupos reducidos. Si el turno que eliges no se completa, te reubicaremos en otro turno y te avisaremos con antelación.</span></p>
-    <div class="buy__total"><span>Total</span><b data-buy-price>{price}</b></div>
-    <button class="btn btn--block" type="submit">{I['ticket']} <span data-buy-cta>Reservar y pagar {price}</span></button>
-    <p class="buy__note">🔒 Pago online seguro. Recibes la confirmación por email.</p>
+    <div class="book__step" data-mode-turno>
+      <p class="book__lbl"><span class="book__n">1</span> Elige tu turno</p>
+      <div class="book__slots" role="radiogroup" aria-label="Turnos disponibles">{slots}</div>
+    </div>
+    <div class="book__step" data-mode-regalo hidden>
+      <p class="book__lbl"><span class="book__n">1</span> Regalo con fecha abierta</p>
+      <p class="book__giftinfo">{I['gift']} <span>Pagas ahora y <b>quien lo recibe elige día y turno</b> entre las fechas disponibles. Te escribimos para dejarlo a su nombre.</span></p>
+      <div class="field"><label for="buy-para">¿Para quién es? <span class="muted">(opcional)</span></label><input class="input" id="buy-para" name="para" autocomplete="off" placeholder="Nombre de quien va a conducir"></div>
+    </div>
+    <div class="book__step">
+      <p class="book__lbl"><span class="book__n">2</span> <span data-step-data>Tus datos</span></p>
+      <div class="form-grid">
+        <div class="field full"><label for="buy-n"><span data-name-label>Nombre y apellidos de quien conduce</span> <span class="req">*</span></label><input class="input" id="buy-n" name="nombre" autocomplete="name" required></div>
+        <div class="field"><label for="buy-t">Teléfono <span class="req">*</span></label>{tel_input("buy-t")}</div>
+        <div class="field"><label for="buy-e">Email <span class="req">*</span></label><input class="input" id="buy-e" name="email" type="email" autocomplete="email" required placeholder="tu@email.com"></div>
+        <label class="check full" data-mode-turno><input type="checkbox" name="regalo" value="sí"> <span>Es un regalo para este turno</span></label>
+      </div>
+    </div>
+    <div class="book__step">
+      <p class="book__lbl"><span class="book__n">3</span> Confirma y paga</p>
+      <div class="book__sum"><div><small>Tu reserva</small><b data-book-avail aria-live="polite"></b></div><b class="book__sum-price" data-buy-price>{price}</b></div>
+      <div class="form-grid">{consent()}</div>
+      <button class="btn btn--block book__cta" type="submit">{I['shield']} <span data-buy-cta>Reservar y pagar {price}</span></button>
+      <ul class="book__trust"><li>{I['shield']} Pago seguro con Stripe</li><li>{I['mail']} Confirmación por email</li><li>{I['users']} Grupos reducidos</li></ul>
+    </div>
     <div class="form-msg" role="alert"></div>
   </form>
 </div>
@@ -1807,10 +1846,9 @@ def event_page(slug):
     others = "".join(event_card(s, x) for s, x in pub_events().items() if s != slug)
     html += f"""<section class="section" id="fechas">
   <div class="container">
-    {section_head("Fechas y plazas", "Elige día <span class='outline'>y turno</span>", "Deja tus datos, elige día y turno y paga en un minuto.")}
+    {section_head("Fechas y plazas", "Elige día <span class='outline'>y turno</span>", "Elige turno o regálalo con fecha abierta, deja tus datos y paga en un minuto.")}
     <div class="book-wrap">
-      <div>{dates_block(slug)}
-        <p class="dates__note">{I["cal"]} <span>{WEATHER_NOTE}</span></p></div>
+      {book_left(slug)}
       {buy_dialog(eds)}
     </div>
   </div>

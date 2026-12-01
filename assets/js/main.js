@@ -342,7 +342,7 @@
     return u;
   };
   if (buy) {
-    // Reserva de experiencias: un solo formulario (datos + día + turno) → lead en el CRM → enlace de pago general
+    // Reserva de experiencias en 3 pasos (turno o regalo → datos → pago) → lead en el CRM → enlace de pago general
     var bForm = $("form", buy), bMsg = $(".form-msg", buy), avail = $("[data-book-avail]", buy), bBtn = $('button[type="submit"]', buy);
     var isGift = function () { var m = $("input[name=modo]:checked", bForm); return !!m && m.value === "regalo"; };
     // Regalo con fecha abierta: misma experiencia y precio, sin día ni turno (lo elige quien lo recibe)
@@ -352,10 +352,8 @@
     };
     var picked = function () {
       if (isGift()) return giftEd();
-      var d = $("input[name=dia]:checked", bForm), t = $("input[name=turno_pref]:checked", bForm);
-      if (!d || !t) return null;
-      var id = Object.keys(edData).filter(function (k) { return edData[k].fecha === d.value && edData[k].turno === t.value; })[0];
-      return id ? edData[id] : null;
+      var i = $("input[name=ed]:checked", bForm);
+      return i && edData[i.value] ? edData[i.value] : null;
     };
     var refresh = function () {
       var gift = isGift();
@@ -365,34 +363,23 @@
       var nl = $("[data-name-label]", bForm); if (nl) nl.textContent = gift ? "Tu nombre (quien regala)" : "Nombre y apellidos de quien conduce";
       var cta = $("[data-buy-cta]", bForm), price = $("[data-buy-price]", bForm);
       if (cta && price) cta.textContent = (gift ? "Regalar y pagar " : "Reservar y pagar ") + price.textContent;
-      if (!gift) {
-        // Solo se pueden elegir los turnos que existen ese día (p. ej. el domingo no hay turno de tarde)
-        var d = $("input[name=dia]:checked", bForm);
-        var turns = $$("input[name=turno_pref]", bForm), ok = null;
-        turns.forEach(function (t) {
-          var exists = !!d && Object.keys(edData).some(function (k) { return edData[k].fecha === d.value && edData[k].turno === t.value; });
-          t.disabled = !exists; t.closest(".pill").classList.toggle("is-off", !exists);
-          if (exists && !ok) ok = t;
-        });
-        var cur = $("input[name=turno_pref]:checked", bForm);
-        if ((!cur || cur.disabled) && ok) ok.checked = true;
-      }
-      if (gift) {
-        $$("[data-ed]").forEach(function (r) { r.classList.remove("is-picked"); });
-        avail.className = "book__avail full is-gift";
-        avail.textContent = "Fecha abierta: quien lo recibe elige día y turno entre las fechas disponibles.";
-        bBtn.disabled = false;
-        return;
-      }
+      // Turnos completos: no se pueden elegir
+      $$("input[name=ed]", bForm).forEach(function (i) {
+        var e = edData[i.value], full = !!e && (e.estado === "Completa" || e.libres === 0);
+        i.disabled = full;
+        var sl = i.closest(".slot"); if (sl) { sl.classList.toggle("is-full", full); var st = $("[data-slot-state]", sl); if (st) st.textContent = full ? "Completo" : "Plazas limitadas"; }
+      });
+      var cur = $("input[name=ed]:checked", bForm);
+      if (cur && cur.disabled) { cur.checked = false; cur = null; }
+      if (!cur && !gift) { var first = $("input[name=ed]:not(:disabled)", bForm); if (first) first.checked = true; }
       var e = picked();
-      $$("[data-ed]").forEach(function (r) { r.classList.toggle("is-picked", !!e && r.getAttribute("data-ed") === e.id); });
-      if (!e) { avail.textContent = "No hay turno ese día a esa hora: elige otra combinación."; bBtn.disabled = true; return; }
-      var full = e.estado === "Completa" || e.libres === 0;
-      avail.className = "book__avail full" + (full ? " is-full" : "");
-      avail.textContent = full ? "Ese turno está completo: elige otro." : e.etiqueta;
-      bBtn.disabled = full;
+      $$("[data-ed]").forEach(function (r) { r.classList.toggle("is-picked", !gift && !!e && r.getAttribute("data-ed") === e.id); });
+      if (gift) { avail.textContent = "Regalo · fecha abierta"; bBtn.disabled = false; return; }
+      if (!e) { avail.textContent = "Todos los turnos están completos"; bBtn.disabled = true; return; }
+      avail.textContent = e.etiqueta.charAt(0).toUpperCase() + e.etiqueta.slice(1);
+      bBtn.disabled = false;
     };
-    $$("input[name=dia], input[name=turno_pref], input[name=modo]", bForm).forEach(function (i) { i.addEventListener("change", refresh); });
+    $$("input[name=ed], input[name=modo]", bForm).forEach(function (i) { i.addEventListener("change", refresh); });
     var setGift = function (on) {
       $$("input[name=modo]", bForm).forEach(function (m) { m.checked = (m.value === "regalo") === on; });
       refresh();
@@ -410,8 +397,7 @@
     var pick = function (id) {
       var e = edData[id]; if (!e) return;
       $$("input[name=modo]", bForm).forEach(function (m) { m.checked = m.value === "turno"; });
-      $$("input[name=dia]", bForm).forEach(function (i) { i.checked = i.value === e.fecha; });
-      $$("input[name=turno_pref]", bForm).forEach(function (i) { i.checked = i.value === e.turno; });
+      $$("input[name=ed]", bForm).forEach(function (i) { i.checked = i.value === e.id; });
       refresh();
       buy.scrollIntoView({ behavior: "smooth", block: "start" });
       var n = $("input[name=nombre]", bForm); if (n) setTimeout(function () { n.focus({ preventScroll: true }); }, 400);
@@ -429,7 +415,7 @@
       bBtn.classList.add("is-loading"); bBtn.disabled = true;
       var data = formToObject(bForm);
       var gift = isGift();
-      delete data.dia; delete data.turno_pref; delete data.modo;
+      delete data.dia; delete data.turno_pref; delete data.modo; delete data.ed;
       data.id = newId();
       data.formulario = cur.experiencia; data.servicio = cur.nombre; data.edicion = cur.id; data.fecha_elegida = cur.etiqueta; data.plazas = "1";
       if (gift) { data.regalo = "sí"; data.etiquetas = "regalo"; }
