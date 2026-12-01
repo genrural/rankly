@@ -5,7 +5,7 @@
   "email": "info@deyscom.com",
   "aviso_superior": {
     "activo": true,
-    "texto": "Rally Experience · 23 y 24 de enero · ¡También para regalar!",
+    "texto": "Rally Experience · 23 y 24 de enero · También para regalar",
     "enlace": "ds-pilot-course.html"
   },
   "sheets_endpoint": "/api/index.php",

@@ -380,7 +380,7 @@
       if (gift) {
         $$("[data-ed]").forEach(function (r) { r.classList.remove("is-picked"); });
         avail.className = "book__avail full is-gift";
-        avail.textContent = "🎁 Fecha abierta: quien lo recibe elige día y turno entre las fechas disponibles.";
+        avail.textContent = "Fecha abierta: quien lo recibe elige día y turno entre las fechas disponibles.";
         bBtn.disabled = false;
         return;
       }

@@ -30,7 +30,7 @@ ITALIC = 'font-style="italic" '
 # Valores por defecto de content/ajustes.json (se editan desde el panel /admin)
 AJUSTES = {
     "telefono": PHONE, "telefono_visible": PHONE_TXT, "whatsapp": "34615972233", "email": EMAIL,
-    "aviso_superior": {"activo": True, "texto": "Rally Experience · 23 y 24 de enero · ¡También para regalar!", "enlace": "experiencias.html"},
+    "aviso_superior": {"activo": True, "texto": "Rally Experience · 23 y 24 de enero · También para regalar", "enlace": "experiencias.html"},
     "pago_rally_experience": "https://buy.stripe.com/9B63co7Tp3AjbJCbd11RC01",
     "juego": {"activo": True, "premio": "un pack de productos de limpieza para tu coche", "fin": "2026-12-31"},
     "sheets_endpoint": "/api/index.php", "google_review": "", "ga4_id": "", "gtm_id": "", "search_console": "",
@@ -97,6 +97,7 @@ I = {
     "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>',
     "pin": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
     "clock": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+    "gift": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>',
     "check": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
     "flag": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 22V4m0 0h14l-2 4 2 4H4"/></svg>',
     "helmet": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 15a9 9 0 0 1 18-2v4a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3z"/><path d="M12 11h9"/></svg>',
@@ -1471,7 +1472,7 @@ EVENTS = {
         hero="peugeot-206-deyscom-horquilla-tramo-rally", card="peugeot-206-deyscom-curva-tramo-rally-paisaje", intro_img="bmw-e36-rally-tierra-contraluz-deyscom",
         lines=["Aprende", "<span class='pink'>a pilotar</span>", "<span class='outline'>en tierra</span>"],
         lead="¡Siente la emoción de conducir un auténtico coche de rally! 4 horas de adrenalina sobre tierra con dos coches de tracción delantera y dos de propulsión trasera, con instructores especializados.",
-        chips=["23 y 24 de enero", "4 horas · 3 turnos", "299 €", "🎁 También para regalar"],
+        chips=["23 y 24 de enero", "4 horas · 3 turnos", "299 €", "También para regalar"],
         keywords="curso de pilotaje, curso conducción rally, curso conducción tierra, curso pilotaje Cuenca, curso de derrape, conducir coche de rally",
         partner=None, organizers=["Deyscom Motorsport"], poster=None, teams=False, race=True, intro="", ejercicios=[], incluye=[],
         team_size=4, team_note="cada uno con su color y su instructor", duration="PT4H", staff="Instructor cualificado por grupo",
@@ -1550,22 +1551,29 @@ def dates_block(slug=None, show_name=False):
 
 
 def gift_block(slug):
-    """Bloque destacado: regalar la experiencia con fecha abierta."""
+    """Bloque destacado: regalar la experiencia con fecha abierta (tarjeta regalo + cómo funciona)."""
     if slug != "ds-pilot-course":
         return ""
-    pts = [("Fecha abierta", "Quien lo recibe elige día y turno cuando quiera, entre las fechas que publiquemos."),
-           ("Mismo precio", "299 € por persona, con pago online seguro en un minuto."),
-           ("A su nombre", "Te escribimos para dejar el regalo preparado a nombre de quien va a conducir.")]
-    li = "".join(f'<li><span class="ic">{I["check"]}</span><div><b>{t}</b><span>{d}</span></div></li>' for t, d in pts)
+    steps = [("Elige «Regalar» al reservar", "En el formulario de reserva marca «Regalar · fecha abierta» y paga online en un minuto."),
+             ("Lo dejamos a su nombre", "Te escribimos para preparar el regalo a nombre de la persona que va a conducir."),
+             ("Elige día y turno", "Quien lo recibe escoge la fecha que mejor le venga entre las ediciones que publiquemos.")]
+    ol = "".join(f'<li><span class="gift__n">{i + 1:02d}</span><div><b>{t}</b><p>{d}</p></div></li>' for i, (t, d) in enumerate(steps))
     return f"""<section class="section gift" id="regalo">
   <div class="container gift__inner">
-    <div class="gift__icon" aria-hidden="true">🎁</div>
-    <div class="reveal">
-      <span class="eyebrow">Tarjeta regalo · para cualquier fecha</span>
-      <h2>Regala la Rally Experience <span class="pink">con fecha abierta</span></h2>
-      <p class="lead">¿Buscas un regalo para alguien que vive el motor? Regálale 4 horas pilotando coches de rally sobre tierra. No hace falta que elijas fecha: <strong>la persona que lo recibe escoge el día y el turno que mejor le venga</strong>.</p>
-      <ul class="feat-list">{li}</ul>
-      <div class="btn-row mt-2"><a class="btn" href="ds-pilot-course.html#regalar">🎁 Regalar ahora · 299 €</a><a class="btn btn--wa" data-wa="un regalo de la Rally Experience" data-loc="regalo" href="#">{I['wa']} Preguntar por WhatsApp</a></div>
+    <div class="gift__copy reveal">
+      <span class="eyebrow">Tarjeta regalo</span>
+      <h2>Regala la Rally Experience <span class="outline">con fecha abierta</span></h2>
+      <p class="lead">Un regalo para quien vive el motor: 4 horas al volante de coches de rally sobre tierra, con monitor y en el Circuito El Hito. Sin preocuparte por el calendario.</p>
+      <ol class="gift__steps">{ol}</ol>
+      <div class="btn-row mt-2"><a class="btn" href="ds-pilot-course.html#regalar">{I['gift']} Regalar la experiencia</a><a class="btn btn--ghost" data-wa="un regalo de la Rally Experience" data-loc="regalo" href="#">{I['wa']} Consultar por WhatsApp</a></div>
+    </div>
+    <div class="gift__visual reveal" data-delay="1" aria-hidden="true">
+      <div class="gcard">
+        <div class="gcard__top">{logo_svg("gcard__logo", label=False)}<span class="gcard__tag">Tarjeta regalo</span></div>
+        <div class="gcard__mid"><span class="gcard__kicker">Experiencia de conducción</span><b class="gcard__title">Rally <span>Experience</span></b>
+          <span class="gcard__sub">4 horas sobre tierra · Circuito El Hito</span></div>
+        <div class="gcard__bot"><div><small>Para</small><span class="gcard__line"></span></div><div class="gcard__price"><small>Fecha abierta</small><b>299 €</b></div></div>
+      </div>
     </div>
   </div>
 </section>"""
@@ -1589,7 +1597,7 @@ def buy_dialog(eds):
     <div class="form-grid">
       <fieldset class="book__modes full">{legend("¿Qué quieres hacer?")}
         <label class="book__mode"><input type="radio" name="modo" value="turno" checked><span><b>{I['cal']} Reservar un turno</b><small>Eliges día y turno ahora</small></span></label>
-        <label class="book__mode book__mode--gift"><input type="radio" name="modo" value="regalo"><span><b>🎁 Regalar · fecha abierta</b><small>Quien lo recibe elige la fecha</small></span></label>
+        <label class="book__mode book__mode--gift"><input type="radio" name="modo" value="regalo"><span><b>{I['gift']} Regalar · fecha abierta</b><small>Quien lo recibe elige la fecha</small></span></label>
       </fieldset>
       <div class="field full"><label for="buy-n"><span data-name-label>Nombre y apellidos de quien conduce</span> <span class="req">*</span></label><input class="input" id="buy-n" name="nombre" autocomplete="name" required></div>
       <div class="field"><label for="buy-t">Teléfono <span class="req">*</span></label>{tel_input("buy-t")}</div>
@@ -1598,7 +1606,7 @@ def buy_dialog(eds):
       <fieldset class="pills full" data-mode-turno>{legend("Día que prefieres")}{day_opts}</fieldset>
       <fieldset class="pills full" data-mode-turno>{legend("Turno que prefieres")}{turn_opts}</fieldset>
       <p class="book__avail full" data-book-avail aria-live="polite"></p>
-      <label class="check full" data-mode-turno><input type="checkbox" name="regalo" value="sí"> <span>Es un regalo para esta fecha 🎁</span></label>
+      <label class="check full" data-mode-turno><input type="checkbox" name="regalo" value="sí"> <span>Es un regalo para esta fecha</span></label>
       {consent()}
     </div>
     <p class="book__note" data-mode-turno>{I["users"]} <span>Grupos reducidos. Si el turno que eliges no se completa, te reubicaremos en otro turno y te avisaremos con antelación.</span></p>
@@ -1926,7 +1934,7 @@ def experiencias():
   </div>
 </section>
 {related_section("experiencias")}
-{mega_cta("Regala <span class='outline'>adrenalina</span>", "Una jornada de rally en tierra es el regalo perfecto para cualquier apasionado del motor.", "regalar una experiencia de rally", ("🎁 Regalar con fecha abierta", "ds-pilot-course.html#regalar"))}
+{mega_cta("Regala <span class='outline'>adrenalina</span>", "Una jornada de rally en tierra es el regalo perfecto para cualquier apasionado del motor.", "regalar una experiencia de rally", ("Regalar con fecha abierta", "ds-pilot-course.html#regalar"))}
 """
     return event_cta(html + footer(), eds)
 
@@ -1939,7 +1947,7 @@ def events_promo():
     mes = MESES[int(fechas[-1][5:7]) - 1] if fechas else ""
     when = (", ".join(days[:-1]) + " y " + days[-1] + f" de {mes}") if len(days) > 1 else (f"{days[0]} de {mes}" if days else "Próximas fechas")
     feats = [("cal", when, f"{len(eds)} turnos en el Circuito El Hito (Cuenca): " + ", ".join(f"{DIAS[date(*map(int, e['fecha'].split('-'))).weekday()]} por la {e.get('turno', '').lower()}" for e in eds) + "." if eds else "Circuito El Hito (Cuenca)."),
-             ("helmet", "🎁 Regálala con fecha abierta", "Quien la recibe elige día y turno cuando quiera."),
+             ("gift", "Regálala con fecha abierta", "Quien la recibe elige día y turno cuando quiera."),
              ("car", "4 coches de rally", "Dos de tracción delantera y dos de propulsión trasera, preparados para competir."),
              ("ticket", "299 € por persona", "Grupos reducidos. Si un turno no se completa, te reubicamos en otro.")]
     f = "".join(f'<li><span class="ic">{I[ic]}</span><div><b>{t}</b><span>{d}</span></div></li>' for ic, t, d in feats)
