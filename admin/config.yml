@@ -194,6 +194,14 @@
        "value": "bmw-clasicos-restomod-taller-deyscom"
       },
       {
+       "label": "BMW de Deyscom Motorsport rozando un cono en el II Slalom Ciudad del Automóvil de Leganés (slalom-leganes-2026-bmw-deyscom-cono)",
+       "value": "slalom-leganes-2026-bmw-deyscom-cono"
+      },
+      {
+       "label": "BMW de propulsión trasera de Deyscom Motorsport cruzado en el slalom de Leganés (slalom-leganes-2026-bmw-deyscom-derrape)",
+       "value": "slalom-leganes-2026-bmw-deyscom-derrape"
+      },
+      {
        "label": "Baquet Sparco con arneses y jaula de seguridad (baquet-sparco-arneses-jaula-competicion)",
        "value": "baquet-sparco-arneses-jaula-competicion"
       },
@@ -292,6 +300,10 @@
       {
        "label": "Equipo Deyscom en la asistencia del Peugeot 206 de rally (asistencia-deyscom-peugeot-206-rally)",
        "value": "asistencia-deyscom-peugeot-206-rally"
+      },
+      {
+       "label": "Equipo de Deyscom Motorsport con sus coches en el parque de asistencia del slalom de Leganés (slalom-leganes-2026-equipo-deyscom-motorsport)",
+       "value": "slalom-leganes-2026-equipo-deyscom-motorsport"
       },
       {
        "label": "Equipo de Deyscom Motorsport en el circuito (equipo-deyscom-motorsport-circuito)",
@@ -410,6 +422,10 @@
        "value": "nissan-patrol-restaurado-pintura-verde"
       },
       {
+       "label": "Parque de asistencia de Deyscom Motorsport con el BMW y el Peugeot 206 bajo las carpas de GT2i en el slalom de Leganés (slalom-leganes-2026-parque-asistencia-deyscom)",
+       "value": "slalom-leganes-2026-parque-asistencia-deyscom"
+      },
+      {
        "label": "Peugeot 206 1.6 XS de Deyscom Motorsport en acción en rally (peugeot-206-1-6-xs-rally-deyscom-motorsport)",
        "value": "peugeot-206-1-6-xs-rally-deyscom-motorsport"
       },
@@ -434,8 +450,16 @@
        "value": "peugeot-206-deyscom-rallye-asfalto-otono"
       },
       {
+       "label": "Peugeot 206 de Deyscom Motorsport entre conos en el II Slalom Ciudad del Automóvil de Leganés 2026 (slalom-leganes-2026-peugeot-206-deyscom-conos)",
+       "value": "slalom-leganes-2026-peugeot-206-deyscom-conos"
+      },
+      {
        "label": "Peugeot 206 de Deyscom Motorsport entre el polvo en un rally de tierra (peugeot-206-rally-polvo-contraluz-deyscom)",
        "value": "peugeot-206-rally-polvo-contraluz-deyscom"
+      },
+      {
+       "label": "Peugeot 206 de Deyscom Motorsport girando alrededor de un cono en el slalom de Leganés (slalom-leganes-2026-peugeot-206-giro-cono)",
+       "value": "slalom-leganes-2026-peugeot-206-giro-cono"
       },
       {
        "label": "Peugeot 206 de Deyscom Motorsport saliendo de una horquilla en un tramo de rally (peugeot-206-deyscom-horquilla-tramo-rally)",
@@ -480,6 +504,10 @@
       {
        "label": "Piezas pintadas en rosa en la cabina de pintura (piezas-pintadas-rosa-cabina-pintura)",
        "value": "piezas-pintadas-rosa-cabina-pintura"
+      },
+      {
+       "label": "Piloto de Deyscom Motorsport con casco naranja y arneses rosas dentro del BMW en el slalom de Leganés (slalom-leganes-2026-piloto-bmw-deyscom-baquet)",
+       "value": "slalom-leganes-2026-piloto-bmw-deyscom-baquet"
       },
       {
        "label": "Piloto y copiloto con casco dentro de un coche de rally (piloto-copiloto-rally-interior-coche-competicion)",
@@ -536,6 +564,10 @@
       {
        "label": "Trasera del Peugeot 206 de Deyscom Motorsport con dorsal y patrocinadores en un rallye (peugeot-206-deyscom-trasera-dorsal-rallye)",
        "value": "peugeot-206-deyscom-trasera-dorsal-rallye"
+      },
+      {
+       "label": "Trasera del Peugeot 206 de Deyscom Motorsport con los dorsales del slalom de Leganés (slalom-leganes-2026-peugeot-206-deyscom-trasera)",
+       "value": "slalom-leganes-2026-peugeot-206-deyscom-trasera"
       },
       {
        "label": "Trasera del Peugeot 206 de rally con la rotulación rosa de Deyscom Motorsport (peugeot-206-deyscom-rally-trasera-rotulacion)",
