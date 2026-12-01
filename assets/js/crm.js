@@ -732,7 +732,7 @@
     }).join("");
     $("#crm-sales-eds").innerHTML = future.length ? '<ul class="crm-bars">' + future.map(function (e) {
       var st = seats(e), pct = st.plazas ? st.ocupadas / st.plazas * 100 : 0;
-      return '<li><span class="crm-bars__lbl" title="' + esc(edTitle(e)) + '">' + esc((e.nombre || "").replace("Experiencia ", "") + " · " + (parseDate(e.fecha) ? parseDate(e.fecha).getDate() : "") + " dic · " + (e.turno || "")) +
+      return '<li><span class="crm-bars__lbl" title="' + esc(edTitle(e)) + '">' + esc((e.nombre || "").replace("Experiencia ", "") + " · " + (parseDate(e.fecha) ? parseDate(e.fecha).getDate() + " " + ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"][parseDate(e.fecha).getMonth()] : "") + " · " + (e.turno || "")) +
         '</span><span class="crm-bars__track"><i style="width:' + Math.max(2, pct) + '%"></i></span><b>' + st.ocupadas + "/" + (st.plazas || "∞") + "</b><small>" + Math.round(pct) + "%</small></li>";
     }).join("") + "</ul>" : '<p class="crm-empty">No hay fechas próximas.</p>';
     $("#crm-sales tbody").innerHTML = sales.map(function (v) {

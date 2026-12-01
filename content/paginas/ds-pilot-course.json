@@ -24,7 +24,7 @@
     }
   ],
   "incluye": [
-    "4 horas de práctica en el Circuito El Hito (Cuenca), turno de mañana o de tarde",
+    "4 horas de práctica en el Circuito El Hito (Cuenca): sábado por la mañana, sábado por la tarde o domingo por la mañana",
     "2 horas de ejercicios en 4 zonas + 2 horas de circuito completo",
     "4 coches de rally: 2 de tracción delantera y 2 de propulsión trasera",
     "Coches equipados para competir: arco de seguridad, arneses y extinción",
@@ -35,7 +35,7 @@
   "datos_clave": [
     {
       "dato": "Fechas",
-      "valor": "4, 5 y 6 de diciembre de 2026, turno de mañana o de tarde"
+      "valor": "23 y 24 de enero de 2027: sábado por la mañana, sábado por la tarde o domingo por la mañana"
     },
     {
       "dato": "Duración",
@@ -68,8 +68,8 @@
       "respuesta": "Las dos. Los dos primeros ejercicios se hacen con un coche de **tracción delantera** y los dos siguientes con uno de **propulsión trasera**, para que notes cómo cambia la forma de conducir. Si quieres saber más, lee [qué es un coche de rally](blog-coche-de-rally-que-es-y-categorias.html)."
     },
     {
-      "pregunta": "¿Es un buen regalo?",
-      "respuesta": "Sí: es uno de los regalos favoritos de quien disfruta del motor. Al reservar, pon los datos de la persona que va a conducir y escríbenos si quieres un **cheque regalo** para entregar."
+      "pregunta": "¿Se puede regalar la Rally Experience?",
+      "respuesta": "Sí, y **para cualquier fecha**. En el formulario de reserva elige **«Regalar · fecha abierta»**: pagas la plaza ahora y **la persona que lo recibe elige el día y el turno** que mejor le venga entre las fechas que publiquemos. Es uno de los regalos favoritos de quien disfruta del motor: cumpleaños, Reyes, aniversarios o despedidas."
     }
   ],
   "faq": [
@@ -78,8 +78,12 @@
       "respuesta": "No. Solo carnet de conducir en vigor. No hay parte teórica: el monitor te explica cada ejercicio en pista y te va corrigiendo, adaptándose a tu nivel."
     },
     {
+      "pregunta": "¿Puedo regalar el curso sin elegir fecha?",
+      "respuesta": "Sí. Elige «Regalar · fecha abierta» al reservar: pagas ahora y quien lo recibe escoge el día y el turno que quiera entre las fechas disponibles. El precio es el mismo, 299 €."
+    },
+    {
       "pregunta": "¿Cuánto dura?",
-      "respuesta": "4 horas de práctica, en turno de mañana o de tarde. Las dos primeras, ejercicios por zonas; las dos últimas, circuito completo. Al confirmar tu plaza te enviamos el horario exacto."
+      "respuesta": "4 horas de práctica. Hay tres turnos: sábado 23 de enero por la mañana y por la tarde, y domingo 24 por la mañana. Las dos primeras, ejercicios por zonas; las dos últimas, circuito completo. Al confirmar tu plaza te enviamos el horario exacto."
     },
     {
       "pregunta": "¿Y si hace mal tiempo?",

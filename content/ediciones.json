@@ -1,108 +1,69 @@
 {
-  "ediciones": [
-    {
-      "id": "eurocem-2026-12-04-manana",
-      "experiencia": "experiencia-rally-eurocem",
-      "fecha": "2026-12-04",
-      "turno": "Mañana",
-      "horario": "",
-      "lugar": "Circuito El Hito (Cuenca)",
-      "plazas": 20,
-      "precio": 299,
-      "stripe": "",
-      "estado": "Abierta",
-      "visible": false
-    },
-    {
-      "id": "eurocem-2026-12-04-tarde",
-      "experiencia": "experiencia-rally-eurocem",
-      "fecha": "2026-12-04",
-      "turno": "Tarde",
-      "horario": "",
-      "lugar": "Circuito El Hito (Cuenca)",
-      "plazas": 20,
-      "precio": 299,
-      "stripe": "",
-      "estado": "Abierta",
-      "visible": false
-    },
-    {
-      "id": "dspilot-2026-12-04-manana",
-      "experiencia": "ds-pilot-course",
-      "fecha": "2026-12-04",
-      "turno": "Mañana",
-      "horario": "",
-      "lugar": "Circuito El Hito (Cuenca)",
-      "plazas": 16,
-      "precio": 299,
-      "stripe": "",
-      "estado": "Abierta",
-      "visible": true
-    },
-    {
-      "id": "dspilot-2026-12-04-tarde",
-      "experiencia": "ds-pilot-course",
-      "fecha": "2026-12-04",
-      "turno": "Tarde",
-      "horario": "",
-      "lugar": "Circuito El Hito (Cuenca)",
-      "plazas": 16,
-      "precio": 299,
-      "stripe": "",
-      "estado": "Abierta",
-      "visible": true
-    },
-    {
-      "id": "dspilot-2026-12-05-manana",
-      "experiencia": "ds-pilot-course",
-      "fecha": "2026-12-05",
-      "turno": "Mañana",
-      "horario": "",
-      "lugar": "Circuito El Hito (Cuenca)",
-      "plazas": 16,
-      "precio": 299,
-      "stripe": "",
-      "estado": "Abierta",
-      "visible": true
-    },
-    {
-      "id": "dspilot-2026-12-05-tarde",
-      "experiencia": "ds-pilot-course",
-      "fecha": "2026-12-05",
-      "turno": "Tarde",
-      "horario": "",
-      "lugar": "Circuito El Hito (Cuenca)",
-      "plazas": 16,
-      "precio": 299,
-      "stripe": "",
-      "estado": "Abierta",
-      "visible": true
-    },
-    {
-      "id": "dspilot-2026-12-06-manana",
-      "experiencia": "ds-pilot-course",
-      "fecha": "2026-12-06",
-      "turno": "Mañana",
-      "horario": "",
-      "lugar": "Circuito El Hito (Cuenca)",
-      "plazas": 16,
-      "precio": 299,
-      "stripe": "",
-      "estado": "Abierta",
-      "visible": true
-    },
-    {
-      "id": "dspilot-2026-12-06-tarde",
-      "experiencia": "ds-pilot-course",
-      "fecha": "2026-12-06",
-      "turno": "Tarde",
-      "horario": "",
-      "lugar": "Circuito El Hito (Cuenca)",
-      "plazas": 16,
-      "precio": 299,
-      "stripe": "",
-      "estado": "Abierta",
-      "visible": true
-    }
-  ]
+ "ediciones": [
+  {
+   "experiencia": "ds-pilot-course",
+   "horario": "",
+   "lugar": "Circuito El Hito (Cuenca)",
+   "plazas": 16,
+   "precio": 299,
+   "stripe": "",
+   "estado": "Abierta",
+   "visible": true,
+   "id": "dspilot-2027-01-23-manana",
+   "fecha": "2027-01-23",
+   "turno": "Mañana"
+  },
+  {
+   "experiencia": "ds-pilot-course",
+   "horario": "",
+   "lugar": "Circuito El Hito (Cuenca)",
+   "plazas": 16,
+   "precio": 299,
+   "stripe": "",
+   "estado": "Abierta",
+   "visible": true,
+   "id": "dspilot-2027-01-23-tarde",
+   "fecha": "2027-01-23",
+   "turno": "Tarde"
+  },
+  {
+   "experiencia": "ds-pilot-course",
+   "horario": "",
+   "lugar": "Circuito El Hito (Cuenca)",
+   "plazas": 16,
+   "precio": 299,
+   "stripe": "",
+   "estado": "Abierta",
+   "visible": true,
+   "id": "dspilot-2027-01-24-manana",
+   "fecha": "2027-01-24",
+   "turno": "Mañana"
+  },
+  {
+   "id": "eurocem-2026-12-04-manana",
+   "experiencia": "experiencia-rally-eurocem",
+   "fecha": "2026-12-04",
+   "turno": "Mañana",
+   "horario": "",
+   "lugar": "Circuito El Hito (Cuenca)",
+   "plazas": 20,
+   "precio": 299,
+   "stripe": "",
+   "estado": "Abierta",
+   "visible": false
+  },
+  {
+   "id": "eurocem-2026-12-04-tarde",
+   "experiencia": "experiencia-rally-eurocem",
+   "fecha": "2026-12-04",
+   "turno": "Tarde",
+   "horario": "",
+   "lugar": "Circuito El Hito (Cuenca)",
+   "plazas": 20,
+   "precio": 299,
+   "stripe": "",
+   "estado": "Abierta",
+   "visible": false
+  }
+ ]
 }

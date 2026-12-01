@@ -24,13 +24,13 @@ Torrelaguna y su entorno (El Molar, Talamanca de Jarama, Uceda, San Agustín del
 - Texto completo de las páginas principales para modelos de lenguaje: https://deyscom.com/llms-full.txt
 
 ## Experiencias de conducción (Circuito El Hito, Cuenca · 299 € por persona · pago con Stripe)
-- [Rally Experience](https://deyscom.com/ds-pilot-course/): ¡Siente la emoción de conducir un auténtico coche de rally! 4 horas de adrenalina sobre tierra con dos coches de tracción delantera y dos de propulsión trasera, con instructores especializados. Fechas: Viernes 4 de diciembre · turno de mañana; Viernes 4 de diciembre · turno de tarde; Sábado 5 de diciembre · turno de mañana; Sábado 5 de diciembre · turno de tarde; Domingo 6 de diciembre · turno de mañana; Domingo 6 de diciembre · turno de tarde.
+- [Rally Experience](https://deyscom.com/ds-pilot-course/): ¡Siente la emoción de conducir un auténtico coche de rally! 4 horas de adrenalina sobre tierra con dos coches de tracción delantera y dos de propulsión trasera, con instructores especializados. Fechas: Sábado 23 de enero · turno de mañana; Sábado 23 de enero · turno de tarde; Domingo 24 de enero · turno de mañana.
 
 ## Tienda
 - [Tienda](https://deyscom.com/tienda/): merchandising oficial (camiseta, sudadera, chaqueta, gorra, pegatinas y edición especial El Molar 2026) y coches en venta en Wallapop.
 
 ## Blog
-- [Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y dónde verlo](https://deyscom.com/blog-rallye-comunidad-de-madrid-colmenar-viejo-2026/): Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el Citroën AX de Deyscom Motorsport que estará en la salida.
+- [Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom](https://deyscom.com/blog-rallye-comunidad-de-madrid-colmenar-viejo-2026/): Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 - [II Slalom Ciudad del Automóvil de Leganés 2026: horario, recorrido e inscritos](https://deyscom.com/blog-slalom-ciudad-del-automovil-leganes-2026/): Todo sobre el II Slalom Ciudad del Automóvil de Leganés del sábado 21 de noviembre de 2026: horario, dónde es, las 8 figuras del posible recorrido explicadas con esquemas, la lista de inscritos y los seis pilotos de Deyscom Motorsport que salen a por todas.
 - [Circuito del Jarama: historia, trazado y cómo rodar en tandas](https://deyscom.com/blog-circuito-del-jarama-tandas/): Guía del Circuito del Jarama: historia desde 1967, trazado de 3.850 m, cómo funcionan las tandas, qué necesitas para conducir en el Jarama y cómo vivirlo como piloto.
 - [Coche de rally: qué es, categorías (Rally1 a Rally5) y cómo elegir uno](https://deyscom.com/blog-coche-de-rally-que-es-y-categorias/): Qué es un coche de rally, en qué se diferencia de uno de calle, las categorías FIA de Rally1 a Rally5, qué lleva por dentro y cómo elegir uno para empezar.
@@ -79,7 +79,7 @@ Competición
 Rallyes, rallysprints, slalom y resistencia, con asistencia técnica por toda España
 
 Experiencias
-Rally Experience: 4 horas de rally sobre tierra en el Circuito El Hito (Cuenca), 4, 5 y 6 de diciembre · 299 €
+Rally Experience: 4 horas de rally sobre tierra en el Circuito El Hito (Cuenca), 23 y 24 de enero de 2027 · 299 € · también como regalo con fecha abierta
 
 Horario
 Lunes a viernes, de 07:00 a 15:00
@@ -150,11 +150,11 @@ Vive la emoción del rally sobre tierra.
 
 ¡Reserva tu experiencia!
 
-4, 5 y 6 de diciembre Turno de mañana o de tarde en el Circuito El Hito (Cuenca).
+23 y 24 de enero 3 turnos en el Circuito El Hito (Cuenca): sábado por la mañana, sábado por la tarde, domingo por la mañana.
+
+🎁 Regálala con fecha abierta Quien la recibe elige día y turno cuando quiera.
 
 4 coches de rally Dos de tracción delantera y dos de propulsión trasera, preparados para competir.
-
-Instructores especializados Te explican cada ejercicio y te corrigen en pista.
 
 299 € por persona Grupos reducidos. Si un turno no se completa, te reubicamos en otro.
 
@@ -378,7 +378,7 @@ Preguntas frecuentes
 ¿Cuál es vuestro horario? De lunes a viernes de 07:00 a 15:00. Sábados y domingos cerrado. Por WhatsApp puedes escribirnos cuando quieras.
 ¿Hacéis presupuestos sin compromiso? Sí. Cuéntanos tu proyecto por el formulario o WhatsApp y te damos una valoración inicial.
 ¿Hacéis asistencia en carreras fuera de Madrid? Sí. Ofrecemos asistencia técnica en competiciones por toda España. Desde 2011 tenemos experiencia en rallyes, rallysprints, slalom y pruebas de resistencia, y nos encargamos de la preparación, el mantenimiento y la asistencia de los coches, tanto en nuestro taller de Torrelaguna como durante las carreras, adaptándonos a cada equipo y piloto.
-¿Puedo conducir un coche de rally sin tener uno? Sí: en la Rally Experience conduces coches de rally de tracción delantera y de propulsión trasera sobre tierra durante 4 horas, con instructores especializados. Próximas fechas: 4, 5 y 6 de diciembre.
+¿Puedo conducir un coche de rally sin tener uno? Sí: en la Rally Experience conduces coches de rally de tracción delantera y de propulsión trasera sobre tierra durante 4 horas, con instructores especializados. Próximas fechas: 23 y 24 de enero de 2027, y también se puede regalar con fecha abierta.
 ¿Cómo reservo una experiencia? Entra en la Rally Experience, elige fecha y turno, deja tus datos y paga online. Las plazas son limitadas.
 
 Del blog
@@ -1332,9 +1332,9 @@ Inicio / Experiencias
 
 Ponte al volante de un rally
 
-Rally Experience: 4 horas de rally sobre tierra en el Circuito El Hito (Cuenca) con dos coches de tracción delantera y dos de propulsión trasera. 4, 5 y 6 de diciembre, turno de mañana o tarde. 299 €.
+Rally Experience: 4 horas de rally sobre tierra en el Circuito El Hito (Cuenca) con dos coches de tracción delantera y dos de propulsión trasera. 23 y 24 de enero: sábado por la mañana, sábado por la tarde o domingo por la mañana. También para regalar con fecha abierta. 299 €.
 
-4 · 5 · 6 de diciembre Mañana o tarde 299 €
+23 y 24 de enero 3 turnos 299 € · también para regalar
 
 Ver fechas
 WhatsApp
@@ -1349,13 +1349,13 @@ Elige tu experiencia
 
 RALLY EXPERIENCE
 
-4-6 dic · Cuenca
-Curso de conducción · 4, 5 y 6 de diciembre
+23-24 ene · Cuenca
+Curso de conducción · 23 y 24 de enero
 
 ### Rally Experience
 Curso de rally de 4 horas sobre tierra: dos coches de tracción delantera y dos de propulsión trasera, instructor por grupo y grupos reducidos.
 
-4 de diciembre · 5 de diciembre · 6 de diciembre · 299 €
+23 de enero · 24 de enero · 299 €
 
 Ver fechas y reservar
 
@@ -1365,38 +1365,20 @@ Próximas fechas
 
 Deja tus datos, elige día y turno y paga online.
 
-4 dic
-Rally Experience Viernes 4 de diciembre · Mañana Horario exacto al confirmar · Circuito El Hito (Cuenca)
+23 ene
+Rally Experience Sábado 23 de enero · Mañana Horario exacto al confirmar · Circuito El Hito (Cuenca)
 Plazas limitadas
 299 €
 Elegir este turno
 
-4 dic
-Rally Experience Viernes 4 de diciembre · Tarde Horario exacto al confirmar · Circuito El Hito (Cuenca)
+23 ene
+Rally Experience Sábado 23 de enero · Tarde Horario exacto al confirmar · Circuito El Hito (Cuenca)
 Plazas limitadas
 299 €
 Elegir este turno
 
-5 dic
-Rally Experience Sábado 5 de diciembre · Mañana Horario exacto al confirmar · Circuito El Hito (Cuenca)
-Plazas limitadas
-299 €
-Elegir este turno
-
-5 dic
-Rally Experience Sábado 5 de diciembre · Tarde Horario exacto al confirmar · Circuito El Hito (Cuenca)
-Plazas limitadas
-299 €
-Elegir este turno
-
-6 dic
-Rally Experience Domingo 6 de diciembre · Mañana Horario exacto al confirmar · Circuito El Hito (Cuenca)
-Plazas limitadas
-299 €
-Elegir este turno
-
-6 dic
-Rally Experience Domingo 6 de diciembre · Tarde Horario exacto al confirmar · Circuito El Hito (Cuenca)
+24 ene
+Rally Experience Domingo 24 de enero · Mañana Horario exacto al confirmar · Circuito El Hito (Cuenca)
 Plazas limitadas
 299 €
 Elegir este turno
@@ -1432,7 +1414,7 @@ En resumen
 ## Datos clave
 
 Experiencias
-Rally Experience: curso de rally sobre tierra de 4 horas (4, 5 y 6 de diciembre)
+Rally Experience: curso de rally sobre tierra de 4 horas (23 y 24 de enero de 2027)
 
 Lugar
 Circuito El Hito (Cuenca), circuito de tierra
@@ -1441,7 +1423,7 @@ Coches
 4 coches de rally preparados para competición: 2 de tracción delantera y 2 de propulsión trasera
 
 Formato
-Turno de mañana o de tarde: 2 h de ejercicios en 4 zonas y 2 h de circuito completo, en grupos reducidos
+Sábado por la mañana, sábado por la tarde o domingo por la mañana: 2 h de ejercicios en 4 zonas y 2 h de circuito completo, en grupos reducidos
 
 Precio
 299 € por persona, pago online seguro al reservar
@@ -1454,7 +1436,7 @@ Cómo elegir
 ## ¿Cuál es la tuya?
 
 ## ¿Qué es la Rally Experience?
-La Rally Experience es el curso de rally de Deyscom: 4 horas de práctica sobre tierra con dos coches de tracción delantera y dos de propulsión trasera, con monitor que te explica cada ejercicio y te corrige en pista. Seguro de responsabilidad civil incluido. Eliges día (4, 5 o 6 de diciembre) y turno.
+La Rally Experience es el curso de rally de Deyscom: 4 horas de práctica sobre tierra con dos coches de tracción delantera y dos de propulsión trasera, con monitor que te explica cada ejercicio y te corrige en pista. Seguro de responsabilidad civil incluido. Eliges turno (sábado 23 de enero por la mañana o por la tarde, o domingo 24 por la mañana) o la regalas con fecha abierta .
 
 ## ¿Qué se aprende en una jornada sobre tierra?
 A leer el agarre y a mover el coche con las transferencias de peso: provocar y corregir un derrape, frenar fuerte, usar el freno de mano y elegir la trazada. Es la base de cualquier piloto de rally y, además, te hace mejor conductor en el día a día. Si te interesa la competición, lee cómo empezar en los rallies .
@@ -1466,7 +1448,7 @@ Preguntas frecuentes
 ¿Necesito experiencia o licencia? No. Solo carnet de conducir en vigor. Los monitores adaptan cada ejercicio a tu nivel.
 ¿Cuánto cuesta? 299 € por persona en cualquiera de las fechas. Se paga online al reservar.
 ¿Dónde son? En el Circuito El Hito, en la provincia de Cuenca. Al reservar te enviamos la ubicación exacta y el horario de tu turno.
-¿Se puede regalar? Sí. Reserva con los datos de la persona que va a conducir o escríbenos y te preparamos un cheque regalo.
+¿Se puede regalar? Sí, y para cualquier fecha: al reservar la Rally Experience elige «Regalar · fecha abierta» y quien la recibe escoge día y turno cuando quiera.
 ¿Qué coches se usan? Cuatro coches de rally preparados en nuestro taller de Torrelaguna: dos de tracción delantera y dos de propulsión trasera.
 
 Del blog
@@ -1509,7 +1491,7 @@ Néstor Aguado · 23 de octubre de 2026
 
 Una jornada de rally en tierra es el regalo perfecto para cualquier apasionado del motor.
 
-Ver fechas
+🎁 Regalar con fecha abierta
 WhatsApp
 (+34) 615 97 22 33
 
@@ -1529,7 +1511,7 @@ Aprende a pilotar en tierra
 
 ¡Siente la emoción de conducir un auténtico coche de rally! 4 horas de adrenalina sobre tierra con dos coches de tracción delantera y dos de propulsión trasera, con instructores especializados.
 
-4, 5 y 6 de diciembre 4 horas · mañana o tarde 299 €
+23 y 24 de enero 4 horas · 3 turnos 299 € 🎁 También para regalar
 
 Ver fechas y reservar
 WhatsApp
@@ -1548,50 +1530,48 @@ Fechas y plazas
 
 Deja tus datos, elige día y turno y paga en un minuto.
 
-4 dic
-Viernes 4 de diciembre · Mañana Horario exacto al confirmar · Circuito El Hito (Cuenca)
+23 ene
+Sábado 23 de enero · Mañana Horario exacto al confirmar · Circuito El Hito (Cuenca)
 Plazas limitadas
 299 €
 Elegir este turno
 
-4 dic
-Viernes 4 de diciembre · Tarde Horario exacto al confirmar · Circuito El Hito (Cuenca)
+23 ene
+Sábado 23 de enero · Tarde Horario exacto al confirmar · Circuito El Hito (Cuenca)
 Plazas limitadas
 299 €
 Elegir este turno
 
-5 dic
-Sábado 5 de diciembre · Mañana Horario exacto al confirmar · Circuito El Hito (Cuenca)
-Plazas limitadas
-299 €
-Elegir este turno
-
-5 dic
-Sábado 5 de diciembre · Tarde Horario exacto al confirmar · Circuito El Hito (Cuenca)
-Plazas limitadas
-299 €
-Elegir este turno
-
-6 dic
-Domingo 6 de diciembre · Mañana Horario exacto al confirmar · Circuito El Hito (Cuenca)
-Plazas limitadas
-299 €
-Elegir este turno
-
-6 dic
-Domingo 6 de diciembre · Tarde Horario exacto al confirmar · Circuito El Hito (Cuenca)
+24 ene
+Domingo 24 de enero · Mañana Horario exacto al confirmar · Circuito El Hito (Cuenca)
 Plazas limitadas
 299 €
 Elegir este turno
 
 Al ser una actividad al aire libre, por motivos meteorológicos o del estado de la pista puede haber cambios de horario o de fecha: somos exigentes con que el circuito esté en las condiciones apropiadas para que la jornada se haga con total garantía de calidad.
 
+🎁
+
+Tarjeta regalo · para cualquier fecha
+
+## Regala la Rally Experience con fecha abierta
+
+¿Buscas un regalo para alguien que vive el motor? Regálale 4 horas pilotando coches de rally sobre tierra. No hace falta que elijas fecha: la persona que lo recibe escoge el día y el turno que mejor le venga .
+
+Fecha abierta Quien lo recibe elige día y turno cuando quiera, entre las fechas que publiquemos.
+
+Mismo precio 299 € por persona, con pago online seguro en un minuto.
+
+A su nombre Te escribimos para dejar el regalo preparado a nombre de quien va a conducir.
+
+🎁 Regalar ahora · 299 € Preguntar por WhatsApp
+
 En resumen
 
 ## La jornada en datos
 
 Fechas
-4, 5 y 6 de diciembre de 2026, turno de mañana o de tarde
+23 y 24 de enero de 2027: sábado por la mañana, sábado por la tarde o domingo por la mañana
 
 Duración
 4 horas de práctica: 2 h de ejercicios en 4 zonas y 2 h de circuito completo
@@ -1739,7 +1719,7 @@ Qué incluye
 
 ## Lo que incluye
 
-4 horas de práctica en el Circuito El Hito (Cuenca), turno de mañana o de tarde
+4 horas de práctica en el Circuito El Hito (Cuenca): sábado por la mañana, sábado por la tarde o domingo por la mañana
 2 horas de ejercicios en 4 zonas + 2 horas de circuito completo
 4 coches de rally: 2 de tracción delantera y 2 de propulsión trasera
 Coches equipados para competir: arco de seguridad, arneses y extinción
@@ -1753,7 +1733,7 @@ Rally Experience
 
 Precio por persona 299 €
 
-4 de diciembre · 5 de diciembre · 6 de diciembre
+23 de enero · 24 de enero
 Circuito El Hito (Cuenca)
 Plazas limitadas por turno
 Instructor cualificado por grupo
@@ -1791,15 +1771,16 @@ Es la mejor forma de empezar en los rallies antes de pensar en licencia o coche 
 ## ¿Tracción delantera o propulsión trasera?
 Las dos. Los dos primeros ejercicios se hacen con un coche de tracción delantera y los dos siguientes con uno de propulsión trasera , para que notes cómo cambia la forma de conducir. Si quieres saber más, lee qué es un coche de rally .
 
-## ¿Es un buen regalo?
-Sí: es uno de los regalos favoritos de quien disfruta del motor. Al reservar, pon los datos de la persona que va a conducir y escríbenos si quieres un cheque regalo para entregar.
+## ¿Se puede regalar la Rally Experience?
+Sí, y para cualquier fecha . En el formulario de reserva elige «Regalar · fecha abierta» : pagas la plaza ahora y la persona que lo recibe elige el día y el turno que mejor le venga entre las fechas que publiquemos. Es uno de los regalos favoritos de quien disfruta del motor: cumpleaños, Reyes, aniversarios o despedidas.
 
 Preguntas frecuentes
 
 ## Antes de arrancar
 
 ¿Necesito experiencia o licencia? No. Solo carnet de conducir en vigor. No hay parte teórica: el monitor te explica cada ejercicio en pista y te va corrigiendo, adaptándose a tu nivel.
-¿Cuánto dura? 4 horas de práctica, en turno de mañana o de tarde. Las dos primeras, ejercicios por zonas; las dos últimas, circuito completo. Al confirmar tu plaza te enviamos el horario exacto.
+¿Puedo regalar el curso sin elegir fecha? Sí. Elige «Regalar · fecha abierta» al reservar: pagas ahora y quien lo recibe escoge el día y el turno que quiera entre las fechas disponibles. El precio es el mismo, 299 €.
+¿Cuánto dura? 4 horas de práctica. Hay tres turnos: sábado 23 de enero por la mañana y por la tarde, y domingo 24 por la mañana. Las dos primeras, ejercicios por zonas; las dos últimas, circuito completo. Al confirmar tu plaza te enviamos el horario exacto.
 ¿Y si hace mal tiempo? Al ser una actividad al aire libre, por motivos meteorológicos o del estado de la pista el curso puede sufrir cambios de horario o de fecha. Somos exigentes con que el circuito esté en las condiciones apropiadas para que el curso se haga con total garantía de calidad. Si hay cambios, te avisamos y te ofrecemos otra fecha.
 ¿Qué pasa si mi turno no se completa? Si un turno no llega a completarse, te reubicamos en otro turno (de mañana o de tarde, u otro día) y te avisamos con antelación para que te venga bien.
 ¿Cuántas personas hay por turno? Trabajamos con grupos reducidos de máximo 16 participantes, para evitar largas esperas y aprovechar al máximo el tiempo de conducción. Disponemos de 4 coches: dos de tracción delantera y dos de propulsión trasera. Si un turno no llega a completarse, te reubicamos en otro turno.
@@ -2086,19 +2067,19 @@ Competición · 7 min de lectura
 
 # Rallye Comunidad de Madrid – Colmenar Viejo 2026
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el Citroën AX de Deyscom Motorsport que estará en la salida.
+Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 18 de noviembre de 2026 · Actualizado el 18 de noviembre de 2026 · Edición: Héctor Guzmán
+Publicado el 18 de noviembre de 2026 · Actualizado el 1 de diciembre de 2026 · Edición: Héctor Guzmán
 
 Peugeot 206 de Deyscom Motorsport en una carretera de montaña en otoño durante un rallye de asfalto
-Respuesta rápida El Rallye Comunidad de Madrid – Colmenar Viejo 2026 se corre el viernes 11 y el sábado 12 de diciembre y cierra el Campeonato Madrileño de Rallyes de Asfalto 2026 . Tiene 6 tramos que se pasan dos veces : 12 especiales y unos 80 km cronometrados de 425 km de recorrido. Entre ellos hay uno en Torrelaguna . Lo organizan cuatro escuderías con la Federación Madrileña de Automovilismo. Y el Citroën AX de Deyscom estará en la salida.
+Respuesta rápida El Rallye Comunidad de Madrid – Colmenar Viejo 2026 se corre el viernes 11 y el sábado 12 de diciembre y cierra el Campeonato Madrileño de Rallyes de Asfalto 2026 . Tiene 6 tramos que se pasan dos veces : 12 especiales y unos 80 km cronometrados de 425 km de recorrido. Entre ellos hay uno en Torrelaguna . Lo organizan cuatro escuderías con la Federación Madrileña de Automovilismo. Y Deyscom estará en la salida : el piloto confirmado es Juan Álvaro Filip , con nuestro Citroën AX .
 
 En este artículo Fecha, sede y organización del rallye
 Horario del rallye: viernes 11 y sábado 12 de diciembre
 Los tramos: 12 especiales y 80 km contra el crono
-¿Estará Deyscom Motorsport? El Citroën AX, sí
+Piloto confirmado: Juan Álvaro Filip, con el Citroën AX
 Dónde ver el rallye y cómo seguirlo en directo
 Inscripciones para equipos
 
@@ -2126,14 +2107,25 @@ El tramo de Torrelaguna lleva el nombre del pueblo donde está nuestro taller, a
 
 Asfalto de montaña, curvas enlazadas y biondas: así es el terreno del rallye de Colmenar.
 
-## ¿Estará Deyscom Motorsport? El Citroën AX, sí
-Llevamos semanas con la pregunta en el taller: ¿corre Deyscom en Colmenar Viejo? Lo que sí os podemos confirmar ya es que nuestro icónico Citroën AX estará en la salida .
+## Piloto confirmado: Juan Álvaro Filip, con el Citroën AX
+Os lo prometimos y aquí está: Deyscom Motorsport estará en la salida del Rallye Comunidad de Madrid – Colmenar Viejo . Nuestro icónico Citroën AX tomará la salida con Juan Álvaro Filip al volante, un piloto madrileño que corrió muchos años con Deyscom y que vuelve a casa para el cierre del Campeonato Madrileño de Rallyes de Asfalto.
 
-¿Y quién va al volante? Eso lo desvelaremos en unos días . Solo os damos una pista: el coche sale de nuestro taller de Torrelaguna, el mismo pueblo que da nombre a uno de los tramos del rallye.
+### Quién es Juan Álvaro Filip
 
-Síguenos en redes y estate atento al blog: en cuanto podamos, contamos quién pilota el AX en el cierre del Campeonato Madrileño de Asfalto.
+Filip es uno de esos pilotos que la afición madrileña conoce bien. Algunos momentos de su trayectoria, según los resultados publicados:
 
-El Citroën AX de Deyscom estará en Colmenar Viejo. El piloto, muy pronto.
+Rallye de Ávila 2012: terminó décimo en apenas su cuarto rally, con Carmelo Abajo de copiloto, y fue una de las sensaciones de la prueba.
+Ford Fiesta R2 y Rally RACC 2013: formó parte del programa de jóvenes pilotos de RMC Motorsport y llegó a correr en el Rally RACC Catalunya.
+Campeonato de España de Rallyes de Asfalto 2015: volvió al nacional con un Mitsubishi Lancer Evo X y subió al podio de la Mitsubishi Evo Cup en el Rallye Rías Baixas, con Daniel del Rincón.
+Rallye Sierra Morena 2016: dominó la Dacia Sandero Rallye Cup , con cinco de los siete tramos a su nombre.
+
+Y entre medias, muchos años compitiendo con Deyscom Motorsport , que es donde le conocemos de verdad: rápido, fino y con la cabeza fría.
+
+### El Citroën AX en Colmenar
+
+El AX es pequeño, ligero y muy ágil, el tipo de coche que se disfruta en tramos revirados como Canencia, La Cabrera o El Atazar . Sale de nuestro taller de Torrelaguna, el mismo pueblo que da nombre a uno de los tramos del rallye. Ven a animarle a la salida del viernes en la Plaza del Pueblo y búscale en el parque de asistencia del Recinto Ferial el sábado.
+
+El Citroën AX de Deyscom en Colmenar Viejo, con Juan Álvaro Filip al volante.
 
 ## Dónde ver el rallye y cómo seguirlo en directo
 Salida protocolaria: el viernes 11 a partir de las 20:30 en la Plaza del Pueblo de Colmenar Viejo. Es el mejor momento para ver los coches de cerca y saludar a los equipos.
@@ -2157,12 +2149,14 @@ Dorsal, patrocinadores y a por el tramo.
 ¿Cuántos tramos tiene el rallye de Colmenar Viejo? Seis tramos distintos que se corren dos veces: El Vellón, El Atazar, Torrelaguna, Canencia, La Cabrera y Guadalix-Colmenar. En total, 12 especiales y unos 80 km cronometrados de 425 km de recorrido.
 ¿Qué campeonato decide el Rallye Comunidad de Madrid 2026? Es la última prueba del Campeonato Madrileño de Rallyes de Asfalto 2026, coordinado por la Federación Madrileña de Automovilismo.
 ¿Dónde se puede ver la salida del rallye? La salida protocolaria es el viernes 11 de diciembre a partir de las 20:30 en la Plaza del Pueblo de Colmenar Viejo. La llegada y el pódium del sábado son en el mismo sitio, desde las 21:10.
-¿Corre Deyscom Motorsport en el Rallye Comunidad de Madrid? El Citroën AX de Deyscom Motorsport estará en la salida. El nombre del piloto lo desvelaremos en unos días en nuestro blog y en redes.
+¿Corre Deyscom Motorsport en el Rallye Comunidad de Madrid? Sí. Deyscom Motorsport toma la salida con el Citroën AX y con Juan Álvaro Filip al volante, un piloto madrileño que corrió muchos años con el equipo.
+¿Quién es Juan Álvaro Filip? Un piloto de rallyes madrileño que corrió muchos años con Deyscom Motorsport. Fue décimo en el Rallye de Ávila 2012 en su cuarto rally, subió al podio de la Mitsubishi Evo Cup en 2015 con un Lancer Evo X y dominó la Dacia Sandero Rallye Cup en el Rallye Sierra Morena 2016.
 
 ## Fuentes y referencias
 
 Rallye Comunidad de Madrid – Colmenar Viejo · Web oficial, edición 2026 y reglamento particular
 Federación Madrileña de Automovilismo · Plataforma de inscripciones
+eWRC Results · Perfil y resultados de Juan Álvaro Filip
 
 Este artículo combina información de fuentes oficiales con la experiencia práctica del taller Deyscom Motorsport. Los reglamentos cambian cada temporada: consulta siempre la normativa vigente.
 
@@ -2231,7 +2225,7 @@ Todo sobre el II Slalom Ciudad del Automóvil de Leganés del sábado 21 de novi
 
 HG
 Héctor Guzmán Responsable de marketing de Deyscom Motorsport
-Publicado el 18 de noviembre de 2026 · Actualizado el 18 de noviembre de 2026 · Edición: Néstor Aguado
+Publicado el 18 de noviembre de 2026 · Actualizado el 1 de diciembre de 2026 · Edición: Néstor Aguado
 
 BMW E36 de Deyscom Motorsport derrapando sobre asfalto, rotulado en negro y rosa
 Respuesta rápida El II Slalom Ciudad del Automóvil de Leganés se corre el sábado 21 de noviembre de 2026 en la calle Carburador de Leganés (Madrid). Lo organiza la Escudería Ibérica dentro del Campeonato Madrileño de Slalom . Hay 19 inscritos y 3 mangas desde las 12:00 . Deyscom Motorsport lleva 6 pilotos , y la categoría Sport la deciden solo dos de ellos: Héctor y David Guzmán . El campeón será de Deyscom.
@@ -2340,9 +2334,9 @@ COMPETICIÓN
 
 Competición · 7 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y dónde verlo
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el Citroën AX de Deyscom Motorsport que estará en la salida.
+Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 
@@ -2389,7 +2383,7 @@ Guía del Circuito del Jarama: historia desde 1967, trazado de 3.850 m, cómo fu
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 23 de octubre de 2026 · Actualizado el 18 de noviembre de 2026 · Edición: Héctor Guzmán
+Publicado el 23 de octubre de 2026 · Actualizado el 1 de diciembre de 2026 · Edición: Héctor Guzmán
 
 BMW E36 de competición en una curva del circuito
 Respuesta rápida El Circuito del Jarama está en San Sebastián de los Reyes (Madrid), lo gestiona el Real Automóvil Club de España (RACE) y se inauguró en 1967 . Su trazado actual mide 3.850 metros y acogió el Gran Premio de España de Fórmula 1 en varias ediciones. Hoy puedes rodar en él con tu coche en tandas o con una experiencia guiada. Si lo que te atrae es aprender a controlar el coche, nuestro Rally Experience trabaja el derrape, la frenada y la trazada sobre tierra.
@@ -2463,9 +2457,9 @@ COMPETICIÓN
 
 Competición · 7 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y dónde verlo
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el Citroën AX de Deyscom Motorsport que estará en la salida.
+Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 
@@ -2512,7 +2506,7 @@ Qué es un coche de rally, en qué se diferencia de uno de calle, las categoría
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 23 de octubre de 2026 · Actualizado el 18 de noviembre de 2026 · Edición: Héctor Guzmán
+Publicado el 23 de octubre de 2026 · Actualizado el 1 de diciembre de 2026 · Edición: Héctor Guzmán
 
 Mitsubishi Lancer Evo de rally en el taller de Deyscom Motorsport
 Respuesta rápida Un coche de rally es un coche derivado de serie y preparado para competir en tramos cerrados de asfalto o tierra: lleva jaula de seguridad, baquets, arneses, extinción y suspensión de competición , y debe cumplir el reglamento técnico de su categoría. La FIA ordena los coches actuales en una pirámide de Rally1 (la más alta) a Rally5 (la de acceso) , y las federaciones nacionales y autonómicas añaden sus propias clases. Para empezar, lo más sensato es un coche ligero de tracción delantera, como un Peugeot 206.
@@ -2596,9 +2590,9 @@ COMPETICIÓN
 
 Competición · 7 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y dónde verlo
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el Citroën AX de Deyscom Motorsport que estará en la salida.
+Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 
@@ -2645,7 +2639,7 @@ De qué depende el precio de pintar un coche: tamaño, estado de la chapa, tipo 
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 23 de octubre de 2026 · Actualizado el 18 de noviembre de 2026 · Edición: Héctor Guzmán
+Publicado el 23 de octubre de 2026 · Actualizado el 1 de diciembre de 2026 · Edición: Héctor Guzmán
 
 Nissan Patrol pintándose en verde en la cabina de pintura
 Respuesta rápida El precio de pintar un coche depende sobre todo de cuánta preparación necesita la chapa (golpes, óxido, masillas), del tamaño del coche, del tipo de pintura (sólida, metalizada, perlada, mate), de si hay cambio de color (con interiores, marcos y vanos) y del nivel de desmontaje . La preparación suele llevar más horas que la propia aplicación. Un presupuesto fiable solo se puede dar viendo el coche.
@@ -2714,9 +2708,9 @@ COMPETICIÓN
 
 Competición · 7 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y dónde verlo
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el Citroën AX de Deyscom Motorsport que estará en la salida.
+Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 
@@ -2763,7 +2757,7 @@ Cómo legalizar reformas en la ITV según el Manual de Reformas de Vehículos y 
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 23 de octubre de 2026 · Actualizado el 18 de noviembre de 2026 · Edición: Héctor Guzmán
+Publicado el 23 de octubre de 2026 · Actualizado el 1 de diciembre de 2026 · Edición: Héctor Guzmán
 
 BMW E30 en restauración sobre el elevador
 Respuesta rápida En España, cualquier modificación que altere las características de un vehículo es una reforma y debe tramitarse según el Real Decreto 866/2010 y el Manual de Reformas de Vehículos , normalmente con un informe de conformidad o proyecto técnico, un certificado de taller e inspección en la ITV. Para los clásicos, el Reglamento de Vehículos Históricos (Real Decreto 892/2024) , en vigor desde el 1 de octubre de 2024, fija como regla general una antigüedad mínima de 30 años y que el vehículo conserve su configuración original.
@@ -2844,9 +2838,9 @@ COMPETICIÓN
 
 Competición · 7 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y dónde verlo
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el Citroën AX de Deyscom Motorsport que estará en la salida.
+Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 
@@ -2883,7 +2877,7 @@ Qué es el slalom de coches, cómo es una prueba (recorrido con conos, mangas y 
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 23 de octubre de 2026 · Actualizado el 18 de noviembre de 2026 · Edición: Héctor Guzmán
+Publicado el 23 de octubre de 2026 · Actualizado el 1 de diciembre de 2026 · Edición: Héctor Guzmán
 
 Peugeot 206 de Deyscom Motorsport saliendo de una horquilla en un tramo de rally
 Respuesta rápida El slalom de coches es una disciplina de automovilismo en la que cada participante recorre, de uno en uno y contra el cronómetro, un trazado marcado con conos sobre una superficie cerrada. Se hacen varias mangas , tocar o derribar conos suele penalizar con segundos y gana el tiempo más bajo. Es la forma más asequible y segura de empezar a competir y de aprender a mover un coche con precisión.
@@ -2959,9 +2953,9 @@ COMPETICIÓN
 
 Competición · 7 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y dónde verlo
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el Citroën AX de Deyscom Motorsport que estará en la salida.
+Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 
@@ -3008,7 +3002,7 @@ Qué es un banco de potencia, qué diferencia hay entre potencia en rueda y en m
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 12 de octubre de 2026 · Actualizado el 18 de noviembre de 2026 · Edición: Héctor Guzmán
+Publicado el 12 de octubre de 2026 · Actualizado el 1 de diciembre de 2026 · Edición: Héctor Guzmán
 
 Curva de potencia y par en la pantalla del banco de potencia
 Respuesta rápida Un banco de potencia mide la potencia y el par reales de un coche en todo el rango de revoluciones. El resultado es una curva que muestra dónde rinde el motor, si hay pérdidas o fallos y qué ha aportado cada modificación. Para comparar mediciones hay que hacerlas en las mismas condiciones y con el mismo factor de corrección.
@@ -3076,9 +3070,9 @@ COMPETICIÓN
 
 Competición · 7 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y dónde verlo
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el Citroën AX de Deyscom Motorsport que estará en la salida.
+Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 
@@ -3125,7 +3119,7 @@ Guía práctica para correr tu primer rally en España: qué licencia necesitas,
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 12 de octubre de 2026 · Actualizado el 18 de noviembre de 2026 · Edición: Héctor Guzmán
+Publicado el 12 de octubre de 2026 · Actualizado el 1 de diciembre de 2026 · Edición: Héctor Guzmán
 
 Peugeot 206 de Deyscom Motorsport entre el polvo en un rally de tierra
 Respuesta rápida Para correr tu primer rally en España necesitas cuatro cosas: una licencia federativa de piloto (y otra de copiloto para tu acompañante), un coche que cumpla el reglamento técnico de la prueba, el equipamiento de seguridad homologado y la inscripción en la carrera. La forma más sencilla de empezar es alquilar un coche ya preparado o probar antes en un slalom.
@@ -3228,9 +3222,9 @@ COMPETICIÓN
 
 Competición · 7 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y dónde verlo
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el Citroën AX de Deyscom Motorsport que estará en la salida.
+Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 
@@ -3277,7 +3271,7 @@ Qué es un restomod, en qué se diferencia de una restauración y cómo plantear
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 12 de octubre de 2026 · Actualizado el 18 de noviembre de 2026 · Edición: Héctor Guzmán
+Publicado el 12 de octubre de 2026 · Actualizado el 1 de diciembre de 2026 · Edición: Héctor Guzmán
 
 Chasis de todoterreno en restauración completa
 Respuesta rápida Un restomod combina restauración y modificación : conserva el aspecto y el alma de un clásico, pero le da mecánica, frenos, suspensión, seguridad y confort actuales. Se planifica mejor por fases , empezando por un diagnóstico de la base, y las reformas importantes deben legalizarse en la ITV .
@@ -3352,9 +3346,9 @@ COMPETICIÓN
 
 Competición · 7 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y dónde verlo
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el Citroën AX de Deyscom Motorsport que estará en la salida.
+Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 
@@ -3391,7 +3385,7 @@ Todo sobre el trabajo del copiloto de rally: cómo se toman y se cantan las nota
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 12 de octubre de 2026 · Actualizado el 18 de noviembre de 2026 · Edición: Héctor Guzmán
+Publicado el 12 de octubre de 2026 · Actualizado el 1 de diciembre de 2026 · Edición: Héctor Guzmán
 
 Copiloto revisando las notas dentro del coche de rally
 Respuesta rápida El copiloto de rally guía al piloto cantando las notas del tramo, gestiona el libro de ruta en los enlaces y controla el carnet de control y los horarios para evitar penalizaciones. También coordina la seguridad y la comunicación con la asistencia. Es tan determinante en el resultado como el propio piloto.
@@ -3464,9 +3458,9 @@ COMPETICIÓN
 
 Competición · 7 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y dónde verlo
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el Citroën AX de Deyscom Motorsport que estará en la salida.
+Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 

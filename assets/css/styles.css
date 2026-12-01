@@ -1922,3 +1922,29 @@ body.cc-open .mobile-cta { display: none; }
 .post__body th { text-align: left; padding: 10px 12px; background: var(--ink-2); color: #fff; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .post__body td { padding: 10px 12px; border-top: 1px solid var(--line); color: var(--muted); vertical-align: top; }
 .post__body td strong { color: #fff; }
+/* Rally Experience: reservar turno o regalar con fecha abierta */
+.book__modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border: 0; margin: 0; padding: 0; }
+.book__modes legend { margin-bottom: 10px; padding: 0; }
+.book__mode { position: relative; display: block; }
+.book__mode input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.book__mode span { display: grid; gap: 4px; height: 100%; padding: 14px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--ink-2); transition: border-color .2s, background .2s; }
+.book__mode b { display: flex; align-items: center; gap: 8px; color: #fff; font-size: .95rem; }
+.book__mode b svg { width: 18px; height: 18px; color: var(--pink); }
+.book__mode small { color: var(--muted); font-size: .8rem; }
+.book__mode input:checked + span { border-color: var(--pink); background: var(--pink-soft); box-shadow: inset 0 0 0 1px var(--pink); }
+.book__mode input:focus-visible + span { outline: 2px solid var(--pink); outline-offset: 2px; }
+.book__mode--gift span { border-style: dashed; }
+.book__avail.is-gift { background: var(--pink-soft); color: #fff; }
+.pill.is-off span { opacity: .35; text-decoration: line-through; cursor: not-allowed; }
+@media (max-width: 520px) { .book__modes { grid-template-columns: 1fr; } }
+.gift { background: radial-gradient(ellipse at 85% 20%, rgba(255, 102, 196, .22), transparent 55%), var(--ink-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.gift__inner { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: start; }
+.gift__icon { font-size: clamp(4rem, 10vw, 7rem); line-height: 1; filter: drop-shadow(0 10px 30px rgba(255, 102, 196, .35)); }
+.gift h2 { margin: 6px 0 14px; }
+.feat-list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.feat-list li { display: grid; gap: 8px; padding: 16px; border: 1px solid var(--line-2); border-radius: var(--radius); background: rgba(12, 12, 15, .6); }
+.feat-list .ic { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--pink-soft); color: var(--pink); }
+.feat-list .ic svg { width: 18px; height: 18px; }
+.feat-list b { color: #fff; display: block; margin-bottom: 2px; }
+.feat-list span { color: var(--muted); font-size: .9rem; }
+@media (max-width: 800px) { .gift__inner { grid-template-columns: 1fr; gap: 10px; } .feat-list { grid-template-columns: 1fr; } }

@@ -344,13 +344,46 @@
   if (buy) {
     // Reserva de experiencias: un solo formulario (datos + día + turno) → lead en el CRM → enlace de pago general
     var bForm = $("form", buy), bMsg = $(".form-msg", buy), avail = $("[data-book-avail]", buy), bBtn = $('button[type="submit"]', buy);
+    var isGift = function () { var m = $("input[name=modo]:checked", bForm); return !!m && m.value === "regalo"; };
+    // Regalo con fecha abierta: misma experiencia y precio, sin día ni turno (lo elige quien lo recibe)
+    var giftEd = function () {
+      var any = edData[Object.keys(edData)[0]]; if (!any) return null;
+      return { id: "regalo", experiencia: any.experiencia, nombre: any.nombre, etiqueta: "Regalo · fecha abierta", precio: any.precio, stripe: any.stripe };
+    };
     var picked = function () {
+      if (isGift()) return giftEd();
       var d = $("input[name=dia]:checked", bForm), t = $("input[name=turno_pref]:checked", bForm);
       if (!d || !t) return null;
       var id = Object.keys(edData).filter(function (k) { return edData[k].fecha === d.value && edData[k].turno === t.value; })[0];
       return id ? edData[id] : null;
     };
     var refresh = function () {
+      var gift = isGift();
+      buy.classList.toggle("is-gift", gift);
+      $$("[data-mode-turno]", bForm).forEach(function (el) { el.hidden = gift; });
+      $$("[data-mode-regalo]", bForm).forEach(function (el) { el.hidden = !gift; });
+      var nl = $("[data-name-label]", bForm); if (nl) nl.textContent = gift ? "Tu nombre (quien regala)" : "Nombre y apellidos de quien conduce";
+      var cta = $("[data-buy-cta]", bForm), price = $("[data-buy-price]", bForm);
+      if (cta && price) cta.textContent = (gift ? "Regalar y pagar " : "Reservar y pagar ") + price.textContent;
+      if (!gift) {
+        // Solo se pueden elegir los turnos que existen ese día (p. ej. el domingo no hay turno de tarde)
+        var d = $("input[name=dia]:checked", bForm);
+        var turns = $$("input[name=turno_pref]", bForm), ok = null;
+        turns.forEach(function (t) {
+          var exists = !!d && Object.keys(edData).some(function (k) { return edData[k].fecha === d.value && edData[k].turno === t.value; });
+          t.disabled = !exists; t.closest(".pill").classList.toggle("is-off", !exists);
+          if (exists && !ok) ok = t;
+        });
+        var cur = $("input[name=turno_pref]:checked", bForm);
+        if ((!cur || cur.disabled) && ok) ok.checked = true;
+      }
+      if (gift) {
+        $$("[data-ed]").forEach(function (r) { r.classList.remove("is-picked"); });
+        avail.className = "book__avail full is-gift";
+        avail.textContent = "🎁 Fecha abierta: quien lo recibe elige día y turno entre las fechas disponibles.";
+        bBtn.disabled = false;
+        return;
+      }
       var e = picked();
       $$("[data-ed]").forEach(function (r) { r.classList.toggle("is-picked", !!e && r.getAttribute("data-ed") === e.id); });
       if (!e) { avail.textContent = "No hay turno ese día a esa hora: elige otra combinación."; bBtn.disabled = true; return; }
@@ -359,9 +392,24 @@
       avail.textContent = full ? "Ese turno está completo: elige otro." : e.etiqueta;
       bBtn.disabled = full;
     };
-    $$("input[name=dia], input[name=turno_pref]", bForm).forEach(function (i) { i.addEventListener("change", refresh); });
+    $$("input[name=dia], input[name=turno_pref], input[name=modo]", bForm).forEach(function (i) { i.addEventListener("change", refresh); });
+    var setGift = function (on) {
+      $$("input[name=modo]", bForm).forEach(function (m) { m.checked = (m.value === "regalo") === on; });
+      refresh();
+    };
+    // Enlaces «Regalar» de la misma página (#regalar): abren el formulario en modo regalo
+    $$('a[href$="#regalar"]').forEach(function (a) {
+      a.addEventListener("click", function (ev) {
+        var norm = function (x) { return x.replace(/\.html$/, "").replace(/\/+$/, ""); };
+        if (norm(a.pathname) !== norm(location.pathname)) return;
+        ev.preventDefault(); setGift(true);
+        buy.scrollIntoView({ behavior: "smooth", block: "start" });
+        try { history.replaceState(null, "", "#regalar"); } catch (err) { /* nada */ }
+      });
+    });
     var pick = function (id) {
       var e = edData[id]; if (!e) return;
+      $$("input[name=modo]", bForm).forEach(function (m) { m.checked = m.value === "turno"; });
       $$("input[name=dia]", bForm).forEach(function (i) { i.checked = i.value === e.fecha; });
       $$("input[name=turno_pref]", bForm).forEach(function (i) { i.checked = i.value === e.turno; });
       refresh();
@@ -380,10 +428,13 @@
       if (!bForm.checkValidity()) { bForm.reportValidity(); return; }
       bBtn.classList.add("is-loading"); bBtn.disabled = true;
       var data = formToObject(bForm);
-      delete data.dia; delete data.turno_pref;
+      var gift = isGift();
+      delete data.dia; delete data.turno_pref; delete data.modo;
       data.id = newId();
       data.formulario = cur.experiencia; data.servicio = cur.nombre; data.edicion = cur.id; data.fecha_elegida = cur.etiqueta; data.plazas = "1";
-      data.mensaje = "Preferencia: " + cur.etiqueta + (data.regalo ? " · Es un regalo" : "");
+      if (gift) { data.regalo = "sí"; data.etiquetas = "regalo"; }
+      data.mensaje = gift ? "🎁 Regalo con fecha abierta" + (data.para ? " para " + data.para : "") + ": quien lo recibe elige día y turno."
+        : "Preferencia: " + cur.etiqueta + (data.regalo ? " · Es un regalo" : "");
       data.pagina = location.pathname; data.fecha = new Date().toLocaleString("es-ES", { timeZone: "Europe/Madrid" });
       Object.assign(data, attribution());
       var item = { item_id: cur.id, item_name: cur.nombre + " · " + cur.etiqueta, price: Number(cur.precio) || 0, quantity: 1 };
@@ -405,11 +456,12 @@
         bBtn.classList.remove("is-loading"); bBtn.disabled = false;
         if (!CFG.SHEETS_ENDPOINT) window.open(waFromLead(data), "_blank", "noopener");
         bMsg.className = "form-msg is-ok";
-        bMsg.textContent = "¡Plaza reservada! Te enviamos el enlace de pago lo antes posible.";
+        bMsg.textContent = gift ? "¡Regalo reservado! Te enviamos el enlace de pago lo antes posible." : "¡Plaza reservada! Te enviamos el enlace de pago lo antes posible.";
         bForm.reset(); refresh();
       });
     });
     var hashBuy = location.hash.match(/^#reservar-(.+)$/); if (hashBuy && edData[hashBuy[1]]) pick(hashBuy[1]);
+    if (location.hash === "#regalar") setGift(true);
   }
   /* ---------- Experiencias: equipos interactivos, «Tu día», cifras y cuenta atrás ---------- */
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -1,11 +1,11 @@
 {
- "actualizado": "2026-11-18",
+ "actualizado": "2026-12-01",
  "ediciones": [
   {
-   "id": "dspilot-2026-12-04-manana",
+   "id": "dspilot-2027-01-23-manana",
    "experiencia": "ds-pilot-course",
    "nombre": "Rally Experience",
-   "fecha": "2026-12-04",
+   "fecha": "2027-01-23",
    "turno": "Mañana",
    "horario": "",
    "lugar": "Circuito El Hito (Cuenca)",
@@ -13,13 +13,13 @@
    "precio": 299,
    "stripe": "https://buy.stripe.com/9B63co7Tp3AjbJCbd11RC01",
    "estado": "Abierta",
-   "etiqueta": "Viernes 4 de diciembre · turno de mañana"
+   "etiqueta": "Sábado 23 de enero · turno de mañana"
   },
   {
-   "id": "dspilot-2026-12-04-tarde",
+   "id": "dspilot-2027-01-23-tarde",
    "experiencia": "ds-pilot-course",
    "nombre": "Rally Experience",
-   "fecha": "2026-12-04",
+   "fecha": "2027-01-23",
    "turno": "Tarde",
    "horario": "",
    "lugar": "Circuito El Hito (Cuenca)",
@@ -27,13 +27,13 @@
    "precio": 299,
    "stripe": "https://buy.stripe.com/9B63co7Tp3AjbJCbd11RC01",
    "estado": "Abierta",
-   "etiqueta": "Viernes 4 de diciembre · turno de tarde"
+   "etiqueta": "Sábado 23 de enero · turno de tarde"
   },
   {
-   "id": "dspilot-2026-12-05-manana",
+   "id": "dspilot-2027-01-24-manana",
    "experiencia": "ds-pilot-course",
    "nombre": "Rally Experience",
-   "fecha": "2026-12-05",
+   "fecha": "2027-01-24",
    "turno": "Mañana",
    "horario": "",
    "lugar": "Circuito El Hito (Cuenca)",
@@ -41,49 +41,7 @@
    "precio": 299,
    "stripe": "https://buy.stripe.com/9B63co7Tp3AjbJCbd11RC01",
    "estado": "Abierta",
-   "etiqueta": "Sábado 5 de diciembre · turno de mañana"
-  },
-  {
-   "id": "dspilot-2026-12-05-tarde",
-   "experiencia": "ds-pilot-course",
-   "nombre": "Rally Experience",
-   "fecha": "2026-12-05",
-   "turno": "Tarde",
-   "horario": "",
-   "lugar": "Circuito El Hito (Cuenca)",
-   "plazas": 16,
-   "precio": 299,
-   "stripe": "https://buy.stripe.com/9B63co7Tp3AjbJCbd11RC01",
-   "estado": "Abierta",
-   "etiqueta": "Sábado 5 de diciembre · turno de tarde"
-  },
-  {
-   "id": "dspilot-2026-12-06-manana",
-   "experiencia": "ds-pilot-course",
-   "nombre": "Rally Experience",
-   "fecha": "2026-12-06",
-   "turno": "Mañana",
-   "horario": "",
-   "lugar": "Circuito El Hito (Cuenca)",
-   "plazas": 16,
-   "precio": 299,
-   "stripe": "https://buy.stripe.com/9B63co7Tp3AjbJCbd11RC01",
-   "estado": "Abierta",
-   "etiqueta": "Domingo 6 de diciembre · turno de mañana"
-  },
-  {
-   "id": "dspilot-2026-12-06-tarde",
-   "experiencia": "ds-pilot-course",
-   "nombre": "Rally Experience",
-   "fecha": "2026-12-06",
-   "turno": "Tarde",
-   "horario": "",
-   "lugar": "Circuito El Hito (Cuenca)",
-   "plazas": 16,
-   "precio": 299,
-   "stripe": "https://buy.stripe.com/9B63co7Tp3AjbJCbd11RC01",
-   "estado": "Abierta",
-   "etiqueta": "Domingo 6 de diciembre · turno de tarde"
+   "etiqueta": "Domingo 24 de enero · turno de mañana"
   }
  ]
 }

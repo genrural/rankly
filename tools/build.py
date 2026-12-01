@@ -30,7 +30,7 @@ ITALIC = 'font-style="italic" '
 # Valores por defecto de content/ajustes.json (se editan desde el panel /admin)
 AJUSTES = {
     "telefono": PHONE, "telefono_visible": PHONE_TXT, "whatsapp": "34615972233", "email": EMAIL,
-    "aviso_superior": {"activo": True, "texto": "Rally Experience · 4, 5 y 6 de diciembre · plazas limitadas", "enlace": "experiencias.html"},
+    "aviso_superior": {"activo": True, "texto": "Rally Experience · 23 y 24 de enero · ¡También para regalar!", "enlace": "experiencias.html"},
     "pago_rally_experience": "https://buy.stripe.com/9B63co7Tp3AjbJCbd11RC01",
     "juego": {"activo": True, "premio": "un pack de productos de limpieza para tu coche", "fin": "2026-12-31"},
     "sheets_endpoint": "/api/index.php", "google_review": "", "ga4_id": "", "gtm_id": "", "search_console": "",
@@ -1466,12 +1466,12 @@ EVENTS = {
                  ("peugeot-206-deyscom-tramo-rally-vista-panoramica", "Paisaje de rally"), ("bmw-e36-rally-tierra-deyscom-motorsport", "BMW E36 en el aire")],
     ),
     "ds-pilot-course": dict(
-        name="Rally Experience", short="Rally Experience", intro_title="La Experiencia <span class='pink'>Rally</span> Deyscom", kicker="Curso de conducción · 4, 5 y 6 de diciembre", tag="4-6 dic · Cuenca",
+        name="Rally Experience", short="Rally Experience", intro_title="La Experiencia <span class='pink'>Rally</span> Deyscom", kicker="Curso de conducción · 23 y 24 de enero", tag="23-24 ene · Cuenca",
         teaser="Curso de rally de 4 horas sobre tierra: dos coches de tracción delantera y dos de propulsión trasera, instructor por grupo y grupos reducidos.",
         hero="peugeot-206-deyscom-horquilla-tramo-rally", card="peugeot-206-deyscom-curva-tramo-rally-paisaje", intro_img="bmw-e36-rally-tierra-contraluz-deyscom",
         lines=["Aprende", "<span class='pink'>a pilotar</span>", "<span class='outline'>en tierra</span>"],
         lead="¡Siente la emoción de conducir un auténtico coche de rally! 4 horas de adrenalina sobre tierra con dos coches de tracción delantera y dos de propulsión trasera, con instructores especializados.",
-        chips=["4, 5 y 6 de diciembre", "4 horas · mañana o tarde", "299 €"],
+        chips=["23 y 24 de enero", "4 horas · 3 turnos", "299 €", "🎁 También para regalar"],
         keywords="curso de pilotaje, curso conducción rally, curso conducción tierra, curso pilotaje Cuenca, curso de derrape, conducir coche de rally",
         partner=None, organizers=["Deyscom Motorsport"], poster=None, teams=False, race=True, intro="", ejercicios=[], incluye=[],
         team_size=4, team_note="cada uno con su color y su instructor", duration="PT4H", staff="Instructor cualificado por grupo",
@@ -1549,6 +1549,28 @@ def dates_block(slug=None, show_name=False):
     return f'<div class="dates reveal">{rows}</div>'
 
 
+def gift_block(slug):
+    """Bloque destacado: regalar la experiencia con fecha abierta."""
+    if slug != "ds-pilot-course":
+        return ""
+    pts = [("Fecha abierta", "Quien lo recibe elige día y turno cuando quiera, entre las fechas que publiquemos."),
+           ("Mismo precio", "299 € por persona, con pago online seguro en un minuto."),
+           ("A su nombre", "Te escribimos para dejar el regalo preparado a nombre de quien va a conducir.")]
+    li = "".join(f'<li><span class="ic">{I["check"]}</span><div><b>{t}</b><span>{d}</span></div></li>' for t, d in pts)
+    return f"""<section class="section gift" id="regalo">
+  <div class="container gift__inner">
+    <div class="gift__icon" aria-hidden="true">🎁</div>
+    <div class="reveal">
+      <span class="eyebrow">Tarjeta regalo · para cualquier fecha</span>
+      <h2>Regala la Rally Experience <span class="pink">con fecha abierta</span></h2>
+      <p class="lead">¿Buscas un regalo para alguien que vive el motor? Regálale 4 horas pilotando coches de rally sobre tierra. No hace falta que elijas fecha: <strong>la persona que lo recibe escoge el día y el turno que mejor le venga</strong>.</p>
+      <ul class="feat-list">{li}</ul>
+      <div class="btn-row mt-2"><a class="btn" href="ds-pilot-course.html#regalar">🎁 Regalar ahora · 299 €</a><a class="btn btn--wa" data-wa="un regalo de la Rally Experience" data-loc="regalo" href="#">{I['wa']} Preguntar por WhatsApp</a></div>
+    </div>
+  </div>
+</section>"""
+
+
 def buy_dialog(eds):
     """Formulario único de reserva: datos + día + turno → lead en el CRM → enlace de pago general."""
     data = {e["id"]: ed_public(e) for e in eds}
@@ -1565,16 +1587,21 @@ def buy_dialog(eds):
     <span class="eyebrow">Reserva tu plaza</span>
     <h3 class="book__title">{escape(EVENTS[eds[0]["experiencia"]]["name"])} · {price}</h3>
     <div class="form-grid">
-      <div class="field full"><label for="buy-n">Nombre y apellidos de quien conduce <span class="req">*</span></label><input class="input" id="buy-n" name="nombre" autocomplete="name" required></div>
+      <fieldset class="book__modes full">{legend("¿Qué quieres hacer?")}
+        <label class="book__mode"><input type="radio" name="modo" value="turno" checked><span><b>{I['cal']} Reservar un turno</b><small>Eliges día y turno ahora</small></span></label>
+        <label class="book__mode book__mode--gift"><input type="radio" name="modo" value="regalo"><span><b>🎁 Regalar · fecha abierta</b><small>Quien lo recibe elige la fecha</small></span></label>
+      </fieldset>
+      <div class="field full"><label for="buy-n"><span data-name-label>Nombre y apellidos de quien conduce</span> <span class="req">*</span></label><input class="input" id="buy-n" name="nombre" autocomplete="name" required></div>
       <div class="field"><label for="buy-t">Teléfono <span class="req">*</span></label>{tel_input("buy-t")}</div>
       <div class="field"><label for="buy-e">Email <span class="req">*</span></label><input class="input" id="buy-e" name="email" type="email" autocomplete="email" required placeholder="tu@email.com"></div>
-      <fieldset class="pills full">{legend("Día que prefieres")}{day_opts}</fieldset>
-      <fieldset class="pills full">{legend("Turno que prefieres")}{turn_opts}</fieldset>
+      <div class="field full" data-mode-regalo hidden><label for="buy-para">¿Para quién es el regalo? <span class="muted">(opcional)</span></label><input class="input" id="buy-para" name="para" autocomplete="off" placeholder="Nombre de quien va a conducir"></div>
+      <fieldset class="pills full" data-mode-turno>{legend("Día que prefieres")}{day_opts}</fieldset>
+      <fieldset class="pills full" data-mode-turno>{legend("Turno que prefieres")}{turn_opts}</fieldset>
       <p class="book__avail full" data-book-avail aria-live="polite"></p>
-      <label class="check full"><input type="checkbox" name="regalo" value="sí"> <span>Es un regalo 🎁</span></label>
+      <label class="check full" data-mode-turno><input type="checkbox" name="regalo" value="sí"> <span>Es un regalo para esta fecha 🎁</span></label>
       {consent()}
     </div>
-    <p class="book__note">{I["users"]} <span>Grupos reducidos. Si el turno que eliges no se completa, te reubicaremos en otro turno y te avisaremos con antelación.</span></p>
+    <p class="book__note" data-mode-turno>{I["users"]} <span>Grupos reducidos. Si el turno que eliges no se completa, te reubicaremos en otro turno y te avisaremos con antelación.</span></p>
     <div class="buy__total"><span>Total</span><b data-buy-price>{price}</b></div>
     <button class="btn btn--block" type="submit">{I['ticket']} <span data-buy-cta>Reservar y pagar {price}</span></button>
     <p class="buy__note">🔒 Pago online seguro. Recibes la confirmación por email.</p>
@@ -1780,6 +1807,7 @@ def event_page(slug):
     </div>
   </div>
 </section>
+{gift_block(slug)}
 {facts_box(slug, "La jornada en datos")}
 <section class="section section--ink">
   <div class="container">
@@ -1863,8 +1891,8 @@ def experiencias():
                 "experiencias", "las experiencias de rally", "bmw-e36-rally-tierra-contraluz-deyscom", lds,
                 "experiencia rally, conducir coche de rally, curso de pilotaje, curso conducción tierra, regalo experiencia motor, Circuito El Hito") + header("experiencias")
     html += hero("Experiencias", ["Ponte", "<span class='pink'>al volante</span>", "<span class='outline'>de un rally</span>"],
-                 "Rally Experience: 4 horas de rally sobre tierra en el Circuito El Hito (Cuenca) con dos coches de tracción delantera y dos de propulsión trasera. 4, 5 y 6 de diciembre, turno de mañana o tarde. 299 €.",
-                 "XP", "bmw-e36-rally-tierra-contraluz-deyscom", ["4 · 5 · 6 de diciembre", "Mañana o tarde", "299 €"], "las experiencias de rally",
+                 "Rally Experience: 4 horas de rally sobre tierra en el Circuito El Hito (Cuenca) con dos coches de tracción delantera y dos de propulsión trasera. 23 y 24 de enero: sábado por la mañana, sábado por la tarde o domingo por la mañana. También para regalar con fecha abierta. 299 €.",
+                 "XP", "bmw-e36-rally-tierra-contraluz-deyscom", ["23 y 24 de enero", "3 turnos", "299 € · también para regalar"], "las experiencias de rally",
                  ("Ver fechas", "#fechas"))
     html += ticker(["Rally Experience", "Circuito El Hito", "Tracción delantera", "Propulsión trasera", "Tierra", "4 horas"])
     html += f"""<section class="section" id="experiencias">
@@ -1898,7 +1926,7 @@ def experiencias():
   </div>
 </section>
 {related_section("experiencias")}
-{mega_cta("Regala <span class='outline'>adrenalina</span>", "Una jornada de rally en tierra es el regalo perfecto para cualquier apasionado del motor.", "regalar una experiencia de rally", ("Ver fechas", "#fechas"))}
+{mega_cta("Regala <span class='outline'>adrenalina</span>", "Una jornada de rally en tierra es el regalo perfecto para cualquier apasionado del motor.", "regalar una experiencia de rally", ("🎁 Regalar con fecha abierta", "ds-pilot-course.html#regalar"))}
 """
     return event_cta(html + footer(), eds)
 
@@ -1906,11 +1934,13 @@ def experiencias():
 def events_promo():
     """Bloque de la home: Rally Experience (sin el evento Eurocem)."""
     eds = editions("ds-pilot-course")
-    days = sorted(dict.fromkeys(int(e["fecha"][8:]) for e in eds))
-    when = (", ".join(map(str, days[:-1])) + " y " + str(days[-1]) + " de diciembre") if len(days) > 1 else (f"{days[0]} de diciembre" if days else "Próximas fechas")
-    feats = [("cal", when, "Turno de mañana o de tarde en el Circuito El Hito (Cuenca)."),
+    fechas = sorted(dict.fromkeys(e["fecha"] for e in eds))
+    days = [str(int(f[8:])) for f in fechas]
+    mes = MESES[int(fechas[-1][5:7]) - 1] if fechas else ""
+    when = (", ".join(days[:-1]) + " y " + days[-1] + f" de {mes}") if len(days) > 1 else (f"{days[0]} de {mes}" if days else "Próximas fechas")
+    feats = [("cal", when, f"{len(eds)} turnos en el Circuito El Hito (Cuenca): " + ", ".join(f"{DIAS[date(*map(int, e['fecha'].split('-'))).weekday()]} por la {e.get('turno', '').lower()}" for e in eds) + "." if eds else "Circuito El Hito (Cuenca)."),
+             ("helmet", "🎁 Regálala con fecha abierta", "Quien la recibe elige día y turno cuando quiera."),
              ("car", "4 coches de rally", "Dos de tracción delantera y dos de propulsión trasera, preparados para competir."),
-             ("helmet", "Instructores especializados", "Te explican cada ejercicio y te corrigen en pista."),
              ("ticket", "299 € por persona", "Grupos reducidos. Si un turno no se completa, te reubicamos en otro.")]
     f = "".join(f'<li><span class="ic">{I[ic]}</span><div><b>{t}</b><span>{d}</span></div></li>' for ic, t, d in feats)
     return f"""<section class="course-promo">
