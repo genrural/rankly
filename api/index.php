@@ -70,6 +70,31 @@ function kv_set(string $k, $v, int $ttl = 0): void {
 }
 function kv_del(string $k): void { db()->prepare('DELETE FROM kv WHERE k = ?')->execute([$k]); }
 
+function save_config(array $c): void {
+    $f = data_dir() . '/config.json';
+    file_put_contents($f, json_encode($c, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
+    @chmod($f, 0600);
+}
+
+/** Guarda la clave restringida de Stripe tras comprobar que funciona (solo lectura de pagos y enlaces de pago). */
+function stripe_connect(string $key): array {
+    $key = trim($key);
+    if (!preg_match('/^(rk|sk)_(live|test)_[A-Za-z0-9]{10,}$/', $key)) return ['ok' => false, 'error' => 'La clave no tiene el formato de Stripe. Debe empezar por rk_live_ (clave restringida).'];
+    $c = config(); $old = $c['stripe_key'] ?? null; $c['stripe_key'] = $key; save_config($c);
+    try {
+        stripe_get('checkout/sessions', ['limit' => 1]);
+        stripe_get('payment_links', ['limit' => 1]);
+    } catch (Throwable $e) {
+        if ($old) $c['stripe_key'] = $old; else unset($c['stripe_key']);
+        save_config($c);
+        if (str_starts_with($e->getMessage(), 'no se pudo conectar')) return ['ok' => false, 'error' => 'No se pudo conectar con Stripe desde el servidor. Inténtalo de nuevo en unos minutos.'];
+        return ['ok' => false, 'error' => 'Stripe no acepta la clave (' . $e->getMessage() . '). Revisa que la hayas copiado entera y que tenga permiso de lectura en «Checkout Sessions» y «Payment Links».'];
+    }
+    kv_del('stripe_recent');
+    $sync = sync_stripe();
+    return ['ok' => true, 'modo' => str_contains($key, '_test_') ? 'pruebas' : 'real', 'nuevas' => $sync['nuevas'] ?? 0];
+}
+
 function config(): array {
     $f = data_dir() . '/config.json';
     return is_file($f) ? (json_decode((string) file_get_contents($f), true) ?: []) : [];
@@ -247,7 +272,8 @@ function api(array $req): array {
             maybe_sync_stripe();
             $leads = leads_all();
             return ['ok' => true, 'user' => $s, 'estados' => ESTADOS, 'leads' => $leads, 'activity' => array_reverse(activity_all()), 'ediciones' => editions($leads),
-                'presupuestos' => quotes_all(), 'ventas' => sales_all(), 'stripe' => (bool) stripe_key()];
+                'presupuestos' => quotes_all(), 'ventas' => sales_all(), 'stripe' => (bool) stripe_key(),
+                'stripe_modo' => stripe_key() ? (str_contains(stripe_key(), '_test_') ? 'pruebas' : 'real') : ''];
         case 'update': return update_lead((string) ($req['id'] ?? ''), (array) ($req['fields'] ?? []), $s);
         case 'note':
             $t = trim((string) ($req['text'] ?? ''));
@@ -280,6 +306,13 @@ function api(array $req): array {
             save_users($all);
             return ['ok' => true, 'email' => $email, 'password' => $pass];
         case 'syncStripe': return sync_stripe();
+        case 'stripeConnect':
+            if (!$admin) return ['ok' => false, 'error' => 'Solo el administrador puede conectar Stripe.'];
+            return stripe_connect((string) ($req['key'] ?? ''));
+        case 'stripeDisconnect':
+            if (!$admin) return ['ok' => false, 'error' => 'Solo el administrador puede desconectar Stripe.'];
+            $c = config(); unset($c['stripe_key']); save_config($c);
+            return ['ok' => true];
         case 'quote': return create_quote($req, $s);
         case 'quotePdf':
             $r = db()->prepare('SELECT html FROM presupuestos WHERE numero = ?'); $r->execute([(string) $req['numero']]); $row = $r->fetch();
@@ -320,7 +353,8 @@ function sales_all(): array { return array_map(fn($r) => json_decode($r['data'],
 function stripe_get(string $path, array $params = []): array {
     $ch = curl_init('https://api.stripe.com/v1/' . $path . ($params ? '?' . http_build_query($params) : ''));
     curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 25, CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . stripe_key()]]);
-    $body = (string) curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+    $body = (string) curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); $err = curl_error($ch); curl_close($ch);
+    if ($code === 0) throw new RuntimeException('no se pudo conectar con Stripe desde el servidor (' . $err . ')');
     $d = json_decode($body, true) ?: [];
     if ($code !== 200) throw new RuntimeException('Stripe ' . $code . ': ' . ($d['error']['message'] ?? ''));
     return $d;

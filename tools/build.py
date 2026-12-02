@@ -3693,7 +3693,21 @@ def crm_page():
 
     <section class="crm-view" id="view-ventas" hidden>
       <div class="crm-cal-head"><p class="crm-muted" id="crm-stripe-status">Pagos de Stripe de las experiencias. Se sincronizan solos cada 15 minutos.</p>
-        <button class="cbtn cbtn--pink cbtn--sm" type="button" id="crm-sync-stripe">↻ Sincronizar con Stripe</button></div>
+        <div class="crm-stripe-btns"><button class="cbtn cbtn--sm" type="button" id="crm-stripe-off" data-admin hidden>Desconectar Stripe</button>
+        <button class="cbtn cbtn--pink cbtn--sm" type="button" id="crm-sync-stripe">↻ Sincronizar con Stripe</button></div></div>
+      <form class="crm-box crm-form crm-stripe" id="crm-stripe-connect" hidden>
+        <h2>Conectar Stripe</h2>
+        <p class="crm-muted">Con Stripe conectado, cada pago de las experiencias aparece aquí solo: pasa el lead a «Ganado», descuenta la plaza y te avisa por email. Tarda 2 minutos:</p>
+        <ol class="crm-stripe__steps">
+          <li>Entra en <a href="https://dashboard.stripe.com/apikeys" target="_blank" rel="noopener">Stripe → Desarrolladores → Claves de API</a> (con tu cuenta en modo real, no en «modo de prueba»).</li>
+          <li>Pulsa <b>«Crear clave restringida»</b>, elige que la usarás para una integración propia y ponle de nombre <b>CRM Deyscom</b>.</li>
+          <li>En permisos, deja todo en «Ninguno» salvo <b>Checkout Sessions → Lectura</b> y <b>Payment Links → Lectura</b>. Crea la clave.</li>
+          <li>Copia la clave (empieza por <code>rk_live_</code>) y pégala aquí:</li>
+        </ol>
+        <div class="crm-stripe__row"><label class="dw-full">Clave restringida de Stripe<input class="cin" id="crm-stripe-key" type="password" autocomplete="off" spellcheck="false" placeholder="rk_live_…" required></label>
+          <button class="cbtn cbtn--pink" type="submit">Conectar</button></div>
+        <p class="crm-muted crm-stripe__safe">🔒 La clave se guarda en el servidor de la web, fuera de la parte pública, y solo permite <b>leer</b> pagos: no puede cobrar, devolver ni mover dinero.</p>
+      </form>
       <div class="crm-kpis crm-kpis--4" id="crm-sales-kpis"></div>
       <div class="crm-box"><h2>Ocupación por fecha</h2><div id="crm-sales-eds"></div></div>
       <div class="crm-box"><h2>Ventas</h2><div class="crm-table-wrap crm-table-wrap--flat"><table class="crm-table" id="crm-sales">

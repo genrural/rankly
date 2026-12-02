@@ -312,7 +312,7 @@
       state.activity = res.activity || [];
       var eds = res.ediciones && res.ediciones.length ? res.ediciones : (window.DM_EDICIONES || []);
       state.ediciones = eds.slice().sort(function (a, b) { return (a.fecha + (a.turno === "Tarde" ? 1 : 0)) < (b.fecha + (b.turno === "Tarde" ? 1 : 0)) ? -1 : 1; });
-      state.ventas = res.ventas || []; state.stripe = !!res.stripe;
+      state.ventas = res.ventas || []; state.stripe = !!res.stripe; state.stripeModo = res.stripe_modo || "";
       state.presupuestos = res.presupuestos || [];
       fillFilters(); render();
       $("#crm-sync").textContent = "Actualizado " + new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
@@ -738,14 +738,36 @@
     $("#crm-sales tbody").innerHTML = sales.map(function (v) {
       return '<tr' + (v.lead_id ? ' data-open="' + esc(v.lead_id) + '" tabindex="0"' : "") + '><td data-l="Fecha"><span class="crm-muted">' + fmtDate(parseDate(v.fecha), true) + '</span></td><td data-l="Cliente"><b>' + esc(v.cliente) + "</b><br><span class=\"crm-muted\">" + esc(v.email) + "</span></td>" +
         '<td data-l="Experiencia">' + esc(v.experiencia) + '<br><span class="crm-muted">' + esc(v.fecha_edicion) + '</span></td><td data-l="Plazas">' + esc(v.plazas) + '</td><td data-l="Importe"><b>' + money2(num(v.importe)) + "</b></td></tr>";
-    }).join("") || '<tr><td colspan="5" class="crm-empty">' + (state.stripe || state.demo ? "Todavía no hay ventas." : "Conecta Stripe (README → Ventas con Stripe) para ver aquí los pagos.") + "</td></tr>";
+    }).join("") || '<tr><td colspan="5" class="crm-empty">' + (state.stripe || state.demo ? "Todavía no hay ventas." : "Conecta Stripe (arriba) para ver aquí los pagos.") + "</td></tr>";
     $("#crm-pending tbody").innerHTML = pend.map(function (l) {
       var e = edById(l.edicion);
       return '<tr data-open="' + esc(l.id) + '" tabindex="0"><td data-l="Fecha"><span class="crm-muted">' + fmtDate(l._date, true) + '</span></td><td data-l="Nombre"><b>' + esc(l.nombre) + '</b></td><td data-l="Contacto">' + esc(l.telefono) + "<br><span class=\"crm-muted\">" + esc(l.email) + "</span></td>" +
         '<td data-l="Experiencia">' + esc(e ? edTitle(e) : l.servicio) + '</td><td data-l="Estado"><span class="' + estadoClass(l.estado) + '">' + esc(l.estado) + "</span></td></tr>";
     }).join("") || '<tr><td colspan="5" class="crm-empty">Nadie pendiente de pago.</td></tr>';
-    $("#crm-stripe-status").textContent = state.demo ? "Modo demostración: ventas de ejemplo." : state.stripe ? "Pagos de Stripe de las experiencias. Se sincronizan solos cada 15 minutos." : "Stripe aún no está conectado: falta la clave de Stripe en el hosting (README → Ventas con Stripe).";
+    $("#crm-stripe-status").textContent = state.demo ? "Modo demostración: ventas de ejemplo." : state.stripe ? "Pagos de Stripe de las experiencias. Se sincronizan solos cada 15 minutos." : "Stripe aún no está conectado.";
+    stripeUi();
   }
+  function stripeUi() {
+    var admin = state.user && state.user.rol === "admin";
+    $("#crm-stripe-connect").hidden = state.demo || state.stripe || !admin;
+    $("#crm-stripe-off").hidden = state.demo || !state.stripe || !admin;
+    $("#crm-sync-stripe").hidden = !state.demo && !state.stripe;
+    if (state.stripe && state.stripeModo === "pruebas") $("#crm-stripe-status").textContent = "Stripe conectado en MODO DE PRUEBA: los pagos reales no aparecerán. Desconecta y usa una clave rk_live_.";
+  }
+  $("#crm-stripe-connect").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var inp = $("#crm-stripe-key"), b = $("button[type=submit]", this);
+    if (!inp.value.trim()) { inp.focus(); return; }
+    b.disabled = true; b.textContent = "Comprobando…";
+    api("stripeConnect", { key: inp.value.trim() })
+      .then(function (res) { inp.value = ""; toast("Stripe conectado" + (res.modo === "pruebas" ? " (modo de prueba)" : "") + (res.nuevas ? " · " + res.nuevas + " ventas importadas" : "")); return load(); })
+      .catch(function (e) { toast(e.message, true); })
+      .then(function () { b.disabled = false; b.textContent = "Conectar"; });
+  });
+  $("#crm-stripe-off").addEventListener("click", function () {
+    if (!confirm("¿Desconectar Stripe? Las ventas ya importadas se quedan; las nuevas dejarán de aparecer hasta que lo vuelvas a conectar.")) return;
+    api("stripeDisconnect").then(function () { toast("Stripe desconectado"); return load(); }).catch(function (e) { toast(e.message, true); });
+  });
   $("#crm-sync-stripe").addEventListener("click", function () {
     var b = this; b.disabled = true;
     api("syncStripe").then(function (res) { toast(res.nuevas ? res.nuevas + (res.nuevas === 1 ? " venta nueva" : " ventas nuevas") : "Todo al día: no hay ventas nuevas"); return load(); })

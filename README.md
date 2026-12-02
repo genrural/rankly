@@ -346,8 +346,8 @@ En Cloudflare Pages:
    - Mientras un turno no tenga enlace, la web recoge la reserva y os avisa para cobrarla a mano.
 3. **Clave para el CRM:**
    1. En Stripe → Desarrolladores → Claves de API → **Crear clave restringida**, con solo **Checkout Sessions: lectura** y **Payment Links: lectura**.
-   2. Por SFTP, crea el archivo `/deyscom-datos/config.json` (fuera de la web) con `{"stripe_key": "rk_live_…"}`. Nunca la pegues en el código ni en el repositorio.
-4. Desde el CRM → Ventas, el botón «Sincronizar con Stripe» lo prueba al momento.
+   2. En el CRM → **Ventas** → «Conectar Stripe», pega la clave y pulsa **Conectar** (solo administradores). Se comprueba con Stripe y se guarda en `/deyscom-datos/config.json`, fuera de la web. Nunca la pegues en el código ni en el repositorio.
+4. Desde el CRM → Ventas, el botón «Sincronizar con Stripe» trae los pagos al momento; «Desconectar Stripe» borra la clave.
 
 **Notas**
 - Las devoluciones (reembolsos) no se descuentan solas: si devolvéis una plaza, pasad el lead a «Perdido» en el CRM y se libera la plaza.
