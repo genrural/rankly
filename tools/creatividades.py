@@ -98,9 +98,14 @@ class F:
         svg = ICON[ic].replace("<svg ", f'<svg style="width:{self.z(30)}px;height:{self.z(30)}px" ', 1)
         return f'<span class="chip" style="font-size:{self.z(29)}px;padding:{self.z(14)}px {self.z(22)}px;gap:{self.z(12)}px">{svg}{t}</span>'
 
-    def facts(self, extra=None, mt=24):
-        chips = [self.chip("cal", "Sáb 23 y dom 24 de enero"), self.chip("pin", "Circuito El Hito · a 1 h de Madrid")] + ([self.chip(*extra)] if extra else [])
+    def facts(self, extra=None, mt=24, dates=True):
+        chips = ([self.chip("cal", "Sáb 23 y dom 24 de enero")] if dates else []) + [self.chip("pin", "Circuito El Hito (Cuenca) · a 1 h de Madrid")] + ([self.chip(*extra)] if extra else [])
         return f'<div style="margin-top:{self.z(mt)}px;display:flex;flex-wrap:wrap;gap:{self.z(12)}px">{"".join(chips)}</div>'
+
+    def brand(self, size=50):
+        """Marca del producto, bien visible en todas las piezas."""
+        return (f'<div class="disp" style="display:inline-block;font-size:{self.z(size)}px;padding:{self.z(10)}px {self.z(18)}px {self.z(8)}px;'
+                f'border:3px solid var(--pink);border-radius:10px;background:rgba(11,11,14,.55);line-height:1">Rally <span class="pink">Experience</span></div>')
 
     def web(self):
         return f'<p class="web" style="font-size:{self.z(30)}px;margin-top:{self.z(20)}px">deyscom.com</p>'
@@ -111,75 +116,93 @@ def page(fonts, body, H):
 
 
 def foto(name):
-    return (FOTOS / f"{name}.jpg").as_uri()
+    """Fotos de tierra con las matrículas difuminadas (creatividades/fotos-base)."""
+    return (ROOT / "creatividades/fotos-base" / f"{name}.jpg").as_uri()
+
+
+def photo_top(f, name, ratio, pos="50% 50%"):
+    ph = round(f.H * ratio)
+    return ph, f"""
+<img class="bg" src="{foto(name)}" style="height:{ph}px;object-position:{pos}">
+<div class="layer" style="top:0;height:{f.top + 300}px;background:linear-gradient(180deg,rgba(0,0,0,.6),transparent)"></div>
+<div class="layer" style="top:{ph - 340}px;bottom:0;background:linear-gradient(180deg,transparent 0,var(--ink) 320px)"></div>"""
+
+
+def h1(f, html, size, mt=18, mb=18, nowrap=False):
+    return f'<h1 class="disp" style="font-size:{f.z(size)}px;margin:{f.z(mt)}px 0 {f.z(mb)}px{";white-space:nowrap" if nowrap else ""}">{html}</h1>'
+
+
+def para(f, text, size=32, mw=930):
+    return f'<p style="font-size:{f.z(size)}px;line-height:1.35;font-weight:500;color:#e6e6ee;max-width:{mw}px">{text}</p>'
 
 
 def venta_1(f):
-    """Venta 1 · La emoción: «Conduce un coche de rally». Fechas, lugar, precio y reserva."""
-    ph = round(f.H * (0.58 if f.H > 1400 else 0.6))
-    return f"""
-<img class="bg" src="{foto('peugeot-206-rally-tierra-deyscom-motorsport')}" style="height:{ph}px;object-position:50% 60%">
-<div class="layer" style="top:0;height:{f.top + 320}px;background:linear-gradient(180deg,rgba(0,0,0,.65),transparent)"></div>
-<div class="layer" style="top:{ph - 360}px;bottom:0;background:linear-gradient(180deg,transparent 0,var(--ink) 340px)"></div>
+    """Venta 1 · La emoción: «Conduce un coche de rally»."""
+    _, bg = photo_top(f, "p206-derrape", 0.6 if f.H > 1400 else 0.62, "50% 60%")
+    return bg + f"""
 <div class="lay" style="{f.lay()}">
   {f.bar('Plazas limitadas')}
-  <div style="margin-top:auto">
-    {f.eyebrow('Rally Experience · Deyscom')}
-    <h1 class="disp" style="font-size:{f.z(96)}px;margin:{f.z(22)}px 0 {f.z(20)}px;white-space:nowrap">Conduce un<br><span class="pink">coche de rally</span></h1>
-    <p style="font-size:{f.z(33)}px;line-height:1.35;font-weight:500;color:#e6e6ee;max-width:930px">Pilota coches de rally con monitores en pista. Sin experiencia previa: solo necesitas carnet.</p>
-    {f.facts(("users", "Máx. 16 por turno"))}
-  </div>
-  <div class="foot" style="margin-top:{f.z(40)}px"><div>{f.cta('Reserva tu plaza', 'cal')}{f.web()}</div>{f.price(100)}</div>
+  <div style="margin-top:auto">{f.brand()}
+    {h1(f, 'Conduce un<br><span class="pink">coche de rally</span>', 96, nowrap=True)}
+    {para(f, 'Con monitores en pista y sin experiencia previa: solo necesitas carnet.')}
+    {f.facts(("users", "Máx. 16 por turno"))}</div>
+  <div class="foot" style="margin-top:{f.z(38)}px"><div>{f.cta('Reserva tu plaza', 'cal')}{f.web()}</div>{f.price(100)}</div>
 </div>"""
 
 
 def venta_2(f):
-    """Venta 2 · Las fechas: los 3 turnos en tarjetas."""
+    """Venta 2 · Los turnos, con el coche bien visible."""
+    _, bg = photo_top(f, "bmw-polvo", 0.5 if f.H > 1400 else 0.52, "62% 55%")
     slots = [("Sáb", "23", "Mañana"), ("Sáb", "23", "Tarde"), ("Dom", "24", "Mañana")]
-    cards = "".join(f'<div style="flex:1;padding:{f.z(30)}px 10px {f.z(28)}px;border-radius:22px;background:rgba(20,20,25,.92);border:2px solid rgba(255,102,196,.55);text-align:center">'
-                    f'<div style="font-size:{f.z(26)}px;font-weight:700;letter-spacing:.18em;color:var(--muted);text-transform:uppercase">{d}</div>'
-                    f'<div class="disp" style="font-size:{f.z(120)}px;margin:{f.z(8)}px 0 2px">{n}</div><div style="font-size:{f.z(26)}px;font-weight:700;letter-spacing:.14em;color:var(--muted)">ENERO</div>'
-                    f'<div style="display:inline-block;margin-top:{f.z(18)}px;padding:{f.z(10)}px {f.z(22)}px;border-radius:100px;background:var(--pink);color:#000;font-size:{f.z(28)}px;font-weight:700">{t}</div></div>'
+    cards = "".join(f'<div style="flex:1;padding:{f.z(24)}px 10px {f.z(22)}px;border-radius:20px;background:rgba(20,20,25,.95);border:2px solid rgba(255,102,196,.55);text-align:center">'
+                    f'<div style="font-size:{f.z(24)}px;font-weight:700;letter-spacing:.18em;color:var(--muted);text-transform:uppercase">{d}</div>'
+                    f'<div class="disp" style="font-size:{f.z(100)}px;margin:{f.z(6)}px 0 2px">{n}</div><div style="font-size:{f.z(24)}px;font-weight:700;letter-spacing:.14em;color:var(--muted)">ENERO</div>'
+                    f'<div style="display:inline-block;margin-top:{f.z(14)}px;padding:{f.z(9)}px {f.z(20)}px;border-radius:100px;background:var(--pink);color:#000;font-size:{f.z(26)}px;font-weight:700">{t}</div></div>'
                     for d, n, t in slots)
-    chip = lambda ic, t: f'<span class="chip" style="font-size:{f.z(30)}px;padding:{f.z(14)}px {f.z(22)}px;gap:{f.z(12)}px">{ICON[ic].replace("<svg ", f"<svg style=width:{f.z(30)}px;height:{f.z(30)}px ", 1)}{t}</span>'
-    return f"""
-<img class="bg" src="{foto('bmw-e36-rally-tierra-contraluz-deyscom')}" style="height:{f.H}px;object-position:62% 50%">
-<div class="layer" style="inset:0;background:linear-gradient(180deg,rgba(11,11,14,.8) 0,rgba(11,11,14,.35) 36%,rgba(11,11,14,.9) 62%,var(--ink) 100%)"></div>
+    return bg + f"""
 <div class="lay" style="{f.lay()}">
   {f.bar('Solo 3 turnos', pink=False)}
-  <div style="margin-top:{f.z(90)}px">{f.eyebrow('Rally Experience · 23 y 24 de enero')}
-    <h1 class="disp" style="font-size:{f.z(112)}px;margin-top:{f.z(20)}px">Elige tu turno<br><span class="pink">y pilota</span></h1>
-    <p style="margin-bottom:{f.z(30)}px;font-size:{f.z(33)}px;line-height:1.35;font-weight:500;color:#e6e6ee;margin-top:{f.z(18)}px;max-width:900px">Pilota coches de rally de tracción delantera y propulsión trasera, con monitores en pista.</p></div>
-  <div style="margin-top:auto;display:flex;gap:{f.z(22)}px">{cards}</div>
-  <div style="margin-top:{f.z(26)}px;display:flex;flex-wrap:wrap;gap:{f.z(14)}px">{chip('pin', 'Circuito El Hito · a 1 h de Madrid')}{chip('users', 'Máx. 16 por turno')}</div>
-  <div class="foot" style="margin-top:{f.z(44)}px"><div>{f.cta('Reserva tu plaza', 'cal')}{f.web()}</div>{f.price(96)}</div>
+  <div style="margin-top:auto">{f.brand()}
+    {h1(f, 'Elige tu <span class="pink">turno</span>', 100, nowrap=True)}</div>
+  <div style="display:flex;gap:{f.z(18)}px">{cards}</div>
+  {f.facts(("users", "Máx. 16 por turno"), mt=22, dates=False)}
+  <div class="foot" style="margin-top:{f.z(36)}px"><div>{f.cta('Reserva tu plaza', 'cal')}{f.web()}</div>{f.price(96)}</div>
 </div>"""
 
 
 def venta_3(f):
-    """Venta 3 · Qué incluye: lista de beneficios."""
-    items = [("clock", "Conducción 100 % práctica", "Ejercicios por zonas y vueltas al circuito completo"),
-             ("car", "4 coches de rally", "2 de tracción delantera y 2 de propulsión trasera"),
-             ("helmet", "Monitores en pista", "Totalmente práctico: te explican y te corrigen"),
+    """Venta 3 · Qué incluye."""
+    _, bg = photo_top(f, "p206-molar", 0.56 if f.H > 1400 else 0.58, "70% 80%")
+    items = [("car", "4 coches de rally", "2 de tracción delantera y 2 de propulsión trasera"),
+             ("helmet", "Monitores en pista", "100 % práctico: te explican y te corrigen"),
              ("shield", "Seguro incluido", "Solo necesitas carnet de conducir")]
-    li = "".join(f'<li style="display:flex;gap:{f.z(26)}px;align-items:center;padding:{f.z(16)}px 0;border-bottom:2px solid rgba(255,255,255,.1)">'
-                 f'<span style="flex:none;width:{f.z(84)}px;height:{f.z(84)}px;border-radius:20px;background:rgba(255,102,196,.16);color:var(--pink);display:grid;place-items:center">'
-                 f'<span style="width:{f.z(44)}px;height:{f.z(44)}px;display:block">{ICON[ic]}</span></span>'
-                 f'<div><b style="display:block;font-family:Jost;font-style:italic;font-weight:800;font-size:{f.z(42)}px;line-height:1.05;text-transform:uppercase">{t}</b>'
-                 f'<span style="font-size:{f.z(29)}px;line-height:1.3;font-weight:500;color:var(--muted)">{d}</span></div></li>' for ic, t, d in items)
-    ph = round(f.H * (0.46 if f.H > 1400 else 0.4))
-    return f"""
-<img class="bg" src="{foto('bmw-e36-rally-tierra-deyscom-motorsport')}" style="height:{ph}px;object-position:50% 55%">
-<div class="layer" style="top:0;height:{f.top + 260}px;background:linear-gradient(180deg,rgba(0,0,0,.6),transparent)"></div>
-<div class="layer" style="top:{ph - 240}px;height:240px;background:linear-gradient(180deg,transparent,var(--ink))"></div>
-<div class="stripes" style="right:-170px;top:-140px;width:{f.z(260)}px;height:{round(ph * 0.72)}px;opacity:.9"></div>
+    li = "".join(f'<li style="display:flex;gap:{f.z(22)}px;align-items:center;padding:{f.z(14)}px 0;border-bottom:2px solid rgba(255,255,255,.1)">'
+                 f'<span style="flex:none;width:{f.z(72)}px;height:{f.z(72)}px;border-radius:18px;background:rgba(255,102,196,.16);color:var(--pink);display:grid;place-items:center">'
+                 f'<span style="width:{f.z(38)}px;height:{f.z(38)}px;display:block">{ICON[ic]}</span></span>'
+                 f'<div><b style="display:block;font-family:Jost;font-style:italic;font-weight:800;font-size:{f.z(38)}px;line-height:1.05;text-transform:uppercase">{t}</b>'
+                 f'<span style="font-size:{f.z(27)}px;line-height:1.3;font-weight:500;color:var(--muted)">{d}</span></div></li>' for ic, t, d in items)
+    return bg + f"""
 <div class="lay" style="{f.lay()}">
-  {f.bar(None)}
-  <div style="margin-top:auto">{f.eyebrow('Rally Experience · Todo incluido')}
-    <h1 class="disp" style="font-size:{f.z(84)}px;margin:{f.z(16)}px 0 {f.z(4)}px">Tu día de <span class="pink">piloto</span></h1>
-    <ul style="list-style:none;margin-top:{f.z(6)}px">{li}</ul>
-    {f.facts(mt=22)}</div>
+  {f.bar('Todo incluido')}
+  <div style="margin-top:auto">{f.brand()}
+    {h1(f, 'Tu día de <span class="pink">piloto</span>', 92, mb=6, nowrap=True)}
+    <ul style="list-style:none">{li}</ul>
+    {f.facts(mt=20)}</div>
   <div class="foot" style="margin-top:{f.z(34)}px"><div>{f.cta('Reserva tu plaza', 'cal')}{f.web()}</div>{f.price(96)}</div>
+</div>"""
+
+
+def venta_4(f):
+    """Venta 4 · Tracción delantera y propulsión trasera (nueva)."""
+    _, bg = photo_top(f, "bmw-lateral", 0.56 if f.H > 1400 else 0.58, "38% 88%")
+    return bg + f"""
+<div class="lay" style="{f.lay()}">
+  {f.bar('Plazas limitadas')}
+  <div style="margin-top:auto">{f.brand()}
+    {h1(f, 'Delantera<br><span class="pink">y propulsión</span>', 92, nowrap=True)}
+    {para(f, 'Pilota los dos tipos de coche de rally y aprende a dominarlos con monitores en pista.')}
+    {f.facts()}</div>
+  <div class="foot" style="margin-top:{f.z(38)}px"><div>{f.cta('Reserva tu plaza', 'cal')}{f.web()}</div>{f.price(100)}</div>
 </div>"""
 
 
@@ -201,56 +224,77 @@ def gift_card(s, rot=-5):
 def regalo_1(f):
     """Regalo 1 · La tarjeta regalo como protagonista."""
     return f"""
-<img class="bg" src="{foto('peugeot-206-rally-polvo-contraluz-deyscom')}" style="height:{f.H}px;object-position:40% 50%">
-<div class="layer" style="inset:0;background:radial-gradient(ellipse at 50% 52%,rgba(11,11,14,.55),rgba(11,11,14,.94) 75%)"></div>
+<img class="bg" src="{foto('p206-polvo')}" style="height:{f.H}px;object-position:45% 50%">
+<div class="layer" style="inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(11,11,14,.45),rgba(11,11,14,.92) 78%)"></div>
 <div class="lay" style="{f.lay()};text-align:center">
   {f.bar('Idea regalo')}
-  <div style="margin-top:{f.z(70)}px"><h1 class="disp" style="font-size:{f.z(112)}px">Regala <span class="pink">adrenalina</span></h1>
-    <p style="font-size:{f.z(36)}px;line-height:1.35;font-weight:500;color:#e6e6ee;margin-top:{f.z(20)}px">Pilotar un coche de rally, con monitores en pista</p></div>
-  <div style="margin:auto 0;display:flex;justify-content:center;padding:{f.z(30)}px 0">{gift_card(f.k * (0.92 if f.H < 1200 else 1.0))}</div>
-  <div><p style="font-family:Jost;font-style:italic;font-weight:700;font-size:{f.z(44)}px;line-height:1.2;text-transform:uppercase;margin-bottom:{f.z(26)}px">Fecha abierta: <span class="pink">quien lo recibe elige cuándo</span></p>
+  <div style="margin-top:{f.z(48)}px">{h1(f, 'Regala <span class="pink">adrenalina</span>', 108, mt=0, mb=0)}
+    <p style="font-size:{f.z(34)}px;line-height:1.35;font-weight:500;color:#e6e6ee;margin-top:{f.z(16)}px">Regala la Rally Experience: pilotar un coche de rally con monitores</p></div>
+  <div style="margin:auto 0;display:flex;justify-content:center;padding:{f.z(24)}px 0">{gift_card(f.k * (0.86 if f.H < 1200 else 0.96))}</div>
+  <div><p style="font-family:Jost;font-style:italic;font-weight:700;font-size:{f.z(40)}px;line-height:1.2;text-transform:uppercase;margin-bottom:{f.z(14)}px">Fecha abierta: <span class="pink">quien lo recibe elige cuándo</span></p>
+    <div style="display:flex;justify-content:center;margin-bottom:{f.z(24)}px">{f.chip("pin", "Circuito El Hito (Cuenca) · a 1 h de Madrid")}</div>
     {f.cta('Regálalo en deyscom.com', 'gift')}</div>
 </div>"""
 
 
 def regalo_2(f):
     """Regalo 2 · Navidad y Reyes: el regalo que no olvidará."""
-    ph = round(f.H * (0.58 if f.H > 1400 else 0.6))
-    return f"""
-<img class="bg" src="{foto('bmw-e36-rally-tierra-deyscom-motorsport')}" style="height:{ph}px;object-position:50% 50%">
-<div class="layer" style="top:0;height:{f.top + 300}px;background:linear-gradient(180deg,rgba(0,0,0,.65),transparent)"></div>
-<div class="layer" style="top:{ph - 350}px;bottom:0;background:linear-gradient(180deg,transparent 0,var(--ink) 330px)"></div>
+    _, bg = photo_top(f, "bmw-salto", 0.56 if f.H > 1400 else 0.58, "50% 45%")
+    return bg + f"""
 <div class="lay" style="{f.lay()}">
   {f.bar('Navidad · Reyes', pink=False)}
-  <div style="margin-top:auto">{f.eyebrow(ICON['gift'].replace('<svg ', f'<svg style="width:{f.z(34)}px;height:{f.z(34)}px;margin-right:12px" ', 1) + 'No más calcetines')}
-    <h1 class="disp" style="font-size:{f.z(112)}px;margin:{f.z(22)}px 0 {f.z(22)}px">El regalo que<br><span class="pink">no olvidará</span></h1>
-    <p style="font-size:{f.z(34)}px;line-height:1.38;font-weight:500;color:#e6e6ee;max-width:930px">Regala la Rally Experience de Deyscom: pilotar coches de rally con monitores en pista. <b style="color:#fff">Quien lo recibe elige día y turno.</b></p></div>
-  <div class="foot" style="margin-top:{f.z(40)}px"><div>{f.cta('Regalar ahora', 'gift')}{f.web()}</div>{f.price(100, per=False)}</div>
+  <div style="margin-top:auto">{f.brand()}
+    {h1(f, 'El regalo que<br><span class="pink">no olvidará</span>', 100, nowrap=True)}
+    {para(f, 'Pilotar coches de rally con monitores en pista. <b style="color:#fff">Con fecha abierta: quien lo recibe elige día y turno.</b>')}
+    {f.facts(dates=False)}</div>
+  <div class="foot" style="margin-top:{f.z(36)}px"><div>{f.cta('Regalar ahora', 'gift')}{f.web()}</div>{f.price(100, per=False)}</div>
 </div>"""
 
 
 def regalo_3(f):
-    """Regalo 3 · Cómo funciona en 3 pasos."""
-    steps = [("01", "Regálalo hoy", "Elige «Regalar» al reservar y paga online en un minuto"),
-             ("02", "Lo dejamos a su nombre", "Te escribimos para prepararlo para quien va a conducir"),
-             ("03", "Elige fecha y ¡a conducir!", "Quien lo recibe escoge día y turno entre las fechas disponibles")]
-    li = "".join(f'<li style="display:grid;grid-template-columns:{f.z(120)}px 1fr;gap:{f.z(20)}px;padding:{f.z(28)}px 0;border-bottom:2px solid rgba(255,255,255,.12)">'
-                 f'<span class="disp pink" style="font-size:{f.z(78)}px;line-height:1">{n}</span><div><b style="display:block;font-family:Jost;font-style:italic;font-weight:800;font-size:{f.z(46)}px;line-height:1.05;text-transform:uppercase;margin-bottom:{f.z(8)}px">{t}</b>'
-                 f'<span style="font-size:{f.z(30)}px;line-height:1.35;font-weight:500;color:var(--muted)">{d}</span></div></li>' for n, t, d in steps)
-    return f"""
-<div class="stripes" style="right:-150px;top:-330px;width:{f.z(260)}px;height:{f.top + f.z(520)}px;opacity:.95"></div>
+    """Regalo 3 · Cómo funciona, con el coche arriba."""
+    _, bg = photo_top(f, "p206-curva", 0.48 if f.H > 1400 else 0.44, "58% 62%")
+    steps = [("01", "Regálalo hoy", "Elige «Regalar» al reservar y paga online"),
+             ("02", "Lo dejamos a su nombre", "Te escribimos para prepararlo"),
+             ("03", "Elige fecha y ¡a conducir!", "Quien lo recibe escoge día y turno")]
+    li = "".join(f'<li style="display:grid;grid-template-columns:{f.z(96)}px 1fr;gap:{f.z(14)}px;align-items:center;padding:{f.z(14)}px 0;border-bottom:2px solid rgba(255,255,255,.12)">'
+                 f'<span class="disp pink" style="font-size:{f.z(62)}px;line-height:1">{n}</span><div><b style="display:block;font-family:Jost;font-style:italic;font-weight:800;font-size:{f.z(38)}px;line-height:1.05;text-transform:uppercase">{t}</b>'
+                 f'<span style="font-size:{f.z(27)}px;line-height:1.3;font-weight:500;color:var(--muted)">{d}</span></div></li>' for n, t, d in steps)
+    return bg + f"""
 <div class="lay" style="{f.lay()}">
-  {f.bar(None)}
-  <div style="margin:auto 0">{f.eyebrow('Tarjeta regalo · Rally Experience')}
-    <h1 class="disp" style="font-size:{f.z(104)}px;margin:{f.z(22)}px 0 {f.z(10)}px">Regalar es <span class="pink">así de fácil</span></h1>
-    <ul style="list-style:none;margin-top:{f.z(16)}px;max-width:952px">{li}</ul></div>
-  <div class="foot" style="align-items:flex-end">{f.cta('deyscom.com', 'gift')}
-    <div style="text-align:right"><div style="font-size:{f.z(24)}px;font-weight:600;letter-spacing:.2em;color:var(--muted)">FECHA ABIERTA</div><div style="margin-top:6px">{f.price(96, per=False)}</div></div></div>
+  {f.bar('Tarjeta regalo')}
+  <div style="margin-top:auto">{f.brand()}
+    {h1(f, 'Regalar es<br><span class="pink">así de fácil</span>', 80, mb=4, nowrap=True)}
+    <ul style="list-style:none">{li}</ul>
+    {f.facts(mt=20, dates=False)}</div>
+  <div class="foot" style="margin-top:{f.z(32)}px"><div>{f.cta('Regalar ahora', 'gift')}{f.web()}</div>
+    <div style="text-align:right"><div style="font-size:{f.z(22)}px;font-weight:600;letter-spacing:.2em;color:var(--muted)">FECHA ABIERTA</div><div style="margin-top:6px">{f.price(92, per=False)}</div></div></div>
+</div>"""
+
+
+def regalo_4(f):
+    """Regalo 4 · Regala una experiencia de piloto (nueva)."""
+    # Encuadre a mano: el 206 está en el borde inferior de la foto; se amplía y se centra el coche arriba
+    W = 1700; cx, cy = 850, 967; ty = round(f.H * 0.36); top = ty - cy; bottom = top + round(W * 1066 / 1600)
+    bg = f"""
+<img src="{foto('p206-campo')}" style="position:absolute;left:{540 - cx}px;top:{top}px;width:{W}px;height:auto">
+<div class="layer" style="top:0;height:{f.top + 300}px;background:linear-gradient(180deg,rgba(0,0,0,.6),transparent)"></div>
+<div class="layer" style="top:{bottom - 300}px;bottom:0;background:linear-gradient(180deg,transparent 0,var(--ink) 290px)"></div>"""
+    return bg + f"""
+<div class="lay" style="{f.lay()}">
+  {f.bar('Idea regalo')}
+  <div style="margin-top:auto">{f.brand()}
+    {h1(f, 'Regala un día<br><span class="pink">de piloto</span>', 100, nowrap=True)}
+    {para(f, 'El regalo perfecto para quien vive el motor. <b style="color:#fff">Fecha abierta: elige día y turno cuando quiera.</b>')}
+    {f.facts(dates=False)}</div>
+  <div class="foot" style="margin-top:{f.z(36)}px"><div>{f.cta('Regalar ahora', 'gift')}{f.web()}</div>{f.price(100, per=False)}</div>
 </div>"""
 
 
 CREAS = [("venta-1-conduce-un-coche-de-rally", venta_1), ("venta-2-elige-tu-turno", venta_2), ("venta-3-que-incluye", venta_3),
-         ("regalo-1-tarjeta-regalo", regalo_1), ("regalo-2-navidad-reyes", regalo_2), ("regalo-3-como-funciona", regalo_3)]
+         ("venta-4-delantera-y-propulsion", venta_4),
+         ("regalo-1-tarjeta-regalo", regalo_1), ("regalo-2-navidad-reyes", regalo_2), ("regalo-3-como-funciona", regalo_3),
+         ("regalo-4-un-dia-de-piloto", regalo_4)]
 
 
 def main(fonts, html_dir):
