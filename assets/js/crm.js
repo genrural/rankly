@@ -313,6 +313,7 @@
       var eds = res.ediciones && res.ediciones.length ? res.ediciones : (window.DM_EDICIONES || []);
       state.ediciones = eds.slice().sort(function (a, b) { return (a.fecha + (a.turno === "Tarde" ? 1 : 0)) < (b.fecha + (b.turno === "Tarde" ? 1 : 0)) ? -1 : 1; });
       state.ventas = res.ventas || []; state.stripe = !!res.stripe; state.stripeModo = res.stripe_modo || "";
+      stripeUi();
       state.presupuestos = res.presupuestos || [];
       fillFilters(); render();
       $("#crm-sync").textContent = "Actualizado " + new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
@@ -749,11 +750,17 @@
   }
   function stripeUi() {
     var admin = state.user && state.user.rol === "admin";
+    $("#crm-stripe-alert").hidden = state.demo || state.stripe || !admin;
     $("#crm-stripe-connect").hidden = state.demo || state.stripe || !admin;
     $("#crm-stripe-off").hidden = state.demo || !state.stripe || !admin;
     $("#crm-sync-stripe").hidden = !state.demo && !state.stripe;
     if (state.stripe && state.stripeModo === "pruebas") $("#crm-stripe-status").textContent = "Stripe conectado en MODO DE PRUEBA: los pagos reales no aparecerán. Desconecta y usa una clave rk_live_.";
   }
+  $("#crm-stripe-go").addEventListener("click", function () {
+    setView("ventas");
+    var box = $("#crm-stripe-connect"); box.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(function () { $("#crm-stripe-key").focus({ preventScroll: true }); }, 450);
+  });
   $("#crm-stripe-connect").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var inp = $("#crm-stripe-key"), b = $("button[type=submit]", this);

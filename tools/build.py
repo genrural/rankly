@@ -3648,6 +3648,11 @@ def crm_page():
         <button class="cbtn cbtn--pink cbtn--sm" type="button" data-new-lead>+ Nuevo lead</button>
       </div>
     </header>
+    <div class="crm-alert" id="crm-stripe-alert" hidden>
+      <span class="crm-alert__ic" aria-hidden="true">💳</span>
+      <p><b>Conecta Stripe</b> para ver aquí los pagos de las experiencias, las plazas vendidas y las reservas sin pagar.</p>
+      <button class="cbtn cbtn--pink cbtn--sm" type="button" id="crm-stripe-go">Conectar Stripe</button>
+    </div>
     <div class="crm-filters" id="crm-filters" hidden>
       <input class="cin" id="f-q" type="search" placeholder="Buscar nombre, teléfono, email, coche…" aria-label="Buscar">
       <select class="cin" id="f-estado" aria-label="Estado"></select>

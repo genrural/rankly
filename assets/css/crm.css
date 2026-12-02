@@ -340,3 +340,8 @@ code { background: var(--ink-3); padding: 1px 5px; border-radius: 3px; font-size
 .crm-stripe__row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
 .crm-stripe__safe { margin-top: 12px; font-size: .84rem; }
 @media (max-width: 600px) { .crm-stripe__row { grid-template-columns: 1fr; } }
+
+.crm-alert { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 14px 18px; border-radius: 14px; background: rgba(255, 102, 196, .12); border: 1px solid rgba(255, 102, 196, .55); }
+.crm-alert p { margin: 0; flex: 1; font-size: .92rem; }
+.crm-alert__ic { font-size: 1.4rem; }
+@media (max-width: 600px) { .crm-alert { flex-wrap: wrap; } .crm-alert .cbtn { width: 100%; } }

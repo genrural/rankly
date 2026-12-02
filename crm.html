@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/crm.css?v=8cdfc1f625">
+<link rel="stylesheet" href="/assets/css/crm.css?v=795d2a86f8">
 </head>
 <body class="crm">
 <div class="crm-login" id="crm-login">
@@ -54,6 +54,11 @@
         <button class="cbtn cbtn--pink cbtn--sm" type="button" data-new-lead>+ Nuevo lead</button>
       </div>
     </header>
+    <div class="crm-alert" id="crm-stripe-alert" hidden>
+      <span class="crm-alert__ic" aria-hidden="true">💳</span>
+      <p><b>Conecta Stripe</b> para ver aquí los pagos de las experiencias, las plazas vendidas y las reservas sin pagar.</p>
+      <button class="cbtn cbtn--pink cbtn--sm" type="button" id="crm-stripe-go">Conectar Stripe</button>
+    </div>
     <div class="crm-filters" id="crm-filters" hidden>
       <input class="cin" id="f-q" type="search" placeholder="Buscar nombre, teléfono, email, coche…" aria-label="Buscar">
       <select class="cin" id="f-estado" aria-label="Estado"></select>
@@ -209,7 +214,7 @@
 <datalist id="crm-tags"></datalist>
 <div class="crm-toast" id="crm-toast" role="status" aria-live="polite"></div>
 <script>window.DM_EDICIONES = [{"id": "dspilot-2027-01-23-manana", "experiencia": "ds-pilot-course", "nombre": "Rally Experience", "fecha": "2027-01-23", "turno": "Mañana", "horario": "", "lugar": "Circuito El Hito (Cuenca)", "plazas": 16, "precio": 299, "stripe": "https://buy.stripe.com/9B63co7Tp3AjbJCbd11RC01", "estado": "Abierta", "etiqueta": "Sábado 23 de enero · turno de mañana"}, {"id": "dspilot-2027-01-23-tarde", "experiencia": "ds-pilot-course", "nombre": "Rally Experience", "fecha": "2027-01-23", "turno": "Tarde", "horario": "", "lugar": "Circuito El Hito (Cuenca)", "plazas": 16, "precio": 299, "stripe": "https://buy.stripe.com/9B63co7Tp3AjbJCbd11RC01", "estado": "Abierta", "etiqueta": "Sábado 23 de enero · turno de tarde"}, {"id": "dspilot-2027-01-24-manana", "experiencia": "ds-pilot-course", "nombre": "Rally Experience", "fecha": "2027-01-24", "turno": "Mañana", "horario": "", "lugar": "Circuito El Hito (Cuenca)", "plazas": 16, "precio": 299, "stripe": "https://buy.stripe.com/9B63co7Tp3AjbJCbd11RC01", "estado": "Abierta", "etiqueta": "Domingo 24 de enero · turno de mañana"}];</script>
-<script src="/assets/js/config.js?v=8cdfc1f625"></script>
-<script src="/assets/js/crm.js?v=8cdfc1f625"></script>
+<script src="/assets/js/config.js?v=795d2a86f8"></script>
+<script src="/assets/js/crm.js?v=795d2a86f8"></script>
 </body>
 </html>
