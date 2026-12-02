@@ -154,6 +154,10 @@
        "value": "bmw-e36-deyscom-salida-tramo-rally"
       },
       {
+       "label": "BMW E36 de Deyscom Motorsport derrapando entre el polvo a contraluz en un tramo de tierra (rally-experience-bmw-e36-polvo-tierra)",
+       "value": "rally-experience-bmw-e36-polvo-tierra"
+      },
+      {
        "label": "BMW E36 de Deyscom Motorsport derrapando sobre asfalto, rotulado en negro y rosa (bmw-e36-deyscom-derrape-asfalto-slalom)",
        "value": "bmw-e36-deyscom-derrape-asfalto-slalom"
       },
@@ -188,6 +192,10 @@
       {
        "label": "BMW E36 de competición rodando al atardecer en circuito (bmw-e36-atardecer-circuito-competicion)",
        "value": "bmw-e36-atardecer-circuito-competicion"
+      },
+      {
+       "label": "BMW E36 de propulsión trasera de Deyscom Motorsport saltando en un tramo de tierra (rally-experience-bmw-e36-salto-tierra)",
+       "value": "rally-experience-bmw-e36-salto-tierra"
       },
       {
        "label": "BMW clásicos en el taller de Deyscom (bmw-clasicos-restomod-taller-deyscom)",
@@ -438,6 +446,10 @@
        "value": "peugeot-206-rally-tierra-deyscom-motorsport"
       },
       {
+       "label": "Peugeot 206 de Deyscom Motorsport derrapando en una curva de tierra con público (rally-experience-peugeot-206-curva-tierra)",
+       "value": "rally-experience-peugeot-206-curva-tierra"
+      },
+      {
        "label": "Peugeot 206 de Deyscom Motorsport en tramo con piloto y copiloto con casco (peugeot-206-deyscom-rally-frontal-cascos)",
        "value": "peugeot-206-deyscom-rally-frontal-cascos"
       },
@@ -484,6 +496,10 @@
       {
        "label": "Peugeot 206 de rally de Deyscom Motorsport de frente en un tramo de asfalto con piloto y copiloto (peugeot-206-deyscom-rally-frontal-asfalto)",
        "value": "peugeot-206-deyscom-rally-frontal-asfalto"
+      },
+      {
+       "label": "Peugeot 206 de rally de Deyscom Motorsport levantando polvo en un camino de tierra entre campos (rally-experience-peugeot-206-tierra-campo)",
+       "value": "rally-experience-peugeot-206-tierra-campo"
       },
       {
        "label": "Peugeot 206 de rally de Deyscom Motorsport saliendo de una curva con biondas (peugeot-206-deyscom-curva-rallye-asfalto)",
@@ -974,6 +990,14 @@
        "required": false,
        "options": [
         {
+         "label": "Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta",
+         "value": "blog-curso-de-rally-en-tierra-madrid"
+        },
+        {
+         "label": "Técnicas de conducción en tierra: las 6 claves que se aprenden en un curso de rally",
+         "value": "blog-tecnicas-conduccion-en-tierra"
+        },
+        {
          "label": "Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom",
          "value": "blog-rallye-comunidad-de-madrid-colmenar-viejo-2026"
         },
@@ -1160,6 +1184,14 @@
        "required": false,
        "options": [
         {
+         "label": "Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta",
+         "value": "blog-curso-de-rally-en-tierra-madrid"
+        },
+        {
+         "label": "Técnicas de conducción en tierra: las 6 claves que se aprenden en un curso de rally",
+         "value": "blog-tecnicas-conduccion-en-tierra"
+        },
+        {
          "label": "Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom",
          "value": "blog-rallye-comunidad-de-madrid-colmenar-viejo-2026"
         },
@@ -1308,6 +1340,14 @@
        "required": false,
        "options": [
         {
+         "label": "Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta",
+         "value": "blog-curso-de-rally-en-tierra-madrid"
+        },
+        {
+         "label": "Técnicas de conducción en tierra: las 6 claves que se aprenden en un curso de rally",
+         "value": "blog-tecnicas-conduccion-en-tierra"
+        },
+        {
          "label": "Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom",
          "value": "blog-rallye-comunidad-de-madrid-colmenar-viejo-2026"
         },
@@ -1447,6 +1487,14 @@
        "multiple": true,
        "required": false,
        "options": [
+        {
+         "label": "Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta",
+         "value": "blog-curso-de-rally-en-tierra-madrid"
+        },
+        {
+         "label": "Técnicas de conducción en tierra: las 6 claves que se aprenden en un curso de rally",
+         "value": "blog-tecnicas-conduccion-en-tierra"
+        },
         {
          "label": "Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom",
          "value": "blog-rallye-comunidad-de-madrid-colmenar-viejo-2026"
@@ -1588,6 +1636,14 @@
        "required": false,
        "options": [
         {
+         "label": "Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta",
+         "value": "blog-curso-de-rally-en-tierra-madrid"
+        },
+        {
+         "label": "Técnicas de conducción en tierra: las 6 claves que se aprenden en un curso de rally",
+         "value": "blog-tecnicas-conduccion-en-tierra"
+        },
+        {
          "label": "Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom",
          "value": "blog-rallye-comunidad-de-madrid-colmenar-viejo-2026"
         },
@@ -1727,6 +1783,14 @@
        "multiple": true,
        "required": false,
        "options": [
+        {
+         "label": "Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta",
+         "value": "blog-curso-de-rally-en-tierra-madrid"
+        },
+        {
+         "label": "Técnicas de conducción en tierra: las 6 claves que se aprenden en un curso de rally",
+         "value": "blog-tecnicas-conduccion-en-tierra"
+        },
         {
          "label": "Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom",
          "value": "blog-rallye-comunidad-de-madrid-colmenar-viejo-2026"
@@ -1868,6 +1932,14 @@
        "required": false,
        "options": [
         {
+         "label": "Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta",
+         "value": "blog-curso-de-rally-en-tierra-madrid"
+        },
+        {
+         "label": "Técnicas de conducción en tierra: las 6 claves que se aprenden en un curso de rally",
+         "value": "blog-tecnicas-conduccion-en-tierra"
+        },
+        {
          "label": "Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom",
          "value": "blog-rallye-comunidad-de-madrid-colmenar-viejo-2026"
         },
@@ -2007,6 +2079,14 @@
        "multiple": true,
        "required": false,
        "options": [
+        {
+         "label": "Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta",
+         "value": "blog-curso-de-rally-en-tierra-madrid"
+        },
+        {
+         "label": "Técnicas de conducción en tierra: las 6 claves que se aprenden en un curso de rally",
+         "value": "blog-tecnicas-conduccion-en-tierra"
+        },
         {
          "label": "Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom",
          "value": "blog-rallye-comunidad-de-madrid-colmenar-viejo-2026"
