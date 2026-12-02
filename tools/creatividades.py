@@ -291,10 +291,62 @@ def regalo_4(f):
 </div>"""
 
 
+def regalo_5(f):
+    """Regalo 5 · Aún llegas a Reyes (urgencia)."""
+    _, bg = photo_top(f, "bmw-polvo", 0.56 if f.H > 1400 else 0.58, "60% 55%")
+    return bg + f"""
+<div class="lay" style="{f.lay()}">
+  {f.bar('Regalo de Reyes', pink=False)}
+  <div style="margin-top:auto">{f.brand()}
+    {h1(f, 'Aún llegas<br><span class="pink">a Reyes</span>', 104, nowrap=True)}
+    {para(f, 'Regala la Rally Experience online en un minuto y dáselo el 6 de enero. <b style="color:#fff">Con fecha abierta: quien lo recibe elige día y turno.</b>')}
+    {f.facts(dates=False)}</div>
+  <div class="foot" style="margin-top:{f.z(36)}px"><div>{f.cta('Regalar ahora', 'gift')}{f.web()}</div>{f.price(100, per=False)}</div>
+</div>"""
+
+
+def regalo_6(f):
+    """Regalo 6 · Todo lo que incluye el regalo, con la tarjeta."""
+    _, bg = photo_top(f, "p206-derrape", 0.46 if f.H > 1400 else 0.44, "50% 62%")
+    items = [("car", "Coches de rally de verdad", "Tracción delantera y propulsión trasera"),
+             ("helmet", "Monitores en pista", "Sin experiencia previa: solo hace falta carnet"),
+             ("shield", "Seguro incluido", "Para el día de la experiencia"),
+             ("cal", "Fecha abierta", "Quien lo recibe elige día y turno")]
+    li = "".join(f'<li style="display:flex;gap:{f.z(18)}px;align-items:center;padding:{f.z(11)}px 0;border-bottom:2px solid rgba(255,255,255,.1)">'
+                 f'<span style="flex:none;width:{f.z(62)}px;height:{f.z(62)}px;border-radius:16px;background:rgba(255,102,196,.16);color:var(--pink);display:grid;place-items:center">'
+                 f'<span style="width:{f.z(32)}px;height:{f.z(32)}px;display:block">{ICON[ic]}</span></span>'
+                 f'<div><b style="display:block;font-family:Jost;font-style:italic;font-weight:800;font-size:{f.z(34)}px;line-height:1.05;text-transform:uppercase">{t}</b>'
+                 f'<span style="font-size:{f.z(25)}px;line-height:1.3;font-weight:500;color:var(--muted)">{d}</span></div></li>' for ic, t, d in items)
+    return bg + f"""
+<div class="lay" style="{f.lay()}">
+  {f.bar('Tarjeta regalo')}
+  <div style="margin-top:auto">{f.brand()}
+    {h1(f, 'Todo esto en<br><span class="pink">un regalo</span>', 88, mb=4, nowrap=True)}
+    <ul style="list-style:none">{li}</ul>
+    {f.facts(dates=False, mt=18)}</div>
+  <div class="foot" style="margin-top:{f.z(30)}px"><div>{f.cta('Regalar ahora', 'gift')}{f.web()}</div>{f.price(96, per=False)}</div>
+</div>"""
+
+
+def regalo_7(f):
+    """Regalo 7 · Para el más fan del motor de casa."""
+    _, bg = photo_top(f, "bmw-lateral", 0.56 if f.H > 1400 else 0.58, "30% 86%")
+    return bg + f"""
+<div class="lay" style="{f.lay()}">
+  {f.bar('Idea regalo')}
+  <div style="margin-top:auto">{f.brand()}
+    {h1(f, 'Para el más fan<br><span class="pink">del motor de casa</span>', 88, nowrap=True)}
+    {para(f, 'Que pilote coches de rally de verdad, con monitores en pista. <b style="color:#fff">Fecha abierta: elige día y turno cuando quiera.</b>')}
+    {f.facts(dates=False)}</div>
+  <div class="foot" style="margin-top:{f.z(36)}px"><div>{f.cta('Regalar ahora', 'gift')}{f.web()}</div>{f.price(100, per=False)}</div>
+</div>"""
+
+
 CREAS = [("venta-1-conduce-un-coche-de-rally", venta_1), ("venta-2-elige-tu-turno", venta_2), ("venta-3-que-incluye", venta_3),
          ("venta-4-delantera-y-propulsion", venta_4),
          ("regalo-1-tarjeta-regalo", regalo_1), ("regalo-2-navidad-reyes", regalo_2), ("regalo-3-como-funciona", regalo_3),
-         ("regalo-4-un-dia-de-piloto", regalo_4)]
+         ("regalo-4-un-dia-de-piloto", regalo_4), ("regalo-5-aun-llegas-a-reyes", regalo_5),
+         ("regalo-6-todo-esto-en-un-regalo", regalo_6), ("regalo-7-fan-del-motor", regalo_7)]
 
 
 def main(fonts, html_dir):
