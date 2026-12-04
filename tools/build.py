@@ -1469,7 +1469,7 @@ EVENTS = {
     "ds-pilot-course": dict(
         name="Rally Experience", short="Rally Experience", intro_title="La Experiencia <span class='pink'>Rally</span> Deyscom", kicker="Curso de conducción · 23 y 24 de enero", tag="23-24 ene · Cuenca",
         teaser="Curso de rally de 4 horas sobre tierra: dos coches de tracción delantera y dos de propulsión trasera, instructor por grupo y grupos reducidos.",
-        hero="peugeot-206-deyscom-horquilla-tramo-rally", card="peugeot-206-deyscom-curva-tramo-rally-paisaje", intro_img="bmw-e36-rally-tierra-contraluz-deyscom",
+        hero="rally-experience-peugeot-206-derrape-tierra", card="peugeot-206-deyscom-curva-tramo-rally-paisaje", intro_img="bmw-e36-rally-tierra-contraluz-deyscom",
         lines=["Aprende", "<span class='pink'>a pilotar</span>", "<span class='outline'>en tierra</span>"],
         lead="¡Siente la emoción de conducir un auténtico coche de rally! 4 horas de adrenalina sobre tierra con dos coches de tracción delantera y dos de propulsión trasera, con instructores especializados.",
         chips=["23 y 24 de enero", "4 horas · 3 turnos", "299 €", "También para regalar"],
