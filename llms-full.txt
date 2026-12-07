@@ -32,7 +32,7 @@ Torrelaguna y su entorno (El Molar, Talamanca de Jarama, Uceda, San Agustín del
 ## Blog
 - [Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta](https://deyscom.com/blog-curso-de-rally-en-tierra-madrid/): Guía del curso de rally en tierra: qué es, para quién es, qué se aprende, cuánto cuesta y cómo elegir uno bueno. Con los turnos de la Rally Experience de Deyscom Motorsport del 23 y 24 de enero en el Circuito El Hito (Cuenca), a 1 hora de Madrid, y la opción de regalarlo con fecha abierta.
 - [Técnicas de conducción en tierra: las 6 claves que se aprenden en un curso de rally](https://deyscom.com/blog-tecnicas-conduccion-en-tierra/): Las técnicas básicas de la conducción en tierra explicadas por un equipo de rally: mirada, cambios de peso, freno con pie izquierdo, control del sobreviraje, tracción delantera frente a propulsión trasera y cómo frenar y trazar en tierra. Y dónde practicarlas con seguridad cerca de Madrid.
-- [Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom](https://deyscom.com/blog-rallye-comunidad-de-madrid-colmenar-viejo-2026/): Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
+- [Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios, cortes de carretera y piloto de Deyscom](https://deyscom.com/blog-rallye-comunidad-de-madrid-colmenar-viejo-2026/): Guía completa del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 12 tramos con la hora de paso del primer coche, los cortes de carretera, los mapas oficiales, el horario del viernes 11 y del sábado 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 - [II Slalom Ciudad del Automóvil de Leganés 2026: resultados, fotos y recorrido](https://deyscom.com/blog-slalom-ciudad-del-automovil-leganes-2026/): Crónica y resultados del II Slalom Ciudad del Automóvil de Leganés (21 de noviembre de 2026): victoria de David Guzmán en Slalom Sport clase 4 con Héctor segundo, triple trofeo para Jonatan Villanueva y segundo puesto de Raúl Barderas en Street Propulsión. Con fotos, horario, las 8 figuras del recorrido y los inscritos.
 - [Circuito del Jarama: historia, trazado y cómo rodar en tandas](https://deyscom.com/blog-circuito-del-jarama-tandas/): Guía del Circuito del Jarama: historia desde 1967, trazado de 3.850 m, cómo funcionan las tandas, qué necesitas para conducir en el Jarama y cómo vivirlo como piloto.
 - [Coche de rally: qué es, categorías (Rally1 a Rally5) y cómo elegir uno](https://deyscom.com/blog-coche-de-rally-que-es-y-categorias/): Qué es un coche de rally, en qué se diferencia de uno de calle, las categorías FIA de Rally1 a Rally5, qué lleva por dentro y cómo elegir uno para empezar.
@@ -2074,10 +2074,17 @@ Guía del curso de rally en tierra: qué es, para quién es, qué se aprende, cu
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 2 de diciembre de 2026 · Actualizado el 4 de diciembre de 2026 · Edición: Héctor Guzmán
+Publicado el 2 de diciembre de 2026 · Actualizado el 7 de diciembre de 2026 · Edición: Héctor Guzmán
 
 Peugeot 206 de Deyscom Motorsport derrapando en una curva de tierra con público
 Respuesta rápida Un curso de rally en tierra es una jornada práctica en la que conduces coches de rally sobre una pista de tierra, con monitores que te enseñan a controlar el coche cuando desliza. No necesitas experiencia , solo carnet. Cerca de Madrid, la Rally Experience de Deyscom Motorsport se hace en el Circuito El Hito (Cuenca) , a 1 hora de Madrid, el sábado 23 o el domingo 24 de enero , por 299 € con seguro incluido. También se puede regalar con fecha abierta .
+
+Rally Experience · Curso de rally en tierra
+Pilota un coche de rally de verdad
+
+23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+
+Reservar plaza · 299 € Regalar
 
 En este artículo Qué es un curso de rally en tierra
 Para quién es un curso de rally
@@ -2212,11 +2219,11 @@ Néstor Aguado · 12 de octubre de 2026
 
 COMPETICIÓN
 
-Competición · 7 min
+Competición · 10 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios, cortes de carretera y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
+Guía completa del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 12 tramos con la hora de paso del primer coche, los cortes de carretera, los mapas oficiales, el horario del viernes 11 y del sábado 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 
@@ -2243,10 +2250,17 @@ Las técnicas básicas de la conducción en tierra explicadas por un equipo de r
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 2 de diciembre de 2026 · Actualizado el 4 de diciembre de 2026 · Edición: Héctor Guzmán
+Publicado el 2 de diciembre de 2026 · Actualizado el 7 de diciembre de 2026 · Edición: Héctor Guzmán
 
 BMW E36 de Deyscom Motorsport derrapando entre el polvo a contraluz en un tramo de tierra
 Respuesta rápida Conducir en tierra exige mirar lejos , usar los cambios de peso para que el coche gire, frenar en recto y dejar que el coche deslice de forma controlada. En tracción delantera se usa el freno con pie izquierdo para colocar el coche; en propulsión trasera se controla el sobreviraje con gas y contravolante. La mejor forma de aprenderlo es en un circuito cerrado con monitores, como en la Rally Experience de Deyscom Motorsport, el 23 o 24 de enero en el Circuito El Hito (Cuenca), a 1 h de Madrid.
+
+Rally Experience · Curso de rally en tierra
+Pilota un coche de rally de verdad
+
+23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+
+Reservar plaza · 299 € Regalar
 
 En este artículo Por qué conducir en tierra es tan distinto
 1. La mirada: mira a donde quieres ir
@@ -2372,11 +2386,11 @@ Néstor Aguado · 12 de octubre de 2026
 
 COMPETICIÓN
 
-Competición · 7 min
+Competición · 10 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios, cortes de carretera y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
+Guía completa del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 12 tramos con la hora de paso del primer coche, los cortes de carretera, los mapas oficiales, el horario del viernes 11 y del sábado 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 
@@ -2395,22 +2409,30 @@ WhatsApp
 URL: https://deyscom.com/blog-rallye-comunidad-de-madrid-colmenar-viejo-2026/
 
 Inicio / Blog / Competición
-Competición · 7 min de lectura
+Competición · 10 min de lectura
 
 # Rallye Comunidad de Madrid – Colmenar Viejo 2026
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
+Guía completa del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 12 tramos con la hora de paso del primer coche, los cortes de carretera, los mapas oficiales, el horario del viernes 11 y del sábado 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 18 de noviembre de 2026 · Actualizado el 4 de diciembre de 2026 · Edición: Héctor Guzmán
+Publicado el 18 de noviembre de 2026 · Actualizado el 7 de diciembre de 2026 · Edición: Héctor Guzmán
 
 Peugeot 206 de Deyscom Motorsport en una carretera de montaña en otoño durante un rallye de asfalto
-Respuesta rápida El Rallye Comunidad de Madrid – Colmenar Viejo 2026 se corre el viernes 11 y el sábado 12 de diciembre y cierra el Campeonato Madrileño de Rallyes de Asfalto 2026 . Tiene 6 tramos que se pasan dos veces : 12 especiales y unos 80 km cronometrados de 425 km de recorrido. Entre ellos hay uno en Torrelaguna . Lo organizan cuatro escuderías con la Federación Madrileña de Automovilismo. Y Deyscom estará en la salida : el piloto confirmado es Juan Álvaro Filip , con nuestro Citroën AX .
+Respuesta rápida El Rallye Comunidad de Madrid – Colmenar Viejo 2026 se corre el viernes 11 y el sábado 12 de diciembre y cierra el Campeonato Madrileño de Rallyes de Asfalto 2026 . Son 6 tramos que se pasan dos veces : 12 especiales y 80,8 km cronometrados . Por la mañana, El Vellón, El Atazar y Torrelaguna (primer coche a las 9:29); por la tarde y de noche, Canencia, La Cabrera y Guadalix (primer coche a las 16:29). Las carreteras se cortan una hora antes del primer paso y no se abren entre pasadas . La llegada es a las 21:10 y los trofeos a las 21:50 en la Plaza del Pueblo de Colmenar Viejo. Y Deyscom estará en la salida : Juan Álvaro Filip con nuestro Citroën AX .
+
+Rally Experience · Curso de rally en tierra
+Pilota un coche de rally de verdad
+
+23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+
+Reservar plaza · 299 € Regalar
 
 En este artículo Fecha, sede y organización del rallye
 Horario del rallye: viernes 11 y sábado 12 de diciembre
-Los tramos: 12 especiales y 80 km contra el crono
+Los 12 tramos: horarios, kilómetros y cortes de carretera
+Cómo se organiza el sábado: las 4 secciones y los mapas
 Piloto confirmado: Juan Álvaro Filip, con el Citroën AX
 Dónde ver el rallye y cómo seguirlo en directo
 Inscripciones para equipos
@@ -2425,19 +2447,48 @@ Toda la información oficial, el reglamento particular y los avisos se publican 
 La placa oficial de la edición 2026, presentada por la organización.
 
 ## Horario del rallye: viernes 11 y sábado 12 de diciembre
-Cuándo Qué pasa Dónde Viernes 11 Verificaciones técnicas Pabellón 2 del Frontón de la Magdalena, Colmenar Viejo Viernes 11, 20:30 Ceremonia de salida protocolaria Plaza del Pueblo, Colmenar Viejo Sábado 12, 8:50 Sale el primer coche Parque de asistencia, Recinto Ferial de Colmenar Viejo Sábado 12, mañana Bucle 1, dos pasadas: El Vellón, El Atazar y Torrelaguna Asistencia entre pasadas en Colmenar Viejo Sábado 12, mediodía Asistencia y reagrupamiento Recinto Ferial y Plaza de España de Miraflores de la Sierra Sábado 12, tarde y noche Bucle 2, dos pasadas: Canencia, La Cabrera y Guadalix-Colmenar La 2.ª pasada, ya de noche Sábado 12, desde 21:10 Llegada del primer coche Plaza del Pueblo, Colmenar Viejo Sábado 12, hacia 22:00 Ceremonia de pódium Plaza del Pueblo, Colmenar Viejo
+El rallye se vive en dos días: el viernes 11 son las verificaciones y la salida protocolaria, y el sábado 12 se corren los 12 tramos, de 8:50 a 21:10.
 
-Son más de doce horas de competición el sábado. Los horarios por tramo, al minuto, están en el reglamento particular de la web oficial.
+### Viernes 11 de diciembre
 
-## Los tramos: 12 especiales y 80 km contra el crono
-El recorrido total es de 425 km , de los que 80 km son cronometrados . Hay seis tramos distintos y cada uno se corre dos veces , en dos bucles:
+Hora Qué pasa Dónde 16:30 a 19:30 Verificaciones administrativas Campo de fútbol Lorenzo Rico, Colmenar Viejo 17:15 a 20:30 Verificaciones técnicas Pabellón 2 La Magdalena, C/ los Tintes 52, Colmenar Viejo 20:30 Ceremonia de salida protocolaria Plaza del Pueblo, Colmenar Viejo
 
-Bucle 1 (mañana): El Vellón, El Atazar y Torrelaguna . Tres clásicos de la zona centro.
-Bucle 2 (tarde y noche): Canencia , uno de los grandes protagonistas, el descenso de La Cabrera y el regreso de otro clásico, Guadalix-Colmenar . La segunda pasada se corre de noche cerrada .
+### Sábado 12 de diciembre
 
-El tramo de Torrelaguna lleva el nombre del pueblo donde está nuestro taller, así que para nosotros es jugar en casa. Y la pasada nocturna del bucle 2 es de las que hay que ver en directo: faros, frenadas y el frío de diciembre en la sierra.
+Hora Qué pasa Dónde 8:50 Sale el primer coche (sección 1) Parque de asistencia, Recinto Ferial de Colmenar Viejo 9:29 a 10:24 1.ª pasada: El Vellón, El Atazar y Torrelaguna Tramos TC 1, 2 y 3 11:10 Asistencia 1 (y reagrupamiento a las 11:30) Recinto Ferial, Colmenar Viejo 12:24 a 13:19 2.ª pasada: El Vellón, El Atazar y Torrelaguna Tramos TC 4, 5 y 6 14:05 Asistencia 2, la larga: 1 hora Recinto Ferial, Colmenar Viejo 15:36 Reagrupamiento 2 Miraflores de la Sierra (C/ Mayor – Paseo de los Álamos) 16:29 a 17:53 1.ª pasada: Canencia, La Cabrera y Guadalix Tramos TC 7, 8 y 9 18:13 Asistencia 3 (y reagrupamiento a las 18:33) Recinto Ferial, Colmenar Viejo 19:23 a 20:47 2.ª pasada, de noche: Canencia, La Cabrera y Guadalix Tramos TC 10, 11 y 12 21:10 Llegada y parque cerrado Plaza del Pueblo, Colmenar Viejo 21:40 Publicación de la clasificación Tablón oficial 21:50 Entrega de trofeos Plaza del Pueblo, Colmenar Viejo
+
+Las horas son las del primer coche según el itinerario oficial. El resto pasa detrás, normalmente con un minuto de diferencia entre coches. Si la organización cambia algo, lo publicará en el tablón oficial de la web del rallye .
+
+## Los 12 tramos: horarios, kilómetros y cortes de carretera
+El recorrido total ronda los 424 km , de los que 80,8 km son cronometrados . Hay seis tramos distintos y cada uno se corre dos veces . Esta es la tabla que más nos estáis pidiendo, con la hora de paso del primer coche y los cortes de carretera:
+
+Tramo Km 1.ª pasada 2.ª pasada Corte desde Reapertura aprox. El Vellón (TC 1 y 4) 4,70 9:29 12:24 8:29 13:54 El Atazar (TC 2 y 5) 8,20 10:06 13:01 9:06 14:31 Torrelaguna (TC 3 y 6) 4,60 10:24 13:19 9:24 14:41 Canencia (TC 7 y 10) 13,30 16:29 19:23 15:29 20:53 La Cabrera (TC 8 y 11) 5,40 17:22 20:16 16:22 21:46 Guadalix (TC 9 y 12) 4,20 17:53 20:47 16:53 22:17
+
+Muy importante si vas a verlo o vives por la zona: las carreteras se cortan una hora antes del paso del primer coche y no se vuelven a abrir entre la primera y la segunda pasada . La hora de reapertura es una estimación: depende de cuántos coches tomen la salida y de que pase el coche escoba, y la decide la organización.
+
+Mapa general del recorrido, del libro de ruta oficial: los tramos de la mañana al este (El Vellón, El Atazar, Torrelaguna) y los de la tarde en la sierra (Canencia, La Cabrera, Guadalix).
+
+### Los tramos de la mañana: El Vellón, El Atazar y Torrelaguna
+
+Tres clásicos de la zona centro. El Atazar es el más largo de la mañana (8,2 km) y el más revirado, con la presa y el embalse como escenario. El Vellón y Torrelaguna son más cortos y rápidos. El tramo de Torrelaguna lleva el nombre del pueblo donde está nuestro taller, así que para nosotros es jugar en casa.
+
+### Los tramos de la tarde y la noche: Canencia, La Cabrera y Guadalix
+
+Canencia es el gran protagonista del rallye: 13,3 km de puerto de montaña, el tramo más largo de la prueba. Después llegan el descenso de La Cabrera y Guadalix . El sol se pone a las 17:48 , así que la segunda pasada de los tres se corre de noche cerrada : faros, frenadas y el frío de diciembre en la sierra.
 
 Asfalto de montaña, curvas enlazadas y biondas: así es el terreno del rallye de Colmenar.
+
+## Cómo se organiza el sábado: las 4 secciones y los mapas
+El sábado se divide en cuatro secciones , separadas por asistencias en el parque del Recinto Ferial de Colmenar Viejo. Te sirve para saber cuándo hay acción en los tramos y cuándo ver a los mecánicos trabajar:
+
+Sección 1 (8:50): primera pasada por El Vellón, El Atazar y Torrelaguna. Asistencia 1 a las 11:10.
+Sección 2 (11:45): segunda pasada por los mismos tramos. Asistencia 2 a las 14:05, la más larga (1 hora), y reagrupamiento en Miraflores de la Sierra a las 15:36.
+Sección 3 (16:21, desde Miraflores): primera pasada por Canencia, La Cabrera y Guadalix, ya con el sol cayendo. Asistencia 3 a las 18:13.
+Sección 4 (18:48): la sección nocturna, con la segunda pasada por Canencia, La Cabrera y Guadalix. Llegada a la Plaza del Pueblo a las 21:10.
+
+Secciones 1 y 2 (mañana): El Vellón, El Atazar y Torrelaguna, con sus horarios.
+Secciones 3 y 4 (tarde y noche): Canencia, La Cabrera y Guadalix, con sus horarios.
+Para llegar a los tramos de la tarde, la organización ha publicado el recorrido en un mapa de Google Maps de las secciones 3 y 4 . Ábrelo desde el móvil y llega con tiempo: recuerda que la carretera se corta una hora antes del primer coche.
 
 ## Piloto confirmado: Juan Álvaro Filip, con el Citroën AX
 Os lo prometimos y aquí está: Deyscom Motorsport estará en la salida del Rallye Comunidad de Madrid – Colmenar Viejo . Nuestro icónico Citroën AX tomará la salida con Juan Álvaro Filip al volante, un piloto madrileño que corrió muchos años con Deyscom y que vuelve a casa para el cierre del Campeonato Madrileño de Rallyes de Asfalto.
@@ -2455,18 +2506,23 @@ Y entre medias, muchos años compitiendo con Deyscom Motorsport , que es donde l
 
 ### El Citroën AX en Colmenar
 
-El AX es pequeño, ligero y muy ágil, el tipo de coche que se disfruta en tramos revirados como Canencia, La Cabrera o El Atazar . Sale de nuestro taller de Torrelaguna, el mismo pueblo que da nombre a uno de los tramos del rallye. Ven a animarle a la salida del viernes en la Plaza del Pueblo y búscale en el parque de asistencia del Recinto Ferial el sábado.
+El AX es pequeño, ligero y muy ágil, el tipo de coche que se disfruta en tramos revirados como Canencia, La Cabrera o El Atazar . Sale de nuestro taller de Torrelaguna, el mismo pueblo que da nombre a uno de los tramos del rallye. Ven a animarle a la salida del viernes en la Plaza del Pueblo y búscale en el parque de asistencia del Recinto Ferial el sábado, en las asistencias de las 11:10, las 14:05 y las 18:13.
 
 El Citroën AX de Deyscom en Colmenar Viejo, con Juan Álvaro Filip al volante.
 
 ## Dónde ver el rallye y cómo seguirlo en directo
 Salida protocolaria: el viernes 11 a partir de las 20:30 en la Plaza del Pueblo de Colmenar Viejo. Es el mejor momento para ver los coches de cerca y saludar a los equipos.
 Parque de asistencia: el sábado en el Recinto Ferial de Colmenar Viejo, entre bucle y bucle. Aquí verás a los mecánicos trabajar contra el reloj.
-Tramos: colócate solo en las zonas de público que indique la organización, siempre por encima de la carretera y nunca en el exterior de las curvas.
+Tramos: llega antes del corte de carretera (una hora antes del primer coche) y colócate solo en las zonas de público que indique la organización, siempre por encima de la carretera y nunca en el exterior de las curvas.
+De noche: la segunda pasada por Canencia, La Cabrera y Guadalix (desde las 19:23) es la más espectacular. Lleva frontal, ropa de abrigo y paciencia para salir: las carreteras no se abren hasta que pasa el último coche.
 En directo: el 11 de diciembre se activa en la web oficial el apartado «Rallye en directo», con tiempos online y geolocalización de los coches, y los avisos oficiales se publican en el tablón de Sportity.
-Llegada y pódium: el sábado por la noche, en la Plaza del Pueblo, desde las 21:10.
+Llegada y pódium: el sábado en la Plaza del Pueblo: llegada del primer coche a las 21:10 y entrega de trofeos a las 21:50.
 
 En diciembre toca abrigo y paraguas: el asfalto de la sierra puede estar mojado.
+
+### ¿Y si en vez de mirarlo quieres pilotarlo?
+
+Si después de ver el rallye te quedas con ganas de ponerte al volante, en la Rally Experience, nuestro curso de rally en tierra pilotas coches de rally de verdad en el Circuito El Hito (Cuenca), a 1 h de Madrid, con monitores en pista y sin necesidad de experiencia. Próximos turnos: sábado 23 de enero (mañana o tarde) y domingo 24 de enero (mañana). Y si buscas un regalo para Reyes, también puedes regalar la Rally Experience con fecha abierta .
 
 ## Inscripciones para equipos
 Las inscripciones están abiertas en la plataforma de inscripciones de la FMA (fma-fedeauto.podiumsoft.info). Para dudas, la organización atiende en deportivo@fmautomovilismo.com y en el 913 646 319 , de lunes a viernes de 10:00 a 14:00.
@@ -2478,15 +2534,19 @@ Dorsal, patrocinadores y a por el tramo.
 ## Preguntas frecuentes
 
 ¿Cuándo es el Rallye Comunidad de Madrid – Colmenar Viejo 2026? El viernes 11 y el sábado 12 de diciembre de 2026. El viernes hay verificaciones y salida protocolaria a las 20:30; el sábado se corren los 12 tramos desde las 8:50.
-¿Cuántos tramos tiene el rallye de Colmenar Viejo? Seis tramos distintos que se corren dos veces: El Vellón, El Atazar, Torrelaguna, Canencia, La Cabrera y Guadalix-Colmenar. En total, 12 especiales y unos 80 km cronometrados de 425 km de recorrido.
+¿Cuántos tramos tiene el rallye de Colmenar Viejo? Seis tramos distintos que se corren dos veces: El Vellón, El Atazar y Torrelaguna por la mañana, y Canencia, La Cabrera y Guadalix por la tarde y la noche. En total, 12 especiales y 80,8 km cronometrados de unos 424 km de recorrido.
+¿A qué hora pasan los coches por cada tramo del rallye de Colmenar Viejo? El primer coche pasa por El Vellón a las 9:29 y 12:24, por El Atazar a las 10:06 y 13:01, por Torrelaguna a las 10:24 y 13:19, por Canencia a las 16:29 y 19:23, por La Cabrera a las 17:22 y 20:16 y por Guadalix a las 17:53 y 20:47.
+¿A qué hora cortan las carreteras del Rallye Comunidad de Madrid? Una hora antes del paso del primer coche: El Vellón a las 8:29, El Atazar a las 9:06, Torrelaguna a las 9:24, Canencia a las 15:29, La Cabrera a las 16:22 y Guadalix a las 16:53. No se abren entre la primera y la segunda pasada, sino cuando termina la segunda, según decida la organización.
+¿Qué tramos del rallye se corren de noche? La segunda pasada de la tarde, la sección 4: Canencia a las 19:23, La Cabrera a las 20:16 y Guadalix a las 20:47. El sol se pone a las 17:48, así que también Guadalix en su primera pasada se corre ya casi sin luz.
 ¿Qué campeonato decide el Rallye Comunidad de Madrid 2026? Es la última prueba del Campeonato Madrileño de Rallyes de Asfalto 2026, coordinado por la Federación Madrileña de Automovilismo.
-¿Dónde se puede ver la salida del rallye? La salida protocolaria es el viernes 11 de diciembre a partir de las 20:30 en la Plaza del Pueblo de Colmenar Viejo. La llegada y el pódium del sábado son en el mismo sitio, desde las 21:10.
+¿Dónde se puede ver la salida del rallye? La salida protocolaria es el viernes 11 de diciembre a las 20:30 en la Plaza del Pueblo de Colmenar Viejo. El sábado, la llegada del primer coche es a las 21:10 y la entrega de trofeos a las 21:50, en el mismo sitio.
 ¿Corre Deyscom Motorsport en el Rallye Comunidad de Madrid? Sí. Deyscom Motorsport toma la salida con el Citroën AX y con Juan Álvaro Filip al volante, un piloto madrileño que corrió muchos años con el equipo.
 ¿Quién es Juan Álvaro Filip? Un piloto de rallyes madrileño que corrió muchos años con Deyscom Motorsport. Fue décimo en el Rallye de Ávila 2012 en su cuarto rally, subió al podio de la Mitsubishi Evo Cup en 2015 con un Lancer Evo X y dominó la Dacia Sandero Rallye Cup en el Rallye Sierra Morena 2016.
+¿Dónde puedo pilotar un coche de rally cerca de Madrid? En la Rally Experience de Deyscom Motorsport, un curso de rally en tierra en el Circuito El Hito (Cuenca), a 1 hora de Madrid, sin experiencia previa. Próximos turnos: sábado 23 de enero (mañana o tarde) y domingo 24 de enero (mañana). También se puede regalar con fecha abierta.
 
 ## Fuentes y referencias
 
-Rallye Comunidad de Madrid – Colmenar Viejo · Web oficial, edición 2026 y reglamento particular
+Rallye Comunidad de Madrid – Colmenar Viejo · Web oficial, reglamento particular, libro de ruta e itinerario-horario 2026
 Federación Madrileña de Automovilismo · Plataforma de inscripciones
 eWRC Results · Perfil y resultados de Juan Álvaro Filip
 
@@ -2557,10 +2617,17 @@ Crónica y resultados del II Slalom Ciudad del Automóvil de Leganés (21 de nov
 
 HG
 Héctor Guzmán Responsable de marketing de Deyscom Motorsport
-Publicado el 18 de noviembre de 2026 · Actualizado el 4 de diciembre de 2026 · Edición: Néstor Aguado
+Publicado el 18 de noviembre de 2026 · Actualizado el 7 de diciembre de 2026 · Edición: Néstor Aguado
 
 Peugeot 206 de Deyscom Motorsport entre conos en el II Slalom Ciudad del Automóvil de Leganés 2026
 Respuesta rápida El II Slalom Ciudad del Automóvil de Leganés se corrió el sábado 21 de noviembre de 2026 con lluvia, suelo mojado y un trazado muy estrecho. Deyscom Motorsport volvió con premio: David Guzmán ganó la clase 4 de Slalom Sport , con Héctor Guzmán segundo . Jonatan Villanueva fue el más laureado ( 1.º Rookie, 1.º Street Propulsión y 3.º de la general ) y Raúl Barderas fue 2.º en Street Propulsión .
+
+Rally Experience · Curso de rally en tierra
+Pilota un coche de rally de verdad
+
+23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+
+Reservar plaza · 299 € Regalar
 
 En este artículo Resultados: victoria de David y triple trofeo para Jonatan
 Fecha, lugar y quién organiza el slalom de Leganés
@@ -2689,11 +2756,11 @@ Sigue leyendo
 
 COMPETICIÓN
 
-Competición · 7 min
+Competición · 10 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios, cortes de carretera y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
+Guía completa del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 12 tramos con la hora de paso del primer coche, los cortes de carretera, los mapas oficiales, el horario del viernes 11 y del sábado 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 
@@ -2740,10 +2807,17 @@ Guía del Circuito del Jarama: historia desde 1967, trazado de 3.850 m, cómo fu
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 23 de octubre de 2026 · Actualizado el 4 de diciembre de 2026 · Edición: Héctor Guzmán
+Publicado el 23 de octubre de 2026 · Actualizado el 7 de diciembre de 2026 · Edición: Héctor Guzmán
 
 BMW E36 de competición en una curva del circuito
 Respuesta rápida El Circuito del Jarama está en San Sebastián de los Reyes (Madrid), lo gestiona el Real Automóvil Club de España (RACE) y se inauguró en 1967 . Su trazado actual mide 3.850 metros y acogió el Gran Premio de España de Fórmula 1 en varias ediciones. Hoy puedes rodar en él con tu coche en tandas o con una experiencia guiada. Si lo que te atrae es aprender a controlar el coche, nuestro Rally Experience trabaja el derrape, la frenada y la trazada sobre tierra.
+
+Rally Experience · Curso de rally en tierra
+Pilota un coche de rally de verdad
+
+23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+
+Reservar plaza · 299 € Regalar
 
 En este artículo Historia del Circuito del Jarama
 El trazado: 3.850 metros técnicos
@@ -2832,11 +2906,11 @@ Néstor Aguado · 2 de diciembre de 2026
 
 COMPETICIÓN
 
-Competición · 7 min
+Competición · 10 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios, cortes de carretera y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
+Guía completa del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 12 tramos con la hora de paso del primer coche, los cortes de carretera, los mapas oficiales, el horario del viernes 11 y del sábado 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 
@@ -2863,10 +2937,17 @@ Qué es un coche de rally, en qué se diferencia de uno de calle, las categoría
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 23 de octubre de 2026 · Actualizado el 4 de diciembre de 2026 · Edición: Héctor Guzmán
+Publicado el 23 de octubre de 2026 · Actualizado el 7 de diciembre de 2026 · Edición: Héctor Guzmán
 
 Mitsubishi Lancer Evo de rally en el taller de Deyscom Motorsport
 Respuesta rápida Un coche de rally es un coche derivado de serie y preparado para competir en tramos cerrados de asfalto o tierra: lleva jaula de seguridad, baquets, arneses, extinción y suspensión de competición , y debe cumplir el reglamento técnico de su categoría. La FIA ordena los coches actuales en una pirámide de Rally1 (la más alta) a Rally5 (la de acceso) , y las federaciones nacionales y autonómicas añaden sus propias clases. Para empezar, lo más sensato es un coche ligero de tracción delantera, como un Peugeot 206.
+
+Rally Experience · Curso de rally en tierra
+Pilota un coche de rally de verdad
+
+23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+
+Reservar plaza · 299 € Regalar
 
 En este artículo ¿Qué es un coche de rally?
 ¿Qué diferencia a un coche de rally de uno de calle?
@@ -2945,11 +3026,11 @@ Sigue leyendo
 
 COMPETICIÓN
 
-Competición · 7 min
+Competición · 10 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios, cortes de carretera y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
+Guía completa del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 12 tramos con la hora de paso del primer coche, los cortes de carretera, los mapas oficiales, el horario del viernes 11 y del sábado 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 
@@ -2996,10 +3077,17 @@ De qué depende el precio de pintar un coche: tamaño, estado de la chapa, tipo 
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 23 de octubre de 2026 · Actualizado el 4 de diciembre de 2026 · Edición: Héctor Guzmán
+Publicado el 23 de octubre de 2026 · Actualizado el 7 de diciembre de 2026 · Edición: Héctor Guzmán
 
 Nissan Patrol pintándose en verde en la cabina de pintura
 Respuesta rápida El precio de pintar un coche depende sobre todo de cuánta preparación necesita la chapa (golpes, óxido, masillas), del tamaño del coche, del tipo de pintura (sólida, metalizada, perlada, mate), de si hay cambio de color (con interiores, marcos y vanos) y del nivel de desmontaje . La preparación suele llevar más horas que la propia aplicación. Un presupuesto fiable solo se puede dar viendo el coche.
+
+Rally Experience · Curso de rally en tierra
+Pilota un coche de rally de verdad
+
+23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+
+Reservar plaza · 299 € Regalar
 
 En este artículo ¿De qué depende el precio de pintar un coche?
 ¿Por qué la preparación es lo que más cuesta?
@@ -3083,11 +3171,11 @@ Néstor Aguado · 2 de diciembre de 2026
 
 COMPETICIÓN
 
-Competición · 7 min
+Competición · 10 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios, cortes de carretera y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
+Guía completa del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 12 tramos con la hora de paso del primer coche, los cortes de carretera, los mapas oficiales, el horario del viernes 11 y del sábado 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 
@@ -3114,10 +3202,17 @@ Cómo legalizar reformas en la ITV según el Manual de Reformas de Vehículos y 
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 23 de octubre de 2026 · Actualizado el 4 de diciembre de 2026 · Edición: Héctor Guzmán
+Publicado el 23 de octubre de 2026 · Actualizado el 7 de diciembre de 2026 · Edición: Héctor Guzmán
 
 BMW E30 en restauración sobre el elevador
 Respuesta rápida En España, cualquier modificación que altere las características de un vehículo es una reforma y debe tramitarse según el Real Decreto 866/2010 y el Manual de Reformas de Vehículos , normalmente con un informe de conformidad o proyecto técnico, un certificado de taller e inspección en la ITV. Para los clásicos, el Reglamento de Vehículos Históricos (Real Decreto 892/2024) , en vigor desde el 1 de octubre de 2024, fija como regla general una antigüedad mínima de 30 años y que el vehículo conserve su configuración original.
+
+Rally Experience · Curso de rally en tierra
+Pilota un coche de rally de verdad
+
+23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+
+Reservar plaza · 299 € Regalar
 
 En este artículo ¿Qué es una reforma de vehículo?
 ¿Cómo se legaliza una reforma en la ITV?
@@ -3234,10 +3329,17 @@ Qué es el slalom de coches, cómo es una prueba (recorrido con conos, mangas y 
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 23 de octubre de 2026 · Actualizado el 4 de diciembre de 2026 · Edición: Héctor Guzmán
+Publicado el 23 de octubre de 2026 · Actualizado el 7 de diciembre de 2026 · Edición: Héctor Guzmán
 
 Peugeot 206 de Deyscom Motorsport saliendo de una horquilla en un tramo de rally
 Respuesta rápida El slalom de coches es una disciplina de automovilismo en la que cada participante recorre, de uno en uno y contra el cronómetro, un trazado marcado con conos sobre una superficie cerrada. Se hacen varias mangas , tocar o derribar conos suele penalizar con segundos y gana el tiempo más bajo. Es la forma más asequible y segura de empezar a competir y de aprender a mover un coche con precisión.
+
+Rally Experience · Curso de rally en tierra
+Pilota un coche de rally de verdad
+
+23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+
+Reservar plaza · 299 € Regalar
 
 En este artículo ¿Qué es un slalom de coches?
 ¿Cómo funciona una prueba de slalom?
@@ -3308,11 +3410,11 @@ Sigue leyendo
 
 COMPETICIÓN
 
-Competición · 7 min
+Competición · 10 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios, cortes de carretera y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
+Guía completa del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 12 tramos con la hora de paso del primer coche, los cortes de carretera, los mapas oficiales, el horario del viernes 11 y del sábado 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 
@@ -3359,10 +3461,17 @@ Qué es un banco de potencia, qué diferencia hay entre potencia en rueda y en m
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 12 de octubre de 2026 · Actualizado el 4 de diciembre de 2026 · Edición: Héctor Guzmán
+Publicado el 12 de octubre de 2026 · Actualizado el 7 de diciembre de 2026 · Edición: Héctor Guzmán
 
 Curva de potencia y par en la pantalla del banco de potencia
 Respuesta rápida Un banco de potencia mide la potencia y el par reales de un coche en todo el rango de revoluciones. El resultado es una curva que muestra dónde rinde el motor, si hay pérdidas o fallos y qué ha aportado cada modificación. Para comparar mediciones hay que hacerlas en las mismas condiciones y con el mismo factor de corrección.
+
+Rally Experience · Curso de rally en tierra
+Pilota un coche de rally de verdad
+
+23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+
+Reservar plaza · 299 € Regalar
 
 En este artículo Qué es un banco de potencia
 Potencia en rueda y potencia en motor
@@ -3445,11 +3554,11 @@ Néstor Aguado · 2 de diciembre de 2026
 
 COMPETICIÓN
 
-Competición · 7 min
+Competición · 10 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios, cortes de carretera y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
+Guía completa del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 12 tramos con la hora de paso del primer coche, los cortes de carretera, los mapas oficiales, el horario del viernes 11 y del sábado 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 
@@ -3476,10 +3585,17 @@ Guía práctica para correr tu primer rally en España: qué licencia necesitas,
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 12 de octubre de 2026 · Actualizado el 4 de diciembre de 2026 · Edición: Héctor Guzmán
+Publicado el 12 de octubre de 2026 · Actualizado el 7 de diciembre de 2026 · Edición: Héctor Guzmán
 
 Peugeot 206 de Deyscom Motorsport entre el polvo en un rally de tierra
 Respuesta rápida Para correr tu primer rally en España necesitas cuatro cosas: una licencia federativa de piloto (y otra de copiloto para tu acompañante), un coche que cumpla el reglamento técnico de la prueba, el equipamiento de seguridad homologado y la inscripción en la carrera. La forma más sencilla de empezar es alquilar un coche ya preparado o probar antes en un slalom.
+
+Rally Experience · Curso de rally en tierra
+Pilota un coche de rally de verdad
+
+23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+
+Reservar plaza · 299 € Regalar
 
 En este artículo Elige la disciplina con la que vas a empezar
 Qué licencia necesitas para correr un rally
@@ -3577,11 +3693,11 @@ Sigue leyendo
 
 COMPETICIÓN
 
-Competición · 7 min
+Competición · 10 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios, cortes de carretera y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
+Guía completa del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 12 tramos con la hora de paso del primer coche, los cortes de carretera, los mapas oficiales, el horario del viernes 11 y del sábado 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 
@@ -3628,10 +3744,17 @@ Qué es un restomod, en qué se diferencia de una restauración y cómo plantear
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 12 de octubre de 2026 · Actualizado el 4 de diciembre de 2026 · Edición: Héctor Guzmán
+Publicado el 12 de octubre de 2026 · Actualizado el 7 de diciembre de 2026 · Edición: Héctor Guzmán
 
 Chasis de todoterreno en restauración completa
 Respuesta rápida Un restomod combina restauración y modificación : conserva el aspecto y el alma de un clásico, pero le da mecánica, frenos, suspensión, seguridad y confort actuales. Se planifica mejor por fases , empezando por un diagnóstico de la base, y las reformas importantes deben legalizarse en la ITV .
+
+Rally Experience · Curso de rally en tierra
+Pilota un coche de rally de verdad
+
+23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+
+Reservar plaza · 299 € Regalar
 
 En este artículo Restomod, restauración y preparación: diferencias
 Fase 1: diagnóstico de la base
@@ -3742,10 +3865,17 @@ Todo sobre el trabajo del copiloto de rally: cómo se toman y se cantan las nota
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
-Publicado el 12 de octubre de 2026 · Actualizado el 4 de diciembre de 2026 · Edición: Héctor Guzmán
+Publicado el 12 de octubre de 2026 · Actualizado el 7 de diciembre de 2026 · Edición: Héctor Guzmán
 
 Copiloto revisando las notas dentro del coche de rally
 Respuesta rápida El copiloto de rally guía al piloto cantando las notas del tramo, gestiona el libro de ruta en los enlaces y controla el carnet de control y los horarios para evitar penalizaciones. También coordina la seguridad y la comunicación con la asistencia. Es tan determinante en el resultado como el propio piloto.
+
+Rally Experience · Curso de rally en tierra
+Pilota un coche de rally de verdad
+
+23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+
+Reservar plaza · 299 € Regalar
 
 En este artículo Las notas: los ojos del piloto
 El libro de ruta y los enlaces
@@ -3833,11 +3963,11 @@ Néstor Aguado · 2 de diciembre de 2026
 
 COMPETICIÓN
 
-Competición · 7 min
+Competición · 10 min
 
-### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios y piloto de Deyscom
+### Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios, cortes de carretera y piloto de Deyscom
 
-Guía del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 6 tramos que se corren dos veces (12 pasadas y 80 km cronometrados), horarios del 11 y 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
+Guía completa del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 12 tramos con la hora de paso del primer coche, los cortes de carretera, los mapas oficiales, el horario del viernes 11 y del sábado 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 
 Néstor Aguado · 18 de noviembre de 2026
 

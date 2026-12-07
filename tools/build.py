@@ -3343,6 +3343,32 @@ def blog_index():
     return html + footer()
 
 
+def rally_promo(slug):
+    """Tarjeta promocional de la Rally Experience bajo la respuesta rápida de cada artículo."""
+    eds = editions("ds-pilot-course")
+    days = []
+    for e in eds:
+        d = (int(e["fecha"][8:]), MESES[int(e["fecha"][5:7]) - 1])
+        if d not in days:
+            days.append(d)
+    if days:
+        nums = [str(n) for n, _ in days]
+        when = (" o ".join([", ".join(nums[:-1]), nums[-1]]) if len(nums) > 1 else nums[0]) + f" de {days[-1][1]}"
+        when = f"{I['cal']} {when}"
+    else:
+        when = f"{I['gift']} Regálala con fecha abierta"
+    price = next((e.get("precio") for e in eds if e.get("precio")), 299)
+    return f"""<aside class="promo" aria-label="Rally Experience">
+      <a class="promo__img" href="ds-pilot-course.html" tabindex="-1" aria-hidden="true">{pic("rally-experience-peugeot-206-derrape-tierra", sizes="(max-width: 700px) 100vw, 280px")}</a>
+      <div class="promo__body">
+        <span class="promo__tag">Rally Experience · Curso de rally en tierra</span>
+        <p class="promo__title">Pilota un coche de rally de verdad</p>
+        <p class="promo__meta"><span>{when}</span><span>{I['pin']} Circuito El Hito · a 1 h de Madrid</span></p>
+        <div class="promo__btns"><a class="btn btn--sm" href="ds-pilot-course.html" data-promo="reservar" data-from="{slug}">Reservar plaza · {money_eur(price)}</a><a class="btn btn--sm btn--ghost" href="ds-pilot-course.html#regalar" data-promo="regalar" data-from="{slug}">{I['gift']} Regalar</a></div>
+      </div>
+    </aside>"""
+
+
 def blog_post(pst):
     a = AUTHORS[pst["author"]]
     ed = AUTHORS.get(pst.get("editor"))
@@ -3383,6 +3409,7 @@ def blog_post(pst):
   <div class="container post__narrow">
     <figure class="post__hero">{pic(pst['img'], eager=True, sizes="(max-width: 900px) 100vw, 860px")}<figcaption>{IMG[pst['img']]['alt']}</figcaption></figure>
     <aside class="tldr" aria-label="Respuesta rápida"><span class="tldr__lbl">{I['bolt']} Respuesta rápida</span><p>{pst['tldr']}</p></aside>
+    {rally_promo(pst['slug'])}
     <nav class="toc" aria-label="Índice"><b>En este artículo</b><ol>{toc}</ol></nav>
     <div class="prose post__body">{body}
       <h2 id="faq">Preguntas frecuentes</h2>

@@ -16,6 +16,7 @@
       if (fb) window.fbq("track", fb, metaData(data));
     }
   }
+  $$("[data-promo]").forEach(function (a) { a.addEventListener("click", function () { track("promo_click", { promo: "rally_experience", accion: a.getAttribute("data-promo"), origen: a.getAttribute("data-from") || "" }); }); });
   function metaData(d) {
     d = d || {};
     var o = { content_name: d.servicio || d.form || (d.items && d.items[0] && d.items[0].item_name) || document.title };
