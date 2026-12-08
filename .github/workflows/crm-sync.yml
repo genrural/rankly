@@ -1,0 +1,19 @@
+# Llama cada 15 minutos a la API de la web para que importe los pagos nuevos de Stripe y envíe
+# los justificantes de compra aunque nadie abra el CRM (la página de gracias ya lo hace al momento;
+# esto es la red de seguridad). No publica nada ni toca el repositorio.
+name: Sincronizar pagos de Stripe
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Avisar a la API de la web
+        run: curl -fsS --max-time 90 "https://deyscom.com/api/index.php?action=estado" -o /dev/null

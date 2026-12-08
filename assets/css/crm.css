@@ -345,3 +345,13 @@ code { background: var(--ink-3); padding: 1px 5px; border-radius: 3px; font-size
 .crm-alert p { margin: 0; flex: 1; font-size: .92rem; }
 .crm-alert__ic { font-size: 1.4rem; }
 @media (max-width: 600px) { .crm-alert { flex-wrap: wrap; } .crm-alert .cbtn { width: 100%; } }
+
+/* Email de compra: vista previa */
+.crm-dialog--receipt { width: min(760px, calc(100% - 24px)); }
+.rc-subject { margin: 4px 0 10px !important; }
+.rc-frame-wrap { border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; background: #f1f1f4; margin-bottom: 18px; }
+#rc-frame { display: block; width: 100%; height: min(62vh, 640px); border: 0; background: #f1f1f4; transition: opacity .2s; }
+.crm-sent { display: block; color: #4ade80; font-size: .8rem; font-weight: 700; margin-bottom: 6px; white-space: nowrap; }
+.crm-unsent { display: block; color: #fbbf24; font-size: .8rem; font-weight: 700; margin-bottom: 6px; }
+.crm-gift { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--pink); }
+#crm-sales [data-receipt] { white-space: nowrap; }

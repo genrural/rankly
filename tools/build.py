@@ -2064,7 +2064,7 @@ def gracias_page():
   <div class="container hero__inner">
     <span class="eyebrow">Reserva completada</span>
     <h1><span class="line"><span>¡Plaza</span></span><span class="line"><span class="outline">confirmada!</span></span></h1>
-    <p class="lead" data-thanks>Gracias por tu reserva. Te hemos enviado la confirmación del pago por email y unos días antes te mandaremos el horario y la ubicación exacta.</p>
+    <p class="lead" data-thanks>Gracias por tu reserva. En unos minutos te llegará un email con la confirmación y el justificante de pago (revisa también la carpeta de spam). Unos días antes te mandaremos el horario y la ubicación exacta.</p>
     <div class="btn-row mt-2"><a class="btn" data-thanks-cal hidden href="#" target="_blank" rel="noopener">{I['cal']} Añadir a mi calendario</a>
       <a class="btn btn--wa" data-wa="mi reserva de experiencia" data-loc="gracias" href="#">{I['wa']} Escríbenos por WhatsApp</a><a class="btn btn--ghost" href="index.html">Volver al inicio</a></div>
   </div>
@@ -3743,7 +3743,7 @@ def crm_page():
       <div class="crm-kpis crm-kpis--4" id="crm-sales-kpis"></div>
       <div class="crm-box"><h2>Ocupación por fecha</h2><div id="crm-sales-eds"></div></div>
       <div class="crm-box"><h2>Ventas</h2><div class="crm-table-wrap crm-table-wrap--flat"><table class="crm-table" id="crm-sales">
-        <thead><tr><th>Fecha</th><th>Cliente</th><th>Experiencia</th><th>Plazas</th><th>Importe</th></tr></thead><tbody></tbody></table></div></div>
+        <thead><tr><th>Fecha</th><th>Cliente</th><th>Experiencia</th><th>Plazas</th><th>Importe</th><th>Email de compra</th></tr></thead><tbody></tbody></table></div></div>
       <div class="crm-box"><h2>Reservas sin pagar</h2><p class="crm-muted small">Personas que dejaron sus datos para una fecha pero no han completado el pago. Escríbeles con la plantilla «Completar el pago».</p>
         <div class="crm-table-wrap crm-table-wrap--flat"><table class="crm-table" id="crm-pending">
         <thead><tr><th>Fecha</th><th>Nombre</th><th>Contacto</th><th>Experiencia</th><th>Estado</th></tr></thead><tbody></tbody></table></div></div>
@@ -3825,6 +3825,20 @@ def crm_page():
   </div>
 </dialog>
 
+<dialog class="crm-dialog crm-dialog--wide crm-dialog--receipt" id="crm-receipt">
+  <form class="crm-form" id="crm-receipt-form">
+    <h2 id="rc-title">Email de compra</h2>
+    <p class="crm-muted" id="rc-sub"></p>
+    <div class="dw-grid">
+      <label class="dw-full">Enviar a<input class="cin" id="rc-email" type="email" required autocomplete="off"></label>
+      <label class="dw-full crm-check"><input type="checkbox" id="rc-regalo"> Es un regalo: incluir la tarjeta regalo con fecha abierta</label>
+      <label class="dw-full" id="rc-para-wrap" hidden>Nombre de quien recibe el regalo <span class="crm-muted">(opcional, sale en la tarjeta)</span><input class="cin" id="rc-para" autocomplete="off"></label>
+    </div>
+    <p class="crm-muted small rc-subject"><b>Asunto:</b> <span id="rc-subject">…</span></p>
+    <div class="rc-frame-wrap"><iframe id="rc-frame" title="Vista previa del email" sandbox></iframe></div>
+    <div class="crm-dialog__btns"><button class="cbtn cbtn--ghost" type="button" id="rc-cancel">Cancelar</button><button class="cbtn cbtn--pink" type="submit" id="rc-send">Enviar email</button></div>
+  </form>
+</dialog>
 <dialog class="crm-dialog crm-dialog--wide" id="crm-quote">
   <form id="crm-quote-form" class="crm-form">
     <h2>Nuevo presupuesto</h2>

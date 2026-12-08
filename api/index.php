@@ -22,6 +22,9 @@ const BOOTSTRAP_EMAIL = 'info@deyscom.com';   // el primer acceso al CRM se env�
 // con «¿Primera vez…?» aunque ya existan otros usuarios. La contraseña solo llega a su buzón.
 const ADMIN_EMAIL_HASHES = ['93460ce97f57c69bc8a8fdd609597890acafa7bd4ab6d652e581b19fef764791'];
 const CRM_URL = 'https://deyscom.com/crm/';
+const SITE_URL = 'https://deyscom.com';
+const WHATSAPP = '34615972233';
+const MESES_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const WALLAPOP_PROFILE = 'https://es.wallapop.com/user/deyscomm-467502343';
 const ESTADOS = ['Nuevo', 'Contactado', 'Presupuesto enviado', 'Negociación', 'Ganado', 'Perdido'];
 const EDITABLE = ['estado', 'valor', 'proxima_accion', 'asignado', 'etiquetas', 'edicion', 'envio', 'nombre', 'telefono', 'email', 'servicio', 'vehiculo', 'anio', 'presupuesto', 'plazo', 'mensaje', 'plazas'];
@@ -109,11 +112,12 @@ function h($t): string { return htmlspecialchars((string) ($t ?? ''), ENT_QUOTES
 function money($n): string { return number_format((float) $n, 2, ',', '.') . ' €'; }
 function num($v): float { return (float) str_replace(',', '.', (string) $v); }
 
-function send_mail($to, string $subject, string $html, string $replyTo = ''): bool {
+function send_mail($to, string $subject, string $html, string $replyTo = '', string $bcc = ''): bool {
     $to = is_array($to) ? implode(',', $to) : $to;
     if (!$to) return false;
     $headers = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nFrom: =?UTF-8?B?" . base64_encode('Deyscom Motorsport') . "?= <" . MAIL_FROM . ">\r\n";
     if ($replyTo) $headers .= "Reply-To: $replyTo\r\n";
+    if ($bcc) $headers .= "Bcc: $bcc\r\n";
     return @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $html, $headers, '-f' . MAIL_FROM);
 }
 
@@ -306,6 +310,8 @@ function api(array $req): array {
             save_users($all);
             return ['ok' => true, 'email' => $email, 'password' => $pass];
         case 'syncStripe': return sync_stripe();
+        case 'receiptPreview': return receipt_api($req, $s, false);
+        case 'receiptSend': return receipt_api($req, $s, true);
         case 'stripeConnect':
             if (!$admin) return ['ok' => false, 'error' => 'Solo el administrador puede conectar Stripe.'];
             return stripe_connect((string) ($req['key'] ?? ''));
@@ -374,14 +380,17 @@ function maybe_sync_stripe(): void {
     kv_set('stripe_recent', 1, 900);
     try { sync_stripe(); } catch (Throwable $e) { /* se reintenta en 15 min */ }
 }
-function sync_stripe(): array {
+function sync_stripe(int $days = STRIPE_SYNC_DAYS): array {
     if (!stripe_key()) return ['ok' => false, 'error' => 'Stripe aún no está conectado: falta la clave (README → Ventas con Stripe).'];
     $eds = site_editions(); $byUrl = []; $count = []; $byId = [];
     foreach ($eds as $e) { $byId[$e['id']] = $e; if (empty($e['stripe'])) continue; $u = rtrim(explode('?', $e['stripe'])[0], '/'); $count[$u] = ($count[$u] ?? 0) + 1; $byUrl[$u] = $e; }
     foreach ($count as $u => $n) if ($n > 1) unset($byUrl[$u]);
     $linkEd = [];
     foreach (stripe_list('payment_links') as $pl) { $e = $byUrl[rtrim((string) $pl['url'], '/')] ?? null; if ($e) $linkEd[$pl['id']] = $e; }
-    $sessions = stripe_list('checkout/sessions', ['status' => 'complete', 'created[gte]' => time() - STRIPE_SYNC_DAYS * 86400]);
+    $sessions = stripe_list('checkout/sessions', ['status' => 'complete', 'created[gte]' => time() - $days * 86400]);
+    // Los justificantes se envían solos a las compras hechas desde que existe esta función; las anteriores se envían a mano desde el CRM.
+    $since = (int) kv_get('receipts_since', 0);
+    if (!$since) { $since = time(); kv_set('receipts_since', $since); }
     $known = []; foreach (sales_all() as $v) $known[$v['session_id']] = 1;
     $sys = ['nombre' => 'Stripe']; $nuevas = [];
     foreach ($sessions as $cs) {
@@ -389,21 +398,204 @@ function sync_stripe(): array {
         $importe = ($cs['amount_total'] ?? 0) / 100; $cd = $cs['customer_details'] ?? [];
         $leadId = !empty($cs['client_reference_id']) && lead_get($cs['client_reference_id']) ? $cs['client_reference_id'] : '';
         $lead = $leadId ? lead_get($leadId) : null;
-        $ed = ($lead && isset($byId[$lead['edicion'] ?? ''])) ? $byId[$lead['edicion']] : ($linkEd[$cs['payment_link'] ?? ''] ?? null);
-        $plazas = $ed && (float) $ed['precio'] ? max(1, (int) round($importe / (float) $ed['precio'])) : 1;
+        $gift = $lead && lead_is_gift($lead);
+        $ed = $gift ? null : (($lead && isset($byId[$lead['edicion'] ?? ''])) ? $byId[$lead['edicion']] : ($linkEd[$cs['payment_link'] ?? ''] ?? null));
+        $price = $ed ? (float) $ed['precio'] : 0;
+        if ($gift) foreach ($eds as $e) if (($e['experiencia'] ?? '') === ($lead['formulario'] ?? '') && (float) ($e['precio'] ?? 0)) { $price = (float) $e['precio']; break; }
+        $plazas = $price ? max(1, (int) round($importe / $price)) : 1;
         $fields = ['estado' => 'Ganado', 'valor' => (string) $importe, 'plazas' => (string) $plazas];
         if ($ed) $fields['edicion'] = $ed['id'];
         if (!$lead) $leadId = create_lead(['nombre' => $cd['name'] ?? $cd['email'] ?? 'Cliente Stripe', 'email' => $cd['email'] ?? '', 'telefono' => $cd['phone'] ?? '', 'servicio' => $ed['nombre'] ?? 'Pago Stripe', 'origen' => 'Stripe'], $sys)['id'];
         update_lead($leadId, $fields, $sys);
         $v = ['session_id' => $cs['id'], 'fecha' => gmdate('c', (int) $cs['created']), 'cliente' => $cd['name'] ?? ($lead['nombre'] ?? ''), 'email' => $cd['email'] ?? '',
             'telefono' => $cd['phone'] ?? ($lead['telefono'] ?? ''), 'importe' => $importe, 'moneda' => strtoupper($cs['currency'] ?? 'eur'), 'plazas' => $plazas,
-            'edicion' => $ed['id'] ?? '', 'experiencia' => $ed['nombre'] ?? '', 'fecha_edicion' => $ed['etiqueta'] ?? '', 'lead_id' => $leadId, 'payment_link' => $cs['payment_link'] ?? '', 'estado' => 'Pagado'];
-        db()->prepare('INSERT OR IGNORE INTO ventas (session_id, data) VALUES (?, ?)')->execute([$cs['id'], json_encode($v, JSON_UNESCAPED_UNICODE)]);
+            'edicion' => $ed['id'] ?? '', 'experiencia' => $ed['nombre'] ?? ($gift ? ($lead['servicio'] ?? 'Rally Experience') : ''), 'fecha_edicion' => $ed['etiqueta'] ?? ($gift ? 'Regalo · fecha abierta' : ''),
+            'lead_id' => $leadId, 'payment_link' => $cs['payment_link'] ?? '', 'estado' => 'Pagado',
+            'payment_intent' => is_string($cs['payment_intent'] ?? null) ? $cs['payment_intent'] : '', 'regalo' => $gift, 'para' => $gift ? ($lead['para'] ?? '') : ''];
+        $ins = db()->prepare('INSERT OR IGNORE INTO ventas (session_id, data) VALUES (?, ?)');
+        $ins->execute([$cs['id'], json_encode($v, JSON_UNESCAPED_UNICODE)]);
+        if ($ins->rowCount() === 0) continue;   // otra sincronización simultánea ya la registró
+        $mailed = false;
+        if ($v['email'] && (int) $cs['created'] >= $since) {
+            try { $mailed = !empty(send_receipt($v, $v['email'], $sys)['ok']); } catch (Throwable $e) { $mailed = false; }
+        }
         log_activity($leadId, $sys, 'pago', 'Pago recibido en Stripe: ' . money($importe) . ($ed ? ' · ' . $ed['nombre'] . ' · ' . $ed['etiqueta'] : '') . ' · ' . $plazas . ($plazas === 1 ? ' plaza' : ' plazas'));
-        $nuevas[] = '<li><b>' . h($v['cliente'] ?: $v['email']) . '</b> · ' . money($importe) . ($ed ? ' · ' . h($ed['nombre'] . ' · ' . $ed['etiqueta']) : '') . '</li>';
+        $nuevas[] = '<li><b>' . h($v['cliente'] ?: $v['email']) . '</b> · ' . money($importe) . ($ed ? ' · ' . h($ed['nombre'] . ' · ' . $ed['etiqueta']) : '') . ($gift ? ' · 🎁 regalo' : '')
+            . ($mailed ? ' · justificante enviado' : ' · <b>justificante pendiente: envíalo desde el CRM</b>') . '</li>';
     }
     if ($nuevas) send_mail(NOTIFY_EMAIL, '💳 ' . count($nuevas) . (count($nuevas) === 1 ? ' venta nueva' : ' ventas nuevas') . ' en Stripe', '<ul>' . implode('', $nuevas) . '</ul><p><a href="' . CRM_URL . '">Ver en el CRM</a></p>');
     return ['ok' => true, 'nuevas' => count($nuevas), 'revisadas' => count($sessions)];
+}
+
+/* ---------------- justificante de compra y tarjeta regalo ---------------- */
+function lead_is_gift(array $l): bool {
+    return ($l['regalo'] ?? '') === 'sí' || ($l['edicion'] ?? '') === 'regalo' || str_contains(mb_strtolower((string) ($l['etiquetas'] ?? '')), 'regalo');
+}
+function sale_get(string $sid): ?array {
+    $r = db()->prepare('SELECT data FROM ventas WHERE session_id = ?'); $r->execute([$sid]); $row = $r->fetch();
+    return $row ? json_decode($row['data'], true) : null;
+}
+function sale_put(array $v): void {
+    db()->prepare('REPLACE INTO ventas (session_id, data) VALUES (?, ?)')->execute([$v['session_id'], json_encode($v, JSON_UNESCAPED_UNICODE)]);
+}
+/** Completa una venta antigua: si era regalo (según su lead) y el número de transacción de Stripe. */
+function sale_enrich(array $v): array {
+    $l = !empty($v['lead_id']) ? lead_get((string) $v['lead_id']) : null;
+    if (!isset($v['regalo'])) $v['regalo'] = $l ? lead_is_gift($l) : false;
+    if (!isset($v['para'])) $v['para'] = $l['para'] ?? '';
+    if (empty($v['experiencia'])) $v['experiencia'] = $l['servicio'] ?? 'Rally Experience';
+    if (empty($v['payment_intent']) && stripe_key() && str_starts_with((string) $v['session_id'], 'cs_')) {
+        try { $cs = stripe_get('checkout/sessions/' . rawurlencode((string) $v['session_id'])); $v['payment_intent'] = is_string($cs['payment_intent'] ?? null) ? $cs['payment_intent'] : ''; }
+        catch (Throwable $e) { /* se muestra la referencia del pago */ }
+    }
+    return $v;
+}
+function secret(): string {
+    $c = config();
+    if (empty($c['secret'])) { $c['secret'] = bin2hex(random_bytes(24)); save_config($c); }
+    return $c['secret'];
+}
+function gift_code(string $sid): string { $x = strtoupper(hash('sha256', 'deyscom-regalo|' . $sid)); return 'RX-' . substr($x, 0, 4) . '-' . substr($x, 4, 4); }
+function card_token(string $sid): string { return substr(hash_hmac('sha256', $sid, secret()), 0, 32); }
+function card_url(string $sid): string { return SITE_URL . '/api/index.php?action=tarjeta&t=' . card_token($sid); }
+function fecha_es($iso, bool $time = true): string {
+    $t = is_numeric($iso) ? (int) $iso : strtotime((string) $iso);
+    if (!$t) return '';
+    return (int) date('j', $t) . ' de ' . MESES_ES[(int) date('n', $t) - 1] . ' de ' . date('Y', $t) . ($time ? ', ' . date('H:i', $t) . ' h' : '');
+}
+function sale_edition(array $v): ?array {
+    foreach (site_editions() as $e) if (($e['id'] ?? '') === ($v['edicion'] ?? '')) return $e;
+    return null;
+}
+
+/** Tarjeta regalo (tabla HTML compatible con clientes de email). */
+function gift_card_html(array $v, bool $big = false): string {
+    $w = $big ? 640 : 520;
+    $para = trim((string) ($v['para'] ?? ''));
+    return '<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:' . $w . 'px;margin:0 auto;border-collapse:separate;background:#0b0b0d;border:2px solid #ff66c4;border-radius:18px">'
+        . '<tr><td style="padding:' . ($big ? '34px 36px' : '26px 26px') . ';font-family:Arial,Helvetica,sans-serif;color:#ffffff">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
+        . '<td style="font-size:12px;letter-spacing:3px;font-weight:bold;color:#ff66c4;text-transform:uppercase">Tarjeta regalo</td>'
+        . '<td align="right" style="font-size:12px;letter-spacing:2px;font-weight:bold;color:#ffffff">DEYSCOM<span style="color:#ff66c4"> MOTORSPORT</span></td></tr></table>'
+        . '<div style="font-size:' . ($big ? '44px' : '34px') . ';line-height:1.05;font-weight:900;font-style:italic;text-transform:uppercase;margin:22px 0 6px">Rally <span style="color:#ff66c4">Experience</span></div>'
+        . '<div style="font-size:15px;color:#cfcfd4;margin:0 0 20px">Pilota coches de rally de verdad sobre tierra, con monitores en pista.</div>'
+        . ($para ? '<div style="font-size:13px;color:#9a9aa3;text-transform:uppercase;letter-spacing:2px">Para</div><div style="font-size:' . ($big ? '28px' : '22px') . ';font-weight:bold;margin:2px 0 18px">' . h($para) . '</div>' : '')
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #2a2a30"><tr>'
+        . '<td style="padding-top:16px;font-size:13px;color:#9a9aa3;line-height:1.5">Fecha abierta: elige día y turno<br>Circuito El Hito (Cuenca) · a 1 h de Madrid</td>'
+        . '<td align="right" style="padding-top:16px"><div style="font-size:11px;color:#9a9aa3;letter-spacing:2px;text-transform:uppercase">Código</div>'
+        . '<div style="display:inline-block;margin-top:4px;padding:8px 14px;background:#ff66c4;color:#0b0b0d;border-radius:8px;font-size:' . ($big ? '22px' : '17px') . ';font-weight:900;letter-spacing:1px;white-space:nowrap;font-family:Courier New,monospace">' . gift_code((string) $v['session_id']) . '</div></td>'
+        . '</tr></table></td></tr></table>';
+}
+
+/** Email con el justificante de pago (y la tarjeta regalo si es un regalo). */
+function receipt_html(array $v): array {
+    $gift = !empty($v['regalo']);
+    $ed = $gift ? null : sale_edition($v);
+    $exp = (string) ($v['experiencia'] ?: 'Rally Experience');
+    $name = trim((string) ($v['cliente'] ?? ''));
+    $first = $name ? explode(' ', $name)[0] : '';
+    $tx = (string) ($v['payment_intent'] ?? '') ?: (string) $v['session_id'];
+    $plazas = max(1, (int) ($v['plazas'] ?? 1));
+    $when = $ed['etiqueta'] ?? ($v['fecha_edicion'] ?? '');
+    $lugar = $ed['lugar'] ?? 'Circuito El Hito (Cuenca)';
+    $wa = 'https://wa.me/' . WHATSAPP . '?text=' . rawurlencode('¡Hola Deyscom! ' . ($gift ? 'Tengo una tarjeta regalo de la Rally Experience (código ' . gift_code((string) $v['session_id']) . ') y quiero elegir fecha.' : 'Tengo una duda sobre mi reserva de la ' . $exp . '.'));
+    $subject = $gift ? '🎁 Tu tarjeta regalo de la ' . $exp . ' · Deyscom Motorsport'
+                     : '✅ Reserva confirmada · ' . $exp . ($when ? ' · ' . $when : '');
+    $row = fn($k, $val, $bold = false) => '<tr><td style="padding:9px 0;border-bottom:1px solid #ececf0;color:#6b6b75;font-size:14px;width:46%">' . $k . '</td><td style="padding:9px 0;border-bottom:1px solid #ececf0;font-size:14px;color:#111' . ($bold ? ';font-weight:bold' : '') . '">' . $val . '</td></tr>';
+    $concepto = h($exp) . ($gift ? ' · Tarjeta regalo con fecha abierta' : ($when ? ' · ' . h($when) : '')) . ($plazas > 1 ? ' · ' . $plazas . ' plazas' : '');
+    $recibo = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
+        . $row('Fecha del pago', h(fecha_es($v['fecha'] ?? '')))
+        . $row('Concepto', $concepto)
+        . $row('Titular', h($name ?: ($v['email'] ?? '')) . ($v['email'] ? '<br><span style="color:#6b6b75">' . h($v['email']) . '</span>' : ''))
+        . $row('Forma de pago', 'Pago online con tarjeta (Stripe)')
+        . $row('Nº de transacción', '<span style="font-family:Courier New,monospace;font-size:13px;word-break:break-all">' . h($tx) . '</span>')
+        . $row('Estado', '<span style="color:#14864a;font-weight:bold">Pagado</span>')
+        . $row('Importe pagado', money($v['importe'] ?? 0), true)
+        . '</table>';
+    $box = fn($title, $inner) => '<tr><td style="padding:0 32px 26px"><div style="font-size:12px;letter-spacing:2px;font-weight:bold;text-transform:uppercase;color:#d6339b;margin:0 0 8px">' . $title . '</div>' . $inner . '</td></tr>';
+    $p = fn($t) => '<p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#2b2b31">' . $t . '</p>';
+
+    if ($gift) {
+        $intro = $p('¡Gracias' . ($first ? ', ' . h($first) : '') . '! Tu compra está confirmada. Aquí tienes la <b>tarjeta regalo de la ' . h($exp) . '</b>: puedes reenviar este email, imprimirla o enseñarla desde el móvil.')
+            . '<div style="margin:22px 0 14px">' . gift_card_html($v) . '</div>'
+            . '<p style="text-align:center;margin:0 0 6px"><a href="' . h(card_url((string) $v['session_id'])) . '" style="display:inline-block;background:#0b0b0d;color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:12px 22px;border-radius:8px">Abrir la tarjeta para imprimir</a></p>';
+        $steps = '<ol style="margin:0;padding-left:20px;font-size:15px;line-height:1.7;color:#2b2b31">'
+            . '<li>Quien la recibe nos escribe por <a href="' . h($wa) . '" style="color:#d6339b">WhatsApp</a> o a <a href="mailto:' . EMPRESA['email'] . '" style="color:#d6339b">' . EMPRESA['email'] . '</a> con el código de la tarjeta.</li>'
+            . '<li>Elige el día y el turno que mejor le venga entre las fechas disponibles.</li>'
+            . '<li>Unos días antes le mandamos el horario exacto y la ubicación. ¡A pilotar!</li></ol>';
+        $main = $box('Cómo se canjea', $steps) . $box('Justificante de pago', $recibo);
+    } else {
+        $intro = $p('¡Hola' . ($first ? ', ' . h($first) : '') . '! <b>Tu plaza está confirmada.</b> Te dejamos aquí los datos de tu reserva y el justificante de tu pago.');
+        $res = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
+            . $row('Experiencia', h($exp), true)
+            . ($when ? $row('Fecha y turno', h($when), true) : '')
+            . $row('Lugar', h($lugar))
+            . (!empty($ed['horario']) ? $row('Horario', h($ed['horario'])) : '')
+            . $row('Plazas', (string) $plazas)
+            . '</table>';
+        $next = '<ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.7;color:#2b2b31">'
+            . '<li>Unos días antes te enviaremos el <b>horario exacto y la ubicación</b>.</li>'
+            . '<li>Trae tu <b>carnet de conducir en vigor</b>.</li>'
+            . '<li>¿Dudas o cambios? Escríbenos por <a href="' . h($wa) . '" style="color:#d6339b">WhatsApp</a> o responde a este email.</li></ul>';
+        $main = $box('Tu reserva', $res) . $box('Justificante de pago', $recibo) . $box('Próximos pasos', $next);
+    }
+    $html = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . h($subject) . '</title></head>'
+        . '<body style="margin:0;padding:0;background:#f1f1f4">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f1f4"><tr><td align="center" style="padding:24px 12px">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden;font-family:Arial,Helvetica,sans-serif">'
+        . '<tr><td style="background:#0b0b0d;padding:22px 32px;border-bottom:4px solid #ff66c4"><span style="font-size:20px;font-weight:900;font-style:italic;letter-spacing:1px;color:#ffffff">DEYSCOM <span style="color:#ff66c4">MOTORSPORT</span></span>'
+        . '<div style="font-size:12px;color:#9a9aa3;margin-top:4px;letter-spacing:1px">' . ($gift ? 'TARJETA REGALO Y JUSTIFICANTE DE PAGO' : 'CONFIRMACIÓN DE RESERVA Y JUSTIFICANTE DE PAGO') . '</div></td></tr>'
+        . '<tr><td style="padding:28px 32px 10px">' . $intro . '</td></tr>'
+        . $main
+        . '<tr><td style="padding:18px 32px 26px;background:#fafafb;border-top:1px solid #ececf0;font-size:12px;line-height:1.6;color:#6b6b75">'
+        . 'Este email es el justificante de tu pago. Si necesitas factura, responde a este email con tus datos fiscales.<br><br>'
+        . '<b style="color:#2b2b31">' . EMPRESA['nombre'] . '</b> · CIF ' . EMPRESA['cif'] . '<br>' . EMPRESA['direccion'] . '<br>'
+        . EMPRESA['telefono'] . ' · <a href="mailto:' . EMPRESA['email'] . '" style="color:#d6339b">' . EMPRESA['email'] . '</a> · <a href="' . SITE_URL . '" style="color:#d6339b">' . EMPRESA['web'] . '</a>'
+        . '</td></tr></table></td></tr></table></body></html>';
+    return ['subject' => $subject, 'html' => $html];
+}
+
+function send_receipt(array $v, string $to, ?array $s): array {
+    $to = strtolower(trim($to));
+    if (!preg_match('/^[^@\s,;]+@[^@\s,;]+\.[^@\s,;]+$/', $to)) return ['ok' => false, 'error' => 'El email del cliente no es válido.'];
+    $r = receipt_html($v);
+    if (!send_mail($to, $r['subject'], $r['html'], NOTIFY_EMAIL, NOTIFY_EMAIL)) return ['ok' => false, 'error' => 'El servidor no pudo enviar el email. Inténtalo de nuevo en unos minutos.'];
+    $v['email_enviado'] = now_iso(); $v['email_a'] = $to; $v['email_envios'] = (int) ($v['email_envios'] ?? 0) + 1;
+    sale_put($v);
+    if (!empty($v['lead_id'])) log_activity((string) $v['lead_id'], $s, 'email', (!empty($v['regalo']) ? 'Tarjeta regalo (' . gift_code((string) $v['session_id']) . ') y justificante' : 'Confirmación de reserva y justificante') . ' enviados a ' . $to);
+    return ['ok' => true, 'venta' => $v];
+}
+
+/** CRM: vista previa y envío manual del email de compra. */
+function receipt_api(array $req, array $s, bool $send): array {
+    $v = sale_get((string) ($req['session_id'] ?? ''));
+    if (!$v) return ['ok' => false, 'error' => 'Venta no encontrada.'];
+    $v = sale_enrich($v);
+    sale_put($v);
+    if (isset($req['regalo'])) $v['regalo'] = (bool) $req['regalo'];
+    if (isset($req['para'])) $v['para'] = clean($req['para']);
+    $to = trim((string) ($req['email'] ?? '')) ?: (string) ($v['email_a'] ?? $v['email'] ?? '');
+    if ($send) return send_receipt($v, $to, $s);
+    $r = receipt_html($v);
+    return ['ok' => true, 'subject' => $r['subject'], 'html' => $r['html'], 'to' => $to, 'regalo' => !empty($v['regalo']), 'para' => $v['para'] ?? '',
+        'codigo' => !empty($v['regalo']) ? gift_code((string) $v['session_id']) : '', 'transaccion' => $v['payment_intent'] ?? ''];
+}
+
+/** Página pública de la tarjeta regalo para imprimir (enlace firmado del email). */
+function card_page(string $t): void {
+    header('Content-Type: text/html; charset=utf-8');
+    $v = null;
+    if (preg_match('/^[a-f0-9]{32}$/', $t)) foreach (sales_all() as $x) if (!empty($x['regalo']) && hash_equals(card_token((string) $x['session_id']), $t)) { $v = $x; break; }
+    if (!$v) { http_response_code(404); echo '<!doctype html><meta charset="utf-8"><title>Tarjeta no encontrada</title><p style="font-family:Arial;padding:40px">Tarjeta regalo no encontrada. Escríbenos a ' . EMPRESA['email'] . '.</p>'; exit; }
+    echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">'
+        . '<title>Tarjeta regalo · Rally Experience · Deyscom Motorsport</title>'
+        . '<style>body{margin:0;background:#f1f1f4;font-family:Arial,Helvetica,sans-serif}.w{max-width:700px;margin:0 auto;padding:40px 16px}.b{text-align:center;margin-top:26px}'
+        . 'button{background:#ff66c4;color:#0b0b0d;border:0;border-radius:8px;padding:13px 24px;font-weight:bold;font-size:15px;cursor:pointer}p{color:#55555e;font-size:14px;line-height:1.6;text-align:center}'
+        . '@media print{body{background:#fff}.b,.np{display:none}.w{padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><div class="w">'
+        . gift_card_html($v, true)
+        . '<p>Para canjearla, escribe a ' . EMPRESA['email'] . ' o por WhatsApp al ' . EMPRESA['telefono'] . ' con el código y elige día y turno.</p>'
+        . '<div class="b"><button onclick="window.print()">Imprimir tarjeta</button></div></div></body></html>';
+    exit;
 }
 
 /* ---------------- presupuestos ---------------- */
@@ -539,6 +731,7 @@ function monthly_report(): void {
 }
 /** Sin cron: la primera visita después de las 08:00 envía el resumen del día (y el día 1, el informe del mes). */
 function scheduled_jobs(): void {
+    maybe_sync_stripe();
     if ((int) date('G') < 8 || !users()) return;
     $today = date('Y-m-d');
     if (kv_get('digest_day') !== $today) { kv_set('digest_day', $today); try { daily_digest(); } catch (Throwable $e) {} }
@@ -661,6 +854,11 @@ try {
     if ($action === 'juego_inicio') out(game_start());
     if ($action === 'ranking') out(game_ranking());
     if ($action === 'stock') out(stock(($_GET['refresh'] ?? '') === '1'));
+    if ($action === 'tarjeta') card_page((string) ($_GET['t'] ?? ''));
+    if ($action === 'confirmar') {   // página de gracias: importa el pago recién hecho y envía el justificante al momento
+        if (stripe_key() && !kv_get('confirm_lock')) { kv_set('confirm_lock', 1, 20); try { sync_stripe(2); } catch (Throwable $e) { /* lo recoge la sincronización periódica */ } }
+        out(['ok' => true]);
+    }
     if ($action === 'estado') { db(); scheduled_jobs(); out(['ok' => true, 'php' => PHP_VERSION, 'datos' => str_contains(data_dir(), 'deyscom-datos') ? 'fuera de la web' : 'api/datos', 'usuarios' => count(users())]); }
     out(['ok' => true, 'service' => 'Deyscom Motorsport API']);
 } catch (Throwable $e) {

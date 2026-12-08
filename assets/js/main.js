@@ -802,12 +802,20 @@
   if (document.body.getAttribute("data-page") === "gracias") {
     var pending = null; try { pending = JSON.parse(sessionStorage.getItem("dmx_purchase") || "null"); } catch (e) { pending = null; }
     var sid = (location.search.match(/[?&]session_id=([^&]+)/) || [])[1] || "";
+    // Importa el pago en el CRM y dispara el email con el justificante sin esperar a la sincronización periódica
+    if (CFG.SHEETS_ENDPOINT) {
+      var confirmPay = function () { fetch(CFG.SHEETS_ENDPOINT + "?action=confirmar", { cache: "no-store" }).catch(function () {}); };
+      confirmPay(); setTimeout(confirmPay, 25000);
+    }
     if (pending && pending.ed) {
-      var ed = pending.ed, t = $("[data-thanks]");
-      if (t) t.textContent = "Tu plaza en " + ed.nombre + " (" + ed.etiqueta + (ed.lugar ? ", " + ed.lugar : "") + ") está confirmada. Te hemos enviado el justificante de pago por email y unos días antes te mandaremos el horario exacto y la ubicación.";
-      var d = ed.fecha.replace(/-/g, ""), next = new Date(ed.fecha + "T12:00:00"); next.setDate(next.getDate() + 1);
+      var ed = pending.ed, t = $("[data-thanks]"), isGiftBuy = ed.id === "regalo" || !ed.fecha;
+      if (t) t.textContent = isGiftBuy
+        ? "¡Gracias! Tu regalo de la " + ed.nombre + " está pagado. En unos minutos te llegará un email con la tarjeta regalo (con su código, para imprimirla o reenviarla) y el justificante de pago. Revisa también la carpeta de spam. Quien lo reciba elige día y turno."
+        : "Tu plaza en " + ed.nombre + " (" + ed.etiqueta + (ed.lugar ? ", " + ed.lugar : "") + ") está confirmada. En unos minutos te llegará un email con la confirmación y el justificante de pago (revisa también la carpeta de spam). Unos días antes te mandaremos el horario exacto y la ubicación.";
+      if (isGiftBuy) { var h1 = $(".hero h1"); if (h1) h1.innerHTML = '<span class="line"><span>¡Regalo</span></span><span class="line"><span class="outline">listo!</span></span>'; }
+      var cal = isGiftBuy ? null : $("[data-thanks-cal]");
+      var d = isGiftBuy ? "" : ed.fecha.replace(/-/g, ""), next = new Date((ed.fecha || "2000-01-01") + "T12:00:00"); next.setDate(next.getDate() + 1);
       var d2 = next.toISOString().slice(0, 10).replace(/-/g, "");
-      var cal = $("[data-thanks-cal]");
       if (cal) { cal.href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(ed.nombre + " · Deyscom Motorsport") + "&dates=" + d + "/" + d2 + "&details=" + encodeURIComponent("Turno de " + String(ed.turno).toLowerCase() + ". Te enviaremos el horario exacto.") + "&location=" + encodeURIComponent(ed.lugar || ""); cal.hidden = false; }
       var key = "dmx_purchased_" + (sid || pending.lead);
       var done = false; try { done = !!sessionStorage.getItem(key); } catch (e) { done = false; }

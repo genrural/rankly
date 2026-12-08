@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/crm.css?v=27cdca373b">
+<link rel="stylesheet" href="/assets/css/crm.css?v=04d0b3b8e1">
 </head>
 <body class="crm">
 <div class="crm-login" id="crm-login">
@@ -117,7 +117,7 @@
       <div class="crm-kpis crm-kpis--4" id="crm-sales-kpis"></div>
       <div class="crm-box"><h2>Ocupación por fecha</h2><div id="crm-sales-eds"></div></div>
       <div class="crm-box"><h2>Ventas</h2><div class="crm-table-wrap crm-table-wrap--flat"><table class="crm-table" id="crm-sales">
-        <thead><tr><th>Fecha</th><th>Cliente</th><th>Experiencia</th><th>Plazas</th><th>Importe</th></tr></thead><tbody></tbody></table></div></div>
+        <thead><tr><th>Fecha</th><th>Cliente</th><th>Experiencia</th><th>Plazas</th><th>Importe</th><th>Email de compra</th></tr></thead><tbody></tbody></table></div></div>
       <div class="crm-box"><h2>Reservas sin pagar</h2><p class="crm-muted small">Personas que dejaron sus datos para una fecha pero no han completado el pago. Escríbeles con la plantilla «Completar el pago».</p>
         <div class="crm-table-wrap crm-table-wrap--flat"><table class="crm-table" id="crm-pending">
         <thead><tr><th>Fecha</th><th>Nombre</th><th>Contacto</th><th>Experiencia</th><th>Estado</th></tr></thead><tbody></tbody></table></div></div>
@@ -193,6 +193,20 @@
     <div class="crm-dialog__btns"><a class="cbtn cbtn--ghost" href="/admin/#/collections/experiencias" target="_blank" rel="noopener" data-site-link>Editar en el panel ↗</a><button class="cbtn cbtn--pink" type="button" id="crm-ed-cancel">Cerrar</button></div>
   </div>
 </dialog>
+<dialog class="crm-dialog crm-dialog--wide crm-dialog--receipt" id="crm-receipt">
+  <form class="crm-form" id="crm-receipt-form">
+    <h2 id="rc-title">Email de compra</h2>
+    <p class="crm-muted" id="rc-sub"></p>
+    <div class="dw-grid">
+      <label class="dw-full">Enviar a<input class="cin" id="rc-email" type="email" required autocomplete="off"></label>
+      <label class="dw-full crm-check"><input type="checkbox" id="rc-regalo"> Es un regalo: incluir la tarjeta regalo con fecha abierta</label>
+      <label class="dw-full" id="rc-para-wrap" hidden>Nombre de quien recibe el regalo <span class="crm-muted">(opcional, sale en la tarjeta)</span><input class="cin" id="rc-para" autocomplete="off"></label>
+    </div>
+    <p class="crm-muted small rc-subject"><b>Asunto:</b> <span id="rc-subject">…</span></p>
+    <div class="rc-frame-wrap"><iframe id="rc-frame" title="Vista previa del email" sandbox></iframe></div>
+    <div class="crm-dialog__btns"><button class="cbtn cbtn--ghost" type="button" id="rc-cancel">Cancelar</button><button class="cbtn cbtn--pink" type="submit" id="rc-send">Enviar email</button></div>
+  </form>
+</dialog>
 <dialog class="crm-dialog crm-dialog--wide" id="crm-quote">
   <form id="crm-quote-form" class="crm-form">
     <h2>Nuevo presupuesto</h2>
@@ -214,7 +228,7 @@
 <datalist id="crm-tags"></datalist>
 <div class="crm-toast" id="crm-toast" role="status" aria-live="polite"></div>
 <script>window.DM_EDICIONES = [{"id": "dspilot-2027-01-23-manana", "experiencia": "ds-pilot-course", "nombre": "Rally Experience", "fecha": "2027-01-23", "turno": "Mañana", "horario": "", "lugar": "Circuito El Hito (Cuenca)", "plazas": 16, "precio": 299, "stripe": "https://buy.stripe.com/9B63co7Tp3AjbJCbd11RC01", "estado": "Abierta", "etiqueta": "Sábado 23 de enero · turno de mañana"}, {"id": "dspilot-2027-01-23-tarde", "experiencia": "ds-pilot-course", "nombre": "Rally Experience", "fecha": "2027-01-23", "turno": "Tarde", "horario": "", "lugar": "Circuito El Hito (Cuenca)", "plazas": 16, "precio": 299, "stripe": "https://buy.stripe.com/9B63co7Tp3AjbJCbd11RC01", "estado": "Abierta", "etiqueta": "Sábado 23 de enero · turno de tarde"}, {"id": "dspilot-2027-01-24-manana", "experiencia": "ds-pilot-course", "nombre": "Rally Experience", "fecha": "2027-01-24", "turno": "Mañana", "horario": "", "lugar": "Circuito El Hito (Cuenca)", "plazas": 16, "precio": 299, "stripe": "https://buy.stripe.com/9B63co7Tp3AjbJCbd11RC01", "estado": "Abierta", "etiqueta": "Domingo 24 de enero · turno de mañana"}];</script>
-<script src="/assets/js/config.js?v=27cdca373b"></script>
-<script src="/assets/js/crm.js?v=27cdca373b"></script>
+<script src="/assets/js/config.js?v=04d0b3b8e1"></script>
+<script src="/assets/js/crm.js?v=04d0b3b8e1"></script>
 </body>
 </html>

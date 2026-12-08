@@ -212,6 +212,13 @@
         return { ok: true, user: user, estados: ESTADOS, leads: db.leads, activity: db.activity, ediciones: db.ediciones && db.ediciones.length ? db.ediciones : (window.DM_EDICIONES || []),
           presupuestos: db.presupuestos, ventas: db.ventas, stripe: true };
       case "syncStripe": return { ok: true, nuevas: 0 };
+      case "receiptPreview": case "receiptSend":
+        var dv = (db.ventas || []).filter(function (x) { return x.session_id === p.session_id; })[0];
+        if (!dv) return { ok: false, error: "Venta no encontrada." };
+        var gift = p.regalo !== undefined ? !!p.regalo : !!dv.regalo;
+        if (action === "receiptSend") { dv.regalo = gift; dv.para = p.para || ""; dv.email_enviado = new Date().toISOString(); dv.email_a = p.email; save(); return { ok: true, venta: dv }; }
+        return { ok: true, to: dv.email, regalo: gift, para: p.para || dv.para || "", subject: (gift ? "🎁 Tu tarjeta regalo de la " : "✅ Reserva confirmada · ") + (dv.experiencia || "Rally Experience"),
+          html: '<div style="font-family:Arial,sans-serif;padding:30px;color:#222"><h2 style="margin:0 0 10px">Vista previa de ejemplo</h2><p>En el modo demostración no se genera el email real. Con el servidor de la web verás aquí exactamente lo que recibe ' + esc(dv.cliente) + (gift ? ", con la tarjeta regalo" : "") + ".</p></div>" };
       case "quote":
         var ql = find(p.lead_id), base = p.lineas.reduce(function (t, x) { return t + x.cantidad * x.precio; }, 0), tot = Math.round(base * (1 + (Number(p.iva) || 0) / 100) * 100) / 100;
         var numq = "P-" + new Date().getFullYear() + "-" + ("00" + (db.presupuestos.length + 1)).slice(-3);
@@ -513,7 +520,7 @@
   function byId(id) { return state.leads.filter(function (l) { return l.id === id; })[0]; }
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-open]");
-    if (t && !e.target.closest("a, select, input, textarea, label")) openDrawer(t.getAttribute("data-open"));
+    if (t && !e.target.closest("a, select, input, textarea, label, [data-receipt]")) openDrawer(t.getAttribute("data-open"));
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeDrawer();
@@ -738,8 +745,10 @@
     }).join("") + "</ul>" : '<p class="crm-empty">No hay fechas próximas.</p>';
     $("#crm-sales tbody").innerHTML = sales.map(function (v) {
       return '<tr' + (v.lead_id ? ' data-open="' + esc(v.lead_id) + '" tabindex="0"' : "") + '><td data-l="Fecha"><span class="crm-muted">' + fmtDate(parseDate(v.fecha), true) + '</span></td><td data-l="Cliente"><b>' + esc(v.cliente) + "</b><br><span class=\"crm-muted\">" + esc(v.email) + "</span></td>" +
-        '<td data-l="Experiencia">' + esc(v.experiencia) + '<br><span class="crm-muted">' + esc(v.fecha_edicion) + '</span></td><td data-l="Plazas">' + esc(v.plazas) + '</td><td data-l="Importe"><b>' + money2(num(v.importe)) + "</b></td></tr>";
-    }).join("") || '<tr><td colspan="5" class="crm-empty">' + (state.stripe || state.demo ? "Todavía no hay ventas." : "Conecta Stripe (arriba) para ver aquí los pagos.") + "</td></tr>";
+        '<td data-l="Experiencia">' + (v.regalo ? '<span class="crm-gift">🎁 Regalo</span> ' : "") + esc(v.experiencia) + '<br><span class="crm-muted">' + esc(v.fecha_edicion) + '</span></td><td data-l="Plazas">' + esc(v.plazas) + '</td><td data-l="Importe"><b>' + money2(num(v.importe)) + "</b></td>" +
+        '<td data-l="Email de compra">' + (v.email_enviado ? '<span class="crm-sent">✓ Enviado ' + fmtDate(parseDate(v.email_enviado)) + "</span>" : '<span class="crm-unsent">Sin enviar</span>') +
+        '<button class="cbtn cbtn--sm ' + (v.email_enviado ? "cbtn--ghost" : "cbtn--pink") + '" type="button" data-receipt="' + esc(v.session_id) + '">' + (v.email_enviado ? "Ver / reenviar" : "Vista previa y enviar") + "</button></td></tr>";
+    }).join("") || '<tr><td colspan="6" class="crm-empty">' + (state.stripe || state.demo ? "Todavía no hay ventas." : "Conecta Stripe (arriba) para ver aquí los pagos.") + "</td></tr>";
     $("#crm-pending tbody").innerHTML = pend.map(function (l) {
       var e = edById(l.edicion);
       return '<tr data-open="' + esc(l.id) + '" tabindex="0"><td data-l="Fecha"><span class="crm-muted">' + fmtDate(l._date, true) + '</span></td><td data-l="Nombre"><b>' + esc(l.nombre) + '</b></td><td data-l="Contacto">' + esc(l.telefono) + "<br><span class=\"crm-muted\">" + esc(l.email) + "</span></td>" +
@@ -748,6 +757,57 @@
     $("#crm-stripe-status").textContent = state.demo ? "Modo demostración: ventas de ejemplo." : state.stripe ? "Pagos de Stripe de las experiencias. Se sincronizan solos cada 15 minutos." : "Stripe aún no está conectado.";
     stripeUi();
   }
+  /* ---------------- email de compra: justificante y tarjeta regalo ---------------- */
+  var rc = { sid: null, timer: null, seq: 0 };
+  function saleById(sid) { return state.ventas.filter(function (v) { return v.session_id === sid; })[0]; }
+  function receiptPreview(overrides) {
+    var my = ++rc.seq;
+    $("#rc-frame").style.opacity = ".45";
+    return api("receiptPreview", Object.assign({ session_id: rc.sid }, overrides || {})).then(function (res) {
+      if (my !== rc.seq) return res;
+      $("#rc-frame").srcdoc = res.html; $("#rc-frame").style.opacity = "1";
+      $("#rc-subject").textContent = res.subject;
+      return res;
+    }).catch(function (e) { toast(e.message, true); $("#rc-frame").style.opacity = "1"; });
+  }
+  function receiptFields() { return { regalo: $("#rc-regalo").checked, para: $("#rc-para").value.trim() }; }
+  function openReceipt(sid) {
+    var v = saleById(sid); if (!v) return;
+    rc.sid = sid;
+    $("#rc-title").textContent = v.regalo ? "Tarjeta regalo y justificante" : "Confirmación y justificante de compra";
+    $("#rc-sub").textContent = (v.cliente || v.email) + " · " + money2(num(v.importe)) + " · " + fmtDate(parseDate(v.fecha), true) +
+      (v.email_enviado ? " · Ya se envió el " + fmtDate(parseDate(v.email_enviado), true) + " a " + (v.email_a || v.email) : " · Aún no se le ha enviado");
+    $("#rc-send").textContent = v.email_enviado ? "Reenviar email" : "Enviar email";
+    $("#rc-email").value = v.email_a || v.email || "";
+    $("#rc-frame").srcdoc = ""; $("#rc-subject").textContent = "…";
+    showDlg($("#crm-receipt"));
+    receiptPreview().then(function (res) {
+      if (!res) return;
+      $("#rc-regalo").checked = !!res.regalo; $("#rc-para").value = res.para || ""; $("#rc-para-wrap").hidden = !res.regalo;
+      if (!$("#rc-email").value) $("#rc-email").value = res.to || "";
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-receipt]");
+    if (b) { e.preventDefault(); openReceipt(b.getAttribute("data-receipt")); }
+  });
+  $("#rc-regalo").addEventListener("change", function () { $("#rc-para-wrap").hidden = !this.checked; receiptPreview(receiptFields()); });
+  $("#rc-para").addEventListener("input", function () { clearTimeout(rc.timer); rc.timer = setTimeout(function () { receiptPreview(receiptFields()); }, 400); });
+  $("#rc-cancel").addEventListener("click", function () { hideDlg($("#crm-receipt")); });
+  $("#crm-receipt-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var to = $("#rc-email").value.trim(), b = $("#rc-send");
+    if (!$("#rc-email").checkValidity()) { $("#rc-email").reportValidity(); return; }
+    b.disabled = true; b.textContent = "Enviando…";
+    api("receiptSend", Object.assign({ session_id: rc.sid, email: to }, receiptFields()))
+      .then(function (res) {
+        var v = saleById(rc.sid); if (v && res.venta) Object.assign(v, res.venta);
+        hideDlg($("#crm-receipt")); toast("Email enviado a " + to); renderSales();
+      })
+      .catch(function (e) { toast(e.message, true); })
+      .then(function () { b.disabled = false; var v = saleById(rc.sid); b.textContent = v && v.email_enviado ? "Reenviar email" : "Enviar email"; });
+  });
+
   function stripeUi() {
     var admin = state.user && state.user.rol === "admin";
     $("#crm-stripe-alert").hidden = state.demo || state.stripe || !admin;
