@@ -107,6 +107,10 @@ def main():
         dey = {}
         for d in dors:
             f = next((x for x in filas if x["dorsal"] == d), None)
+            if f and d in tiempos:
+                # posición de clase en el tramo (la tabla del tramo no la trae): mismo orden que la general del tramo
+                ot = sorted(tiempos, key=tiempos.get)
+                f = dict(f, clase=clase_de.get(d), pos_clase=[x for x in ot if clase_de.get(x) == clase_de.get(d)].index(d) + 1)
             ac = None
             if d in acum:
                 cl = clase_de.get(d)
