@@ -17,6 +17,7 @@ RewriteRule ^(_headers|_redirects|netlify\.toml|requirements\.txt)$ - [F,L]
 # RewriteRule ^antigua-url/?$ https://deyscom.com/competicion/ [R=301,L,NC]
 RewriteRule ^experiencia-rally-eurocem(\.html|/)?$ https://deyscom.com/experiencias/ [R=301,L]
 RewriteRule ^camiseta-edicion-especial-el-molar-2026(\.html|/)?$ https://deyscom.com/tienda/ [R=301,L]
+RewriteRule ^blog-tiempos-online-rally-comunidad-de-madrid-2026(\.html|/)?$ https://deyscom.com/blog-tiempos-online-rallye-comunidad-de-madrid-2026/ [R=301,L]
 
 # Direcciones típicas de la web antigua → páginas nuevas
 RewriteRule ^index\.php$ https://deyscom.com/ [R=301,L]
