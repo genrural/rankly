@@ -2052,3 +2052,5 @@ body.cc-open .mobile-cta { display: none; }
 .tramos__panel { margin-top: 10px; }
 .tramos.is-ready .tramos__panel[hidden] { display: none; }
 .tramos.is-ready .tramos__panel > h3 { margin-top: 6px; }
+.tramos table { min-width: 620px; }
+.tramos td:first-child { min-width: 170px; color: var(--text); font-weight: 600; }
