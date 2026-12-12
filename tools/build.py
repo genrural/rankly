@@ -63,8 +63,9 @@ def pic(name, cls="", eager=False, sizes="(max-width: 800px) 100vw, 50vw"):
     m = IMG[name]
     base = f"assets/img/fotos/{name}"
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
-    return (f'<picture><source type="image/webp" srcset="{base}-800.webp 800w, {base}.webp {m["w"]}w" sizes="{sizes}">'
-            f'<img class="{cls}" src="{base}.jpg" srcset="{base}-800.jpg 800w, {base}.jpg {m["w"]}w" sizes="{sizes}" '
+    sw = min(m["w"], round(800 * m["w"] / max(m["w"], m["h"])))  # ancho real de la variante -800 (las verticales miden 600)
+    return (f'<picture><source type="image/webp" srcset="{base}-800.webp {sw}w, {base}.webp {m["w"]}w" sizes="{sizes}">'
+            f'<img class="{cls}" src="{base}.jpg" srcset="{base}-800.jpg {sw}w, {base}.jpg {m["w"]}w" sizes="{sizes}" '
             f'width="{m["w"]}" height="{m["h"]}" alt="{escape(m["alt"])}" {load}></picture>')
 
 
