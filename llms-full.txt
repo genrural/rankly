@@ -2094,11 +2094,9 @@ Lista de inscritos del Rally Comunidad de Madrid 2026
 Los equipos de CDE. Deyscom Sport
 
 ## Tiempos de Deyscom Sport tramo a tramo
-Al terminar cada tramo actualizamos esta tabla con los tiempos de nuestros tres equipos (posición en el tramo y en su clase) y un breve resumen. Los tiempos de todos los participantes están en el cronometraje oficial de carrerasonline.es .
+Al terminar cada tramo publicamos aquí los tiempos de nuestros tres equipos: tiempo del tramo con su posición en la general y en su clase, y acumulado tras el tramo con su posición en la general y en su clase, más un breve resumen. Los tiempos de todos los participantes están en el cronometraje oficial de carrerasonline.es .
 
-Tramo Filip / Cancela (20 · AX · 4C) Fernández Olalla / Arranz (49 · Mégane RS · 2) González / Dimas (53 · 206 XS · 4C) TC01 · El Vellón (09:29) – – –
-
-El rally empieza a las 9:29. Primera actualización al terminar el TC01.
+El rally empieza a las 9:29 con el TC01 El Vellón. Primera actualización al terminar el tramo.
 
 ## Dónde ver los tiempos online de todos los participantes
 El cronometraje oficial está en carrerasonline.es · Rallye CAM Colmenar Viejo . Desde ahí puedes ver:

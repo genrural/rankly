@@ -60,6 +60,19 @@ def fila(r):
             "dif_primero": d[0] if d else "", "dif_anterior": d[1] if len(d) > 1 else ""}
 
 
+def secs(t):
+    p = [int(x) for x in re.findall(r"\d+", t or "")]
+    if len(p) != 4:
+        return 0.0
+    return p[0] * 3600 + p[1] * 60 + p[2] + p[3] / 10
+
+
+def fmt(v):
+    m, s = divmod(round(v, 1), 60)
+    h, m = divmod(int(m), 60)
+    return (f"{h}:{m:02d}:{s:04.1f}" if h else f"{m}:{s:04.1f}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("prueba")
@@ -71,22 +84,38 @@ def main():
     copa = re.search(r"ClasifFinal\(-1, -1, '([^']+)'\)", home).group(1)
     tramos = re.findall(r"ClasifManga\('([^']+)'.*?\);\">\s*(?:<[^>]+>\s*)*([^<]+)", home, re.S)
 
-    equipos = {}
+    equipos, clase_de = {}, {}
     for tr in re.findall(r"<tr.*?</tr>", get(op, "inscritos.php", autorizados=0), re.S):
         c = [clean(x) for x in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)]
-        if len(c) >= 6 and c[0] in dors:
-            equipos[c[0]] = {"escuderia": c[1], "pilotos": c[2], "coche": c[3], "clase": c[5]}
+        if len(c) >= 6 and re.match(r"^\d+$", c[0]):
+            clase_de[c[0]] = c[5]
+            if c[0] in dors:
+                equipos[c[0]] = {"escuderia": c[1], "pilotos": c[2], "coche": c[3], "clase": c[5]}
+    acum = {}   # dorsal → segundos acumulados (solo coches con tiempo en todos los tramos disputados)
 
     res_tramos = []
     for idm, nombre in tramos:
         ts = tablas(get(op, "clasif_manga.php", idManga=idm, grupo=-1, clase=-1, copa=copa, intermedios=0, acumulado=1))
         tramo = next((f for t, f in ts if re.match(r"TC", t, re.I)), [])
-        acum = next((f for t, f in ts if "ACUMULADO" in t.upper()), [])
-        res_tramos.append({
-            "tramo": clean(nombre), "id": idm, "coches_con_tiempo": len(tramo),
-            "mejor": fila(tramo[0]) if tramo else None,
-            "deyscom": {d: {"tramo": next((fila(f) for f in tramo if (f.get("num") or f.get("n")) == d), None),
-                            "acumulado": next((fila(f) for f in acum if (f.get("num") or f.get("n")) == d), None)} for d in dors}})
+        if not tramo:
+            res_tramos.append({"tramo": clean(nombre), "id": idm, "coches_con_tiempo": 0, "deyscom": {d: None for d in dors}})
+            continue
+        filas = [fila(f) for f in tramo]
+        tiempos = {f["dorsal"]: secs(f["tiempo"]) + secs(f["penalizacion"]) for f in filas if secs(f["tiempo"])}
+        acum = {k: acum[k] + v for k, v in tiempos.items() if k in acum} if res_tramos and any(x["coches_con_tiempo"] for x in res_tramos) else dict(tiempos)
+        orden = sorted(acum, key=acum.get)
+        dey = {}
+        for d in dors:
+            f = next((x for x in filas if x["dorsal"] == d), None)
+            ac = None
+            if d in acum:
+                cl = clase_de.get(d)
+                misma = [x for x in orden if clase_de.get(x) == cl]
+                ac = {"tiempo": fmt(acum[d]), "pos": orden.index(d) + 1, "pos_clase": misma.index(d) + 1, "clase": cl,
+                     "dif_primero": fmt(acum[d] - acum[orden[0]])}
+            dey[d] = {"tramo": f, "acumulado": ac}
+        res_tramos.append({"tramo": clean(nombre), "id": idm, "coches_con_tiempo": len(filas), "deyscom": dey,
+                           "nota_acumulado": "calculado sumando tiempo + penalización de cada tramo; provisional"})
 
     final = next((f for t, f in tablas(get(op, "clasif_final.php", grupo=-1, clase=-1, copa=copa)) if "CLASIFICACI" in t.upper()), [])
     abandonos = {}
