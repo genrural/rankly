@@ -68,6 +68,28 @@ def pic(name, cls="", eager=False, sizes="(max-width: 800px) 100vw, 50vw"):
             f'width="{m["w"]}" height="{m["h"]}" alt="{escape(m["alt"])}" {load}></picture>')
 
 
+def tramo_tabs(html):
+    """Bloques consecutivos «### TCxx · …» de un post → pestañas por tramo. Sin JS se ven todos (y Google los lee);
+    con JS (main.js) se muestra uno: el último tramo con tiempos, o el primero si aún no hay."""
+    pat = re.compile(r'<h3>(TC\d\d)(?: · ([^<(]*?))?\s*(?:\(([^)]*)\))?</h3>(.*?)(?=<h3>|<h2|<p><em>Última actualización|$)', re.S)
+    blocks = list(pat.finditer(html))
+    if len(blocks) < 2:
+        return html
+    tabs, panels, last = [], [], 0
+    for i, m in enumerate(blocks):
+        tc, name, km, inner = m.group(1), (m.group(2) or "").strip(), (m.group(3) or "").strip(), m.group(4)
+        pend = "Pendiente" in inner
+        if not pend:
+            last = i
+        tabs.append((tc, name, pend))
+        title = " · ".join(x for x in (tc, name) if x) + (f" ({km})" if km else "")
+        panels.append(f'<div class="tramos__panel" id="tramo-{tc.lower()}" role="tabpanel" aria-label="{title}"><h3>{title}</h3>{inner}</div>')
+    nav = "".join(f'<button type="button" role="tab" class="tramos__tab{" is-pend" if pend else ""}" aria-controls="tramo-{tc.lower()}" data-tab="{i}"><b>{tc}</b><span>{name}</span></button>'
+                  for i, (tc, name, pend) in enumerate(tabs))
+    comp = f'<div class="tramos" data-tramos data-active="{last}"><div class="tramos__nav" role="tablist" aria-label="Tramos">{nav}</div>{"".join(panels)}</div>'
+    return html[:blocks[0].start()] + comp + html[blocks[-1].end():]
+
+
 def post_figures(html):
     """Imágenes dentro de un artículo: foto:nombre → <picture> optimizado, svg:ax → el Citroën AX dibujado,
     y los .svg propios con su ancho y alto (sin saltos de diseño al cargar)."""
@@ -3373,7 +3395,7 @@ def blog_post(pst):
     a = AUTHORS[pst["author"]]
     ed = AUTHORS.get(pst.get("editor"))
     toc = "".join(f'<li><a href="#s{i + 1}">{t}</a></li>' for i, (t, _) in enumerate(pst["sections"]))
-    body = (post_figures("".join(f'<h2 id="s{i + 1}">{t}</h2>{c}' for i, (t, c) in enumerate(pst["sections"]))))
+    body = tramo_tabs(post_figures("".join(f'<h2 id="s{i + 1}">{t}</h2>{c}' for i, (t, c) in enumerate(pst["sections"]))))
     words = len(re.sub(r"<[^>]+>", " ", body).split())
     sources = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in pst["sources"])
     others = [x for x in POSTS if x["slug"] != pst["slug"]]

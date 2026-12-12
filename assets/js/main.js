@@ -940,3 +940,25 @@
     });
   });
 })();
+
+/* Pestañas por tramo en el post de tiempos */
+(function () {
+  document.querySelectorAll("[data-tramos]").forEach(function (box) {
+    var tabs = box.querySelectorAll(".tramos__tab"), panels = box.querySelectorAll(".tramos__panel");
+    function show(n) {
+      tabs.forEach(function (t, i) { t.setAttribute("aria-selected", i === n ? "true" : "false"); t.tabIndex = i === n ? 0 : -1; });
+      panels.forEach(function (p, i) { p.hidden = i !== n; });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { show(i); });
+      t.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (d) { e.preventDefault(); var n = (i + d + tabs.length) % tabs.length; show(n); tabs[n].focus(); }
+      });
+    });
+    box.classList.add("is-ready");
+    var a = +box.getAttribute("data-active") || 0;
+    show(a);
+    if (tabs[a] && tabs[a].scrollIntoView && a > 2) box.querySelector(".tramos__nav").scrollLeft = tabs[a].offsetLeft - 8;
+  });
+})();

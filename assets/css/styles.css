@@ -2038,3 +2038,17 @@ body.cc-open .mobile-cta { display: none; }
 .promo__btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 .promo__btns svg { width: 16px; height: 16px; }
 @media (max-width: 700px) { .promo { grid-template-columns: 1fr; } .promo__img { height: 150px; } .promo__btns .btn { flex: 1 1 auto; justify-content: center; } }
+
+/* Post de tiempos: pestañas por tramo */
+.tramos { margin: 18px 0 22px; }
+.tramos__nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.tramos__tab { flex: 0 0 auto; display: grid; gap: 2px; min-width: 86px; padding: 8px 12px; text-align: left; font: inherit; color: var(--text); background: var(--ink-2); border: 1px solid var(--line-2); border-radius: var(--radius); cursor: pointer; transition: border-color .2s, background .2s; }
+.tramos__tab b { font-size: .9rem; letter-spacing: .04em; }
+.tramos__tab span { font-size: .72rem; color: var(--muted); white-space: nowrap; }
+.tramos__tab.is-pend { opacity: .55; }
+.tramos__tab:hover { border-color: var(--pink); }
+.tramos__tab[aria-selected="true"] { opacity: 1; border-color: var(--pink); background: rgba(255, 102, 196, .14); }
+.tramos__tab:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.tramos__panel { margin-top: 10px; }
+.tramos.is-ready .tramos__panel[hidden] { display: none; }
+.tramos.is-ready .tramos__panel > h3 { margin-top: 6px; }
