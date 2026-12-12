@@ -2097,7 +2097,7 @@ Los equipos de CDE. Deyscom Sport
 ## Tiempos de Deyscom Sport tramo a tramo
 Al terminar cada tramo publicamos aquí los tiempos de nuestros tres equipos: tiempo del tramo con su posición en la general y en su clase, y acumulado tras el tramo con su posición en la general y en su clase, más un breve resumen. Los tiempos de todos los participantes están en el cronometraje oficial de carrerasonline.es .
 
-Última actualización: tras el TC07 (17:47). Acumulado provisional calculado con los tiempos del cronometraje oficial.
+Última actualización: tras el TC09 (18:47). Acumulado provisional calculado con los tiempos del cronometraje oficial.
 
 TC01 El Vellón TC02 El Atazar TC03 Torrelaguna TC04 El Vellón TC05 El Atazar TC06 Torrelaguna TC07 Canencia TC08 La Cabrera TC09 Guadalix TC10 Canencia TC11 La Cabrera TC12 Guadalix
 
@@ -2145,15 +2145,15 @@ Equipo Tramo Pos. tramo (gral · clase) Acumulado Pos. acumulado (gral · clase)
 
 ### TC08 · La Cabrera (5,4 km)
 
-Equipo Tramo Pos. tramo (gral · clase) Acumulado Pos. acumulado (gral · clase) Filip / Cancela · AX — — — — Fernández Olalla / Arranz · Mégane RS — — — — González / Dimas · 206 XS — — — —
+Equipo Tramo Pos. tramo (gral · clase) Acumulado Pos. acumulado (gral · clase) Filip / Cancela · AX 3:08.6 12.º · 1.º (4C) 30:57.3 6.º · 1.º (4C) Fernández Olalla / Arranz · Mégane RS 3:05.3 7.º · 1.º (2) 30:40.3 4.º · 1.º (2) González / Dimas · 206 XS 3:19.6 24.º · 6.º (4C) 33:15.1 20.º · 4.º (4C)
 
-Pendiente: el primer coche sale a las 17:22.
+En La Cabrera, los dos de cabeza vuelven a ganar su clase: el Mégane con el 7.º tiempo de la general y el AX con el 12.º, que le basta para seguir líder de la 4C y 6.º del acumulado. Adrián y Óscar se mantienen 4.º de la general, y el 206 de Jorge y Cristina aguanta el 20.º puesto.
 
 ### TC09 · Guadalix (4,2 km)
 
-Equipo Tramo Pos. tramo (gral · clase) Acumulado Pos. acumulado (gral · clase) Filip / Cancela · AX — — — — Fernández Olalla / Arranz · Mégane RS — — — — González / Dimas · 206 XS — — — —
+Equipo Tramo Pos. tramo (gral · clase) Acumulado Pos. acumulado (gral · clase) Filip / Cancela · AX 2:16.7 5.º · 2.º (4C) 33:14.0 6.º · 1.º (4C) Fernández Olalla / Arranz · Mégane RS 2:21.0 10.º · 1.º (2) 33:01.3 4.º · 1.º (2) González / Dimas · 206 XS 2:35.5 19.º · 3.º (4C) 35:50.6 20.º · 4.º (4C)
 
-Pendiente: el primer coche sale a las 17:53.
+Guadalix cierra la segunda sección con otro 5.º scratch del AX , que recorta al Mégane y sigue líder de la 4C y 6.º de la general. Adrián y Óscar suman su noveno triunfo de clase en nueve tramos y siguen 4.º, y el 206 termina 3.º de la 4C en el tramo y mantiene el 20.º puesto. Quedan los tres tramos de noche.
 
 ### TC10 · Canencia (13,3 km)
 
