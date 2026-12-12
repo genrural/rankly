@@ -1920,7 +1920,7 @@ body.cc-open .mobile-cta { display: none; }
 /* Móvil: carrusel deslizable (se ve asomar la siguiente foto) en vez de fotos a pantalla completa */
 @media (max-width: 640px) {
   .post__figs { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
-    margin: 18px -16px; padding: 0 16px 8px; scroll-padding: 0 16px; scrollbar-width: none; }
+    margin: 18px calc(-1 * var(--gutter)); padding: 0 var(--gutter) 8px; scroll-padding: 0 var(--gutter); scrollbar-width: none; }
   .post__figs::-webkit-scrollbar { display: none; }
   .post__figs .post__fig { flex: 0 0 82%; scroll-snap-align: start; }
   .post__figs .post__fig img { max-height: 62vh; object-fit: cover; }
