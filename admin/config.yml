@@ -226,6 +226,10 @@
        "value": "carpa-asistencia-deyscom-motorsport-slalom"
       },
       {
+       "label": "Carretera del TC01 El Vellón al amanecer con el público en la loma, Rallye Comunidad de Madrid 2026 (tc01-el-vellon-amanecer-rallye-comunidad-madrid-2026)",
+       "value": "tc01-el-vellon-amanecer-rallye-comunidad-madrid-2026"
+      },
+      {
        "label": "Carrocería con masilla preparada para pintar en la cabina de Deyscom (carroceria-preparacion-pintura-masilla)",
        "value": "carroceria-preparacion-pintura-masilla"
       },
@@ -260,6 +264,14 @@
       {
        "label": "Chasis y carrocerías desmontados durante un restomod en el taller de Deyscom (taller-deyscom-restomod-chasis-desmontado)",
        "value": "taller-deyscom-restomod-chasis-desmontado"
+      },
+      {
+       "label": "Citroën AX de Deyscom Motorsport con el dorsal 20 en la ceremonia de salida del Rallye Comunidad de Madrid 2026 en Colmenar Viejo (citroen-ax-deyscom-dorsal-20-salida-rallye-comunidad-madrid-2026)",
+       "value": "citroen-ax-deyscom-dorsal-20-salida-rallye-comunidad-madrid-2026"
+      },
+      {
+       "label": "Citroën AX de J. A. Filip y C. Cancela, de Deyscom Motorsport, ante el Ayuntamiento de Colmenar Viejo en la salida del Rallye Comunidad de Madrid 2026 (citroen-ax-filip-cancela-deyscom-rallye-comunidad-madrid-2026)",
+       "value": "citroen-ax-filip-cancela-deyscom-rallye-comunidad-madrid-2026"
       },
       {
        "label": "Colección oficial Deyscom Motorsport: sudadera, gorra y camiseta negras con logo rosa (tienda-online-coleccion-deyscom-motorsport)",
@@ -502,6 +514,10 @@
        "value": "peugeot-206-rally-el-molar-tramo"
       },
       {
+       "label": "Peugeot 206 de Jorge González y Cristina Dimas, dorsal 53 de Deyscom Motorsport, en la ceremonia de salida del Rallye Comunidad de Madrid 2026 (peugeot-206-gonzalez-dimas-deyscom-rallye-comunidad-madrid-2026)",
+       "value": "peugeot-206-gonzalez-dimas-deyscom-rallye-comunidad-madrid-2026"
+      },
+      {
        "label": "Peugeot 206 de rally de Deyscom Motorsport de frente con piloto y copiloto con casco (peugeot-206-deyscom-rally-frontal-pilotos)",
        "value": "peugeot-206-deyscom-rally-frontal-pilotos"
       },
@@ -558,12 +574,20 @@
        "value": "plano-jaula-seguridad-diseno-competicion"
       },
       {
+       "label": "Público esperando al amanecer en el TC01 El Vellón del Rallye Comunidad de Madrid 2026 (publico-tc01-el-vellon-rallye-comunidad-madrid-2026)",
+       "value": "publico-tc01-el-vellon-rallye-comunidad-madrid-2026"
+      },
+      {
        "label": "Radiador e intercooler montados durante una preparación de motor (radiador-intercooler-preparacion-motor)",
        "value": "radiador-intercooler-preparacion-motor"
       },
       {
        "label": "Renault Clio de competición en el taller de Deyscom (renault-clio-competicion-taller-deyscom)",
        "value": "renault-clio-competicion-taller-deyscom"
+      },
+      {
+       "label": "Renault Mégane RS de Adrián Fernández y Óscar Arranz, dorsal 49 de Deyscom Motorsport, en la ceremonia de salida del Rallye Comunidad de Madrid 2026 (megane-rs-fernandez-arranz-deyscom-rallye-comunidad-madrid-2026)",
+       "value": "megane-rs-fernandez-arranz-deyscom-rallye-comunidad-madrid-2026"
       },
       {
        "label": "Restomod de un todoterreno clásico en el taller de Deyscom (restomod-todoterreno-clasico-taller-deyscom)",

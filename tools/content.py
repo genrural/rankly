@@ -64,10 +64,15 @@ def md(text):
         if img:
             # ![texto alternativo](foto:nombre | /assets/img/blog/esquema.svg | svg:ax "pie de foto opcional")
             flush()
-            alt, src, cap = img.group(1), img.group(2), img.group(3) or img.group(1)
-            out.append(f'<figure class="post__fig"><img src="{escape(src)}" alt="{escape(alt)}" loading="lazy" decoding="async">'
-                       f'<figcaption>{inline(cap)}</figcaption></figure>')
-            i += 1; continue
+            figs = []
+            # Varias imágenes seguidas (sin línea en blanco entre ellas) → rejilla de dos columnas
+            while i < len(lines) and (img := re.match(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$', lines[i].strip())):
+                alt, src, cap = img.group(1), img.group(2), img.group(3) or img.group(1)
+                figs.append(f'<figure class="post__fig"><img src="{escape(src)}" alt="{escape(alt)}" loading="lazy" decoding="async">'
+                            f'<figcaption>{inline(cap)}</figcaption></figure>')
+                i += 1
+            out.append(figs[0] if len(figs) == 1 else f'<div class="post__figs">{"".join(figs)}</div>')
+            continue
         if s.startswith("|"):
             # Tabla: | col | col | (la 1.ª fila es la cabecera; la fila |---| se ignora)
             flush()
