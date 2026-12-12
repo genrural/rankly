@@ -2063,7 +2063,7 @@ Cómo llegar
 
 ---
 
-# Tiempos online Rallye Comunidad de Madrid 2026 · Rally
+# Tiempos online Rallye Comunidad de Madrid 2026
 URL: https://deyscom.com/blog-tiempos-online-rallye-comunidad-de-madrid-2026/
 
 Inicio / Blog / Competición
@@ -2096,10 +2096,14 @@ Los equipos de CDE. Deyscom Sport
 ## Tiempos de Deyscom Sport tramo a tramo
 Al terminar cada tramo publicamos aquí los tiempos de nuestros tres equipos: tiempo del tramo con su posición en la general y en su clase, y acumulado tras el tramo con su posición en la general y en su clase, más un breve resumen. Los tiempos de todos los participantes están en el cronometraje oficial de carrerasonline.es .
 
-El rally empieza a las 9:29 con el TC01 El Vellón. Primera actualización al terminar el tramo.
+### Antes de la salida
+
+Equipo Tramo Pos. tramo (gral · clase) Acumulado Pos. acumulado (gral · clase) Filip / Cancela · AX — — — — Fernández Olalla / Arranz · Mégane RS — — — — González / Dimas · 206 XS — — — —
+
+El Rallye empieza a las 9:29 con el TC01 El Vellón. La tabla se rellena al terminar cada tramo.
 
 ## Dónde ver los tiempos online de todos los participantes
-El cronometraje oficial del Rallye Comunidad de Madrid (o Rally Comunidad de Madrid, como también se le conoce) está en carrerasonline.es · Rallye CAM Colmenar Viejo . Desde ahí puedes ver:
+El cronometraje oficial del Rallye Comunidad de Madrid está en carrerasonline.es · Rallye CAM Colmenar Viejo . Desde ahí puedes ver:
 
 Tiempo de cada tramo (TC01 a TC12), con la opción de verlo solo o acumulado.
 Clasificación final de la general y filtrada por clase (1, 2, 3, 4A, 4B, 4C, 5, 5A y 5B).
