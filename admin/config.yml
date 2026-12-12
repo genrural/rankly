@@ -1006,6 +1006,10 @@
        "required": false,
        "options": [
         {
+         "label": "Tiempos online del Rally Comunidad de Madrid 2026: clasificación, inscritos y resultados",
+         "value": "blog-tiempos-online-rally-comunidad-de-madrid-2026"
+        },
+        {
          "label": "Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta",
          "value": "blog-curso-de-rally-en-tierra-madrid"
         },
@@ -1200,6 +1204,10 @@
        "required": false,
        "options": [
         {
+         "label": "Tiempos online del Rally Comunidad de Madrid 2026: clasificación, inscritos y resultados",
+         "value": "blog-tiempos-online-rally-comunidad-de-madrid-2026"
+        },
+        {
          "label": "Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta",
          "value": "blog-curso-de-rally-en-tierra-madrid"
         },
@@ -1356,6 +1364,10 @@
        "required": false,
        "options": [
         {
+         "label": "Tiempos online del Rally Comunidad de Madrid 2026: clasificación, inscritos y resultados",
+         "value": "blog-tiempos-online-rally-comunidad-de-madrid-2026"
+        },
+        {
          "label": "Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta",
          "value": "blog-curso-de-rally-en-tierra-madrid"
         },
@@ -1503,6 +1515,10 @@
        "multiple": true,
        "required": false,
        "options": [
+        {
+         "label": "Tiempos online del Rally Comunidad de Madrid 2026: clasificación, inscritos y resultados",
+         "value": "blog-tiempos-online-rally-comunidad-de-madrid-2026"
+        },
         {
          "label": "Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta",
          "value": "blog-curso-de-rally-en-tierra-madrid"
@@ -1652,6 +1668,10 @@
        "required": false,
        "options": [
         {
+         "label": "Tiempos online del Rally Comunidad de Madrid 2026: clasificación, inscritos y resultados",
+         "value": "blog-tiempos-online-rally-comunidad-de-madrid-2026"
+        },
+        {
          "label": "Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta",
          "value": "blog-curso-de-rally-en-tierra-madrid"
         },
@@ -1799,6 +1819,10 @@
        "multiple": true,
        "required": false,
        "options": [
+        {
+         "label": "Tiempos online del Rally Comunidad de Madrid 2026: clasificación, inscritos y resultados",
+         "value": "blog-tiempos-online-rally-comunidad-de-madrid-2026"
+        },
         {
          "label": "Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta",
          "value": "blog-curso-de-rally-en-tierra-madrid"
@@ -1948,6 +1972,10 @@
        "required": false,
        "options": [
         {
+         "label": "Tiempos online del Rally Comunidad de Madrid 2026: clasificación, inscritos y resultados",
+         "value": "blog-tiempos-online-rally-comunidad-de-madrid-2026"
+        },
+        {
          "label": "Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta",
          "value": "blog-curso-de-rally-en-tierra-madrid"
         },
@@ -2095,6 +2123,10 @@
        "multiple": true,
        "required": false,
        "options": [
+        {
+         "label": "Tiempos online del Rally Comunidad de Madrid 2026: clasificación, inscritos y resultados",
+         "value": "blog-tiempos-online-rally-comunidad-de-madrid-2026"
+        },
         {
          "label": "Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta",
          "value": "blog-curso-de-rally-en-tierra-madrid"
