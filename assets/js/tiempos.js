@@ -3,7 +3,7 @@
 (function () {
   var box = document.getElementById('tiempos-online');
   if (!box) return;
-  var API = 'api/tiempos.php';
+  var API = '/api/tiempos.php';
   var st = { vista: 'final', tramo: null, clase: '-1', modo: 'tramo' };
   var tramos = [], timer = null;
   var $ = function (s) { return box.querySelector(s); };
