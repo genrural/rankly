@@ -17,8 +17,8 @@
   "respuesta_rapida": "Los **tiempos online** del **Rally Comunidad de Madrid – Colmenar Viejo 2026** se siguen en directo en **carrerasonline.es**, el cronometraje oficial: tiempo de cada uno de los **12 tramos**, acumulado, abandonos y **clasificación final por general y por clases**. El rallye se corre el **sábado 12 de diciembre** (primer coche en el TC01 El Vellón a las **9:29**, último tramo TC12 Guadalix a las **20:47**). **CDE. Deyscom Sport** sale con **tres equipos**. Al terminar actualizamos esta página con el pódium de cada clase y sus resultados.",
   "secciones": [
     {
-      "titulo": "Dónde ver los tiempos online del Rally Comunidad de Madrid",
-      "texto": "El cronometraje oficial está en **[carrerasonline.es · Rallye CAM Colmenar Viejo](https://carrerasonline.es/RALLYE-CAM-COLMENAR-VIEJO_F262)**. Desde ahí puedes ver:\n\n- **Tiempo de cada tramo** (TC01 a TC12), con la opción de verlo solo o acumulado.\n- **Clasificación final** de la general y filtrada por **clase** (1, 2, 3, 4A, 4B, 4C, 5, 5A y 5B).\n- **Lista de inscritos**, **abandonos** y **penalizaciones**.\n\nLos avisos oficiales de la organización (horarios, cambios, comunicados) se publican en el **[tablón de Sportity RCAM2026](https://webapp.sportity.com/channel/RCAM2026)**."
+      "titulo": "Tiempos online del Rally Comunidad de Madrid 2026 en directo",
+      "texto": "Aquí tienes los **tiempos online** del Rally Comunidad de Madrid – Colmenar Viejo 2026 **en directo**: elige un tramo (TC01 a TC12) para ver su tiempo o el acumulado, la **General** para la clasificación del momento o filtra por **clase**. Los equipos de **Deyscom Sport** salen resaltados en rosa. Se actualiza solo cada minuto.\n\n[[tiempos-online]]\n\nLos datos vienen del cronometraje oficial, **[carrerasonline.es · Rallye CAM Colmenar Viejo](https://carrerasonline.es/RALLYE-CAM-COLMENAR-VIEJO_F262)**. Desde ahí puedes ver:\n\n- **Tiempo de cada tramo** (TC01 a TC12), con la opción de verlo solo o acumulado.\n- **Clasificación final** de la general y filtrada por **clase** (1, 2, 3, 4A, 4B, 4C, 5, 5A y 5B).\n- **Lista de inscritos**, **abandonos** y **penalizaciones**.\n\nLos avisos oficiales de la organización (horarios, cambios, comunicados) se publican en el **[tablón de Sportity RCAM2026](https://webapp.sportity.com/channel/RCAM2026)**."
     },
     {
       "titulo": "Los 12 tramos y la hora del primer coche",
@@ -34,7 +34,7 @@
     },
     {
       "titulo": "Los equipos de CDE. Deyscom Sport",
-      "texto": "- **Juan Álvaro Filip / Carlos Cancela Sanz** · Citroën AX · clase 4C\n- **Adrián Fernández Olalla / Óscar Arranz Villaverde** · Renault Mégane RS · clase 2\n- **Jorge González Moreno / Cristina Dimas Bermejo** · Peugeot 206 XS · clase 4C\n\nEl AX de Filip es el coche de **El Plan**: lo hemos montado en el taller de Torrelaguna, con motor de Goyo Garaje y electrónica ECUMaster."
+      "texto": "- **Dorsal 20 · Juan Álvaro Filip / Carlos Cancela Sanz** · Citroën AX · clase 4C\n- **Dorsal 49 · Adrián Fernández Olalla / Óscar Arranz Villaverde** · Renault Mégane RS · clase 2\n- **Dorsal 53 · Jorge González Moreno / Cristina Dimas Bermejo** · Peugeot 206 XS · clase 4C\n\nEl AX de Filip es el coche de **El Plan**: lo hemos montado en el taller de Torrelaguna, con motor de Goyo Garaje y electrónica ECUMaster."
     }
   ],
   "faq": [

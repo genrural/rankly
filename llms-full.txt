@@ -2087,14 +2087,23 @@ Pilota un coche de rally de verdad
 
 Reservar plaza · 299 € Regalar
 
-En este artículo Dónde ver los tiempos online del Rally Comunidad de Madrid
+En este artículo Tiempos online del Rally Comunidad de Madrid 2026 en directo
 Los 12 tramos y la hora del primer coche
 Lista de inscritos del Rally Comunidad de Madrid 2026
 Clasificación final del Rally Comunidad de Madrid 2026 por clases
 Los equipos de CDE. Deyscom Sport
 
-## Dónde ver los tiempos online del Rally Comunidad de Madrid
-El cronometraje oficial está en carrerasonline.es · Rallye CAM Colmenar Viejo . Desde ahí puedes ver:
+## Tiempos online del Rally Comunidad de Madrid 2026 en directo
+Aquí tienes los tiempos online del Rally Comunidad de Madrid – Colmenar Viejo 2026 en directo : elige un tramo (TC01 a TC12) para ver su tiempo o el acumulado, la General para la clasificación del momento o filtra por clase . Los equipos de Deyscom Sport salen resaltados en rosa. Se actualiza solo cada minuto.
+
+Tiempos online en directo
+Clase Todas las clases Clase 1 Clase 2 Clase 3 Clase 4A Clase 4B Clase 4C Clase 5 Clase 5A Clase 5B
+
+Cargando tiempos…
+
+Cronometraje oficial: carrerasonline.es · se actualiza cada minuto
+
+Los datos vienen del cronometraje oficial, carrerasonline.es · Rallye CAM Colmenar Viejo . Desde ahí puedes ver:
 
 Tiempo de cada tramo (TC01 a TC12), con la opción de verlo solo o acumulado.
 Clasificación final de la general y filtrada por clase (1, 2, 3, 4A, 4B, 4C, 5, 5A y 5B).
@@ -2114,9 +2123,9 @@ La lista de inscritos oficial tiene 61 equipos , desde los Porsche 911 GT3 Cup q
 El rallye todavía no ha terminado. En cuanto el cronometraje publique la clasificación final, aquí tendrás el ganador , el pódium de la general y el top 3 de cada clase .
 
 ## Los equipos de CDE. Deyscom Sport
-Juan Álvaro Filip / Carlos Cancela Sanz · Citroën AX · clase 4C
-Adrián Fernández Olalla / Óscar Arranz Villaverde · Renault Mégane RS · clase 2
-Jorge González Moreno / Cristina Dimas Bermejo · Peugeot 206 XS · clase 4C
+Dorsal 20 · Juan Álvaro Filip / Carlos Cancela Sanz · Citroën AX · clase 4C
+Dorsal 49 · Adrián Fernández Olalla / Óscar Arranz Villaverde · Renault Mégane RS · clase 2
+Dorsal 53 · Jorge González Moreno / Cristina Dimas Bermejo · Peugeot 206 XS · clase 4C
 
 El AX de Filip es el coche de El Plan : lo hemos montado en el taller de Torrelaguna, con motor de Goyo Garaje y electrónica ECUMaster.
 

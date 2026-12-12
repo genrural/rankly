@@ -3369,11 +3369,28 @@ def rally_promo(slug):
     </aside>"""
 
 
+TIEMPOS_WIDGET = """<section class="tiempos" id="tiempos-online" aria-label="Tiempos online en directo">
+  <div class="tiempos__top"><span class="tiempos__live">Tiempos online en directo</span>
+    <label><span class="sr-only">Clase</span><select class="tiempos__clase" aria-label="Filtrar por clase"><option value="-1">Todas las clases</option>""" + "".join(f'<option value="{c}">Clase {c}</option>' for c in ("1", "2", "3", "4A", "4B", "4C", "5", "5A", "5B")) + """</select></label></div>
+  <div class="tiempos__tabs" role="tablist"></div>
+  <div class="tiempos__body" aria-live="polite"><p class="tiempos__empty">Cargando tiempos…</p></div>
+  <div class="tiempos__foot"><span class="tiempos__upd"></span><span>Cronometraje oficial: <a href="https://carrerasonline.es/RALLYE-CAM-COLMENAR-VIEJO_F262" target="_blank" rel="noopener">carrerasonline.es</a> · se actualiza cada minuto</span></div>
+</section>"""
+
+
+def widgets(html):
+    """Bloques especiales que un artículo puede pedir con una línea [[nombre]] en su texto."""
+    if "[[tiempos-online]]" in html:
+        html = re.sub(r"<p>\s*\[\[tiempos-online\]\]\s*</p>|\[\[tiempos-online\]\]", lambda m: TIEMPOS_WIDGET, html, count=1)
+        html += f'<script src="assets/js/tiempos.js?v={VERSION}" defer></script>'
+    return html
+
+
 def blog_post(pst):
     a = AUTHORS[pst["author"]]
     ed = AUTHORS.get(pst.get("editor"))
     toc = "".join(f'<li><a href="#s{i + 1}">{t}</a></li>' for i, (t, _) in enumerate(pst["sections"]))
-    body = post_figures("".join(f'<h2 id="s{i + 1}">{t}</h2>{c}' for i, (t, c) in enumerate(pst["sections"])))
+    body = widgets(post_figures("".join(f'<h2 id="s{i + 1}">{t}</h2>{c}' for i, (t, c) in enumerate(pst["sections"]))))
     words = len(re.sub(r"<[^>]+>", " ", body).split())
     sources = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n, u in pst["sources"])
     others = [x for x in POSTS if x["slug"] != pst["slug"]]
