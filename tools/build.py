@@ -98,6 +98,10 @@ def post_figures(html):
         src, alt = m.group(1), m.group(2)
         if src.startswith("foto:") and src[5:] in IMG:
             return pic(src[5:], sizes="(max-width: 900px) 100vw, 860px")
+        if src.startswith("video:") and (ROOT / f"assets/video/{src[6:]}.mp4").exists():
+            v = f"/assets/video/{src[6:]}"
+            return (f'<video controls playsinline preload="none" poster="{v}.jpg" width="960" height="540" '
+                    f'aria-label="{alt}"><source src="{v}.mp4" type="video/mp4"></video>')
         if src == "svg:ax":
             return ax_svg("bax", builder=False, cls="post__ax", label=alt)
         f = ROOT / src.lstrip("/")

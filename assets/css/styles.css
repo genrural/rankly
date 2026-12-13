@@ -1911,7 +1911,7 @@ body.cc-open .mobile-cta { display: none; }
 @media (max-width: 560px) { .ax__pad button { width: 60px; height: 60px; } .ax__pad .ax__pad-gas { width: 74px; height: 74px; } }
 /* Imágenes, esquemas y tablas dentro de los artículos del blog */
 .post__fig { margin: 26px 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--ink-2); }
-.post__fig img, .post__fig picture, .post__fig svg { width: 100%; height: auto; display: block; }
+.post__fig img, .post__fig picture, .post__fig svg, .post__fig video { width: 100%; height: auto; display: block; }
 .post__fig figcaption { padding: 10px 14px; font-size: .82rem; color: var(--muted); }
 .post__figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 22px 0; }
 .post__figs .post__fig { margin: 0; }
