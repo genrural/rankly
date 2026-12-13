@@ -2063,3 +2063,6 @@ body.cc-open .mobile-cta { display: none; }
 .tramos.is-ready .tramos__panel > h3 { margin-top: 6px; }
 .tramos table { min-width: 620px; }
 .tramos td:first-child { min-width: 170px; color: var(--text); font-weight: 600; }
+/* tablas de tiempos (4+ columnas): sin partir los tiempos; la tabla se desliza en horizontal */
+.table-wrap table:has(th:nth-child(4)) td:not(:first-child), .table-wrap table:has(th:nth-child(4)) th { white-space: nowrap; }
+.table-wrap table:has(th:nth-child(4)) td:first-child { min-width: 150px; }
