@@ -218,8 +218,11 @@
           servicio: sed ? sed.nombre : "Rally Experience", recibido: new Date().toISOString(), formulario: "crm-manual" };
         db.leads.push(sl); db.ventas = db.ventas || [];
         db.ventas.push({ session_id: "man_" + Date.now(), fecha: new Date(sf.fecha).toISOString(), cliente: sf.nombre, email: sf.email, importe: Number(sf.importe), plazas: Number(sf.plazas), edicion: sf.edicion,
-          experiencia: sl.servicio, fecha_edicion: sed ? sed.etiqueta : "Regalo · fecha abierta", lead_id: sl.id, estado: "Pagado", regalo: !!sf.regalo, manual: true, metodo: sf.metodo });
+          experiencia: sl.servicio, fecha_edicion: sed ? sed.etiqueta : "Regalo · fecha abierta", lead_id: sl.id, estado: sf.pendiente ? "Pendiente" : "Pagado", pendiente: !!sf.pendiente, regalo: !!sf.regalo, manual: true, metodo: sf.metodo });
         log(sl.id, "pago", "Venta añadida a mano (" + sf.metodo + ")"); save(); return { ok: true, enviado: false };
+      case "salePaid":
+        var sp = (db.ventas || []).filter(function (x) { return x.session_id === p.session_id; })[0]; if (!sp) return { ok: false, error: "Venta no encontrada." };
+        sp.pendiente = false; sp.estado = "Pagado"; sp.fecha = new Date().toISOString(); save(); return { ok: true, venta: sp };
       case "saleDelete":
         var sd = (db.ventas || []).filter(function (x) { return x.session_id === p.session_id; })[0]; if (!sd) return { ok: false, error: "Venta no encontrada." };
         db.ventas = db.ventas.filter(function (x) { return x !== sd; });
@@ -533,7 +536,7 @@
   function byId(id) { return state.leads.filter(function (l) { return l.id === id; })[0]; }
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-open]");
-    if (t && !e.target.closest("a, select, input, textarea, label, [data-receipt], [data-sale-del]")) openDrawer(t.getAttribute("data-open"));
+    if (t && !e.target.closest("a, select, input, textarea, label, [data-receipt], [data-sale-del], [data-sale-paid]")) openDrawer(t.getAttribute("data-open"));
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeDrawer();
@@ -681,8 +684,9 @@
     if (l.email) u += "&prefilled_email=" + encodeURIComponent(l.email);
     return u;
   }
-  function edPaid(id) { return state.leads.filter(function (l) { return l.edicion === id && l.estado === "Ganado"; }); }
-  function edPending(id) { return state.leads.filter(function (l) { return l.edicion === id && ["Ganado", "Perdido"].indexOf(l.estado) === -1; }); }
+  function owes(l) { return state.ventas.some(function (v) { return v.pendiente && v.lead_id === l.id; }); }   // reserva a mano que aún no ha pagado
+  function edPaid(id) { return state.leads.filter(function (l) { return l.edicion === id && l.estado === "Ganado" && !owes(l); }); }
+  function edPending(id) { return state.leads.filter(function (l) { return l.edicion === id && (["Ganado", "Perdido"].indexOf(l.estado) === -1 || (l.estado === "Ganado" && owes(l))); }); }
   function renderCalendar() {
     var today = ymd(new Date());
     var future = state.ediciones.filter(function (e) { return e.fecha >= today; });
@@ -741,13 +745,15 @@
   /* ---------------- ventas (Stripe) ---------------- */
   function renderSales() {
     var sales = state.ventas.slice().sort(function (a, b) { return (parseDate(b.fecha) || 0) - (parseDate(a.fecha) || 0); });
-    var total = sales.reduce(function (t, v) { return t + num(v.importe); }, 0);
+    var unpaid = sales.filter(function (v) { return v.pendiente; });
+    var total = sales.reduce(function (t, v) { return t + (v.pendiente ? 0 : num(v.importe)); }, 0);
+    var unpaidTotal = unpaid.reduce(function (t, v) { return t + num(v.importe); }, 0);
     var seatsSold = sales.reduce(function (t, v) { return t + (parseInt(v.plazas, 10) || 1); }, 0);
     var future = state.ediciones.filter(function (e) { return e.fecha >= ymd(new Date()) && e.estado !== "Cancelada"; });
     var cap = future.reduce(function (t, e) { return t + (parseInt(e.plazas, 10) || 0); }, 0);
     var sold = future.reduce(function (t, e) { return t + seats(e).ocupadas; }, 0);
-    var pend = state.leads.filter(function (l) { return l.edicion && ["Ganado", "Perdido"].indexOf(l.estado) === -1; });
-    $("#crm-sales-kpis").innerHTML = [["Ingresos", money(total), sales.length + (sales.length === 1 ? " venta" : " ventas")], ["Plazas vendidas", seatsSold, "Stripe y ventas a mano"],
+    var pend = state.leads.filter(function (l) { return l.edicion && (["Ganado", "Perdido"].indexOf(l.estado) === -1 || (l.estado === "Ganado" && owes(l))); });
+    $("#crm-sales-kpis").innerHTML = [["Ingresos", money(total), (sales.length - unpaid.length) + (sales.length - unpaid.length === 1 ? " venta pagada" : " ventas pagadas") + (unpaid.length ? " · " + money(unpaidTotal) + " por cobrar" : "")], ["Plazas vendidas", seatsSold, "Stripe y ventas a mano"],
       ["Ocupación", cap ? Math.round(sold / cap * 100) + "%" : "—", sold + " de " + cap + " plazas de las próximas fechas"], ["Sin pagar", pend.length, "reservas pendientes de pago", pend.length ? "hot" : ""]].map(function (k) {
       return '<div class="kpi' + (k[3] ? " kpi--" + k[3] : "") + '"><span>' + k[0] + "</span><b>" + esc(k[1]) + "</b><small>" + esc(k[2]) + "</small></div>";
     }).join("");
@@ -758,21 +764,29 @@
     }).join("") + "</ul>" : '<p class="crm-empty">No hay fechas próximas.</p>';
     $("#crm-sales tbody").innerHTML = sales.map(function (v) {
       return '<tr' + (v.lead_id ? ' data-open="' + esc(v.lead_id) + '" tabindex="0"' : "") + '><td data-l="Fecha"><span class="crm-muted">' + fmtDate(parseDate(v.fecha), true) + '</span></td><td data-l="Cliente"><b>' + esc(v.cliente) + "</b><br><span class=\"crm-muted\">" + esc(v.email) + "</span></td>" +
-        '<td data-l="Experiencia">' + (v.manual ? '<span class="crm-manual">' + esc(v.metodo || "A mano") + "</span> " : "") + (v.regalo ? '<span class="crm-gift">🎁 Regalo</span> ' : "") + esc(v.experiencia) + '<br><span class="crm-muted">' + esc(v.fecha_edicion) + '</span></td><td data-l="Plazas">' + esc(v.plazas) + '</td><td data-l="Importe"><b>' + money2(num(v.importe)) + "</b></td>" +
+        '<td data-l="Experiencia">' + (v.pendiente ? '<span class="crm-pend">⏳ Pendiente de pago · ' + esc(v.metodo || "Efectivo") + "</span> " : v.manual ? '<span class="crm-manual">' + esc(v.metodo || "A mano") + "</span> " : "") + (v.regalo ? '<span class="crm-gift">🎁 Regalo</span> ' : "") + esc(v.experiencia) + '<br><span class="crm-muted">' + esc(v.fecha_edicion) + '</span></td><td data-l="Plazas">' + esc(v.plazas) + '</td><td data-l="Importe"><b>' + money2(num(v.importe)) + "</b></td>" +
         '<td data-l="Email de compra">' + (v.email_enviado ? '<span class="crm-sent">✓ Enviado ' + fmtDate(parseDate(v.email_enviado)) + "</span>" : '<span class="crm-unsent">Sin enviar</span>') +
         '<button class="cbtn cbtn--sm ' + (v.email_enviado ? "cbtn--ghost" : "cbtn--pink") + '" type="button" data-receipt="' + esc(v.session_id) + '">' + (v.email_enviado ? "Ver / reenviar" : "Vista previa y enviar") + "</button>" +
+        (v.pendiente ? '<button class="cbtn cbtn--sm crm-sale-paid" type="button" data-sale-paid="' + esc(v.session_id) + '">✓ Marcar pagado</button>' : "") +
         (state.user && state.user.rol === "admin" ? '<button class="cbtn cbtn--sm cbtn--ghost crm-sale-del" type="button" data-sale-del="' + esc(v.session_id) + '" title="Borrar esta venta del CRM">Borrar</button>' : "") + "</td></tr>";
     }).join("") || '<tr><td colspan="6" class="crm-empty">' + (state.stripe || state.demo ? "Todavía no hay ventas." : "Conecta Stripe (arriba) para ver aquí los pagos.") + "</td></tr>";
     $("#crm-pending tbody").innerHTML = pend.map(function (l) {
       var e = edById(l.edicion);
       return '<tr data-open="' + esc(l.id) + '" tabindex="0"><td data-l="Fecha"><span class="crm-muted">' + fmtDate(l._date, true) + '</span></td><td data-l="Nombre"><b>' + esc(l.nombre) + '</b></td><td data-l="Contacto">' + esc(l.telefono) + "<br><span class=\"crm-muted\">" + esc(l.email) + "</span></td>" +
-        '<td data-l="Experiencia">' + esc(e ? edTitle(e) : l.servicio) + '</td><td data-l="Estado"><span class="' + estadoClass(l.estado) + '">' + esc(l.estado) + "</span></td></tr>";
+        '<td data-l="Experiencia">' + esc(e ? edTitle(e) : l.servicio) + '</td><td data-l="Estado">' + (owes(l) ? '<span class="crm-pend">⏳ Plaza reservada · pagará más adelante</span>' : '<span class="' + estadoClass(l.estado) + '">' + esc(l.estado) + "</span>") + "</td></tr>";
     }).join("") || '<tr><td colspan="5" class="crm-empty">Nadie pendiente de pago.</td></tr>';
     $("#crm-stripe-status").textContent = state.demo ? "Modo demostración: ventas de ejemplo." : state.stripe ? "Pagos de Stripe de las experiencias. Se sincronizan solos cada 15 minutos." : "Stripe aún no está conectado.";
     stripeUi();
   }
   /* ---------------- ventas a mano y borrado de ventas ---------------- */
   var saleDlg = $("#crm-sale");
+  function salePend() {
+    var pend = $("#sl-pago").value === "no";
+    $("#sl-fecha-wrap").hidden = pend; $("#sl-fecha").required = !pend;
+    $("#sl-importe-lbl").textContent = pend ? "Importe a cobrar (€)" : "Importe cobrado (€)";
+    $("#sl-metodo-lbl").textContent = pend ? "Pagará con" : "Forma de pago";
+    $("#sl-enviar-lbl").textContent = pend ? "Enviarle ahora el email con su plaza reservada y el pago pendiente (necesita email)" : "Enviarle ahora el email de confirmación y justificante (necesita email)";
+  }
   function saleGift() { var g = $("#sl-regalo").checked; $("#sl-ed-wrap").hidden = g; $("#sl-para-wrap").hidden = !g; $("#sl-edicion").required = !g; }
   function salePrice() {
     var e = edById($("#sl-edicion").value), n = parseInt($("#sl-plazas").value, 10) || 1;
@@ -785,10 +799,11 @@
     var opt = function (e) { var st = seats(e); return '<option value="' + esc(e.id) + '">' + esc(edTitle(e)) + (st.libres !== null ? " · " + st.libres + (st.libres === 1 ? " plaza libre" : " plazas libres") : "") + "</option>"; };
     $("#sl-edicion").innerHTML = '<option value="">Elige la fecha…</option>' + (fut.length ? '<optgroup label="Próximas fechas">' + fut.map(opt).join("") + "</optgroup>" : "") +
       (past.length ? '<optgroup label="Fechas pasadas">' + past.map(opt).join("") + "</optgroup>" : "");
-    $("#crm-sale-form").reset(); $("#sl-fecha").value = today; saleGift();
+    $("#crm-sale-form").reset(); $("#sl-fecha").value = today; saleGift(); salePend();
     showDlg(saleDlg); $("#sl-nombre").focus();
   });
   $("#sl-regalo").addEventListener("change", saleGift);
+  $("#sl-pago").addEventListener("change", salePend);
   $("#sl-edicion").addEventListener("change", salePrice);
   $("#sl-plazas").addEventListener("input", salePrice);
   $("#sl-cancel").addEventListener("click", function () { hideDlg(saleDlg); });
@@ -796,14 +811,21 @@
     ev.preventDefault();
     var f = { nombre: $("#sl-nombre").value.trim(), email: $("#sl-email").value.trim(), telefono: $("#sl-tel").value.trim(), regalo: $("#sl-regalo").checked,
       edicion: $("#sl-edicion").value, para: $("#sl-para").value.trim(), plazas: $("#sl-plazas").value, importe: $("#sl-importe").value, metodo: $("#sl-metodo").value,
-      fecha: $("#sl-fecha").value + "T12:00:00", nota: $("#sl-nota").value.trim(), enviar: $("#sl-enviar").checked };
+      fecha: $("#sl-fecha").value + "T12:00:00", nota: $("#sl-nota").value.trim(), enviar: $("#sl-enviar").checked, pendiente: $("#sl-pago").value === "no" };
     if (f.enviar && !f.email) { toast("Para enviar el email de confirmación hace falta el email del cliente.", true); $("#sl-email").focus(); return; }
     var b = $("#sl-save"); b.disabled = true;
     api("saleCreate", { fields: f }).then(function (res) {
       hideDlg(saleDlg);
-      toast("Venta guardada" + (res.enviado ? " y email enviado" : "") + (res.aviso ? " · " + res.aviso : ""), !!res.aviso);
+      toast((f.pendiente ? "Reserva guardada (pendiente de pago)" : "Venta guardada") + (res.enviado ? " y email enviado" : "") + (res.aviso ? " · " + res.aviso : ""), !!res.aviso);
       return load();
     }).catch(function (e) { toast(e.message, true); }).then(function () { b.disabled = false; });
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-sale-paid]"); if (!b) return;
+    e.preventDefault();
+    var v = saleById(b.getAttribute("data-sale-paid")); if (!v) return;
+    if (!confirm("¿Marcar como pagado?\n\n" + (v.cliente || v.email) + " · " + money2(num(v.importe)) + " · " + (v.metodo || "Efectivo"))) return;
+    api("salePaid", { session_id: v.session_id }).then(function () { toast("Marcado como pagado"); return load(); }).catch(function (er) { toast(er.message, true); });
   });
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-sale-del]"); if (!b) return;

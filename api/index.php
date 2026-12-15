@@ -311,6 +311,7 @@ function api(array $req): array {
             return ['ok' => true, 'email' => $email, 'password' => $pass];
         case 'syncStripe': return sync_stripe();
         case 'saleCreate': return sale_create($req, $s);
+        case 'salePaid': return sale_paid((string) ($req['session_id'] ?? ''), (string) ($req['metodo'] ?? ''), $s);
         case 'saleDelete':
             if (!$admin) return ['ok' => false, 'error' => 'Solo el administrador puede borrar ventas.'];
             return sale_delete((string) ($req['session_id'] ?? ''), !empty($req['lead']), $s);
@@ -448,18 +449,19 @@ function sale_create(array $req, array $s): array {
     $importe = round(num($f['importe'] ?? 0), 2);
     if ($importe < 0) return ['ok' => false, 'error' => 'El importe no es válido.'];
     $metodo = in_array($f['metodo'] ?? '', METODOS, true) ? $f['metodo'] : 'Efectivo';
-    $t = strtotime((string) ($f['fecha'] ?? '')) ?: time();
+    $pend = !empty($f['pendiente']);   // reserva apuntada a mano que se pagará más adelante (p. ej. en efectivo en el taller)
+    $t = $pend ? time() : (strtotime((string) ($f['fecha'] ?? '')) ?: time());
     $exp = $ed['nombre'] ?? clean($f['experiencia'] ?? '') ?: 'Rally Experience';
-    $lead = create_lead(['nombre' => $nombre, 'email' => $email, 'telefono' => clean($f['telefono'] ?? ''), 'servicio' => $exp, 'origen' => 'Venta a mano · ' . $metodo,
+    $lead = create_lead(['nombre' => $nombre, 'email' => $email, 'telefono' => clean($f['telefono'] ?? ''), 'servicio' => $exp, 'origen' => ($pend ? 'Reserva a mano · pendiente de pago · ' : 'Venta a mano · ') . $metodo,
         'estado' => 'Ganado', 'valor' => (string) $importe, 'plazas' => (string) $plazas, 'edicion' => $gift ? 'regalo' : $ed['id'], 'mensaje' => clean($f['nota'] ?? '')], $s);
     if (empty($lead['ok'])) return $lead;
     $v = ['session_id' => 'man_' . uid(12), 'fecha' => gmdate('c', $t), 'cliente' => $nombre, 'email' => $email, 'telefono' => clean($f['telefono'] ?? ''),
-        'importe' => $importe, 'moneda' => 'EUR', 'plazas' => $plazas, 'edicion' => $ed['id'] ?? '', 'experiencia' => $exp,
-        'fecha_edicion' => $ed['etiqueta'] ?? ($gift ? 'Regalo · fecha abierta' : ''), 'lead_id' => $lead['id'], 'payment_link' => '', 'estado' => 'Pagado',
+        'importe' => $importe, 'moneda' => 'EUR', 'plazas' => $plazas, 'edicion' => $ed['id'] ?? '', 'experiencia' => $exp, 'pendiente' => $pend,
+        'fecha_edicion' => $ed['etiqueta'] ?? ($gift ? 'Regalo · fecha abierta' : ''), 'lead_id' => $lead['id'], 'payment_link' => '', 'estado' => $pend ? 'Pendiente' : 'Pagado',
         'payment_intent' => '', 'regalo' => $gift, 'para' => $gift ? clean($f['para'] ?? '') : '', 'manual' => true, 'metodo' => $metodo, 'nota' => clean($f['nota'] ?? ''),
         'creado_por' => $s['nombre'] ?? ''];
     sale_put($v);
-    log_activity($lead['id'], $s, 'pago', 'Venta añadida a mano (' . $metodo . '): ' . money($importe) . ($ed ? ' · ' . $ed['nombre'] . ' · ' . $ed['etiqueta'] : ' · regalo') . ' · ' . $plazas . ($plazas === 1 ? ' plaza' : ' plazas'));
+    log_activity($lead['id'], $s, 'pago', ($pend ? 'Reserva añadida a mano, pendiente de pago (' : 'Venta añadida a mano (') . $metodo . '): ' . money($importe) . ($ed ? ' · ' . $ed['nombre'] . ' · ' . $ed['etiqueta'] : ' · regalo') . ' · ' . $plazas . ($plazas === 1 ? ' plaza' : ' plazas'));
     $res = ['ok' => true, 'venta' => $v, 'enviado' => false];
     if (!empty($f['enviar']) && $email) {
         $r = send_receipt($v, $email, $s);
@@ -467,6 +469,16 @@ function sale_create(array $req, array $s): array {
         if (empty($r['ok'])) $res['aviso'] = $r['error'] ?? 'No se pudo enviar el email.';
     }
     return $res;
+}
+function sale_paid(string $sid, string $metodo, array $s): array {
+    $v = sale_get($sid);
+    if (!$v) return ['ok' => false, 'error' => 'Venta no encontrada.'];
+    if (empty($v['pendiente'])) return ['ok' => true, 'venta' => $v];
+    if (in_array($metodo, METODOS, true)) $v['metodo'] = $metodo;
+    $v['pendiente'] = false; $v['estado'] = 'Pagado'; $v['fecha'] = now_iso(); $v['pagado_por'] = $s['nombre'] ?? '';
+    sale_put($v);
+    if (!empty($v['lead_id']) && lead_get((string) $v['lead_id'])) log_activity((string) $v['lead_id'], $s, 'pago', 'Pago recibido (' . ($v['metodo'] ?? 'Efectivo') . '): ' . money($v['importe'] ?? 0));
+    return ['ok' => true, 'venta' => $v];
 }
 function sale_delete(string $sid, bool $withLead, array $s): array {
     $v = sale_get($sid);
@@ -557,17 +569,17 @@ function receipt_html(array $v): array {
     $lugar = $ed['lugar'] ?? 'Circuito El Hito (Cuenca)';
     $wa = 'https://wa.me/' . WHATSAPP . '?text=' . rawurlencode('¡Hola Deyscom! ' . ($gift ? 'Tengo una tarjeta regalo de la Rally Experience (código ' . gift_code((string) $v['session_id']) . ') y quiero elegir fecha.' : 'Tengo una duda sobre mi reserva de la ' . $exp . '.'));
     $subject = $gift ? '🎁 Tu tarjeta regalo de la ' . $exp . ' · Deyscom Motorsport'
-                     : '✅ Reserva confirmada · ' . $exp . ($when ? ' · ' . $when : '');
+                     : (!empty($v['pendiente']) ? '📅 Plaza reservada · ' : '✅ Reserva confirmada · ') . $exp . ($when ? ' · ' . $when : '');
     $row = fn($k, $val, $bold = false) => '<tr><td style="padding:9px 0;border-bottom:1px solid #ececf0;color:#6b6b75;font-size:14px;width:46%">' . $k . '</td><td style="padding:9px 0;border-bottom:1px solid #ececf0;font-size:14px;color:#111' . ($bold ? ';font-weight:bold' : '') . '">' . $val . '</td></tr>';
     $concepto = h($exp) . ($gift ? ' · Tarjeta regalo con fecha abierta' : ($when ? ' · ' . h($when) : '')) . ($plazas > 1 ? ' · ' . $plazas . ' plazas' : '');
     $recibo = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
-        . $row('Fecha del pago', h(fecha_es($v['fecha'] ?? '')))
+        . $row(!empty($v['pendiente']) ? 'Fecha de la reserva' : 'Fecha del pago', h(fecha_es($v['fecha'] ?? '')))
         . $row('Concepto', $concepto)
         . $row('Titular', h($name ?: ($v['email'] ?? '')) . ($v['email'] ? '<br><span style="color:#6b6b75">' . h($v['email']) . '</span>' : ''))
-        . $row('Forma de pago', !empty($v['manual']) ? h($v['metodo'] ?? 'Efectivo') : 'Pago online con tarjeta (Stripe)')
+        . $row('Forma de pago', !empty($v['manual']) ? h($v['metodo'] ?? 'Efectivo') . (!empty($v['pendiente']) ? ' · en nuestro taller, antes de la experiencia' : '') : 'Pago online con tarjeta (Stripe)')
         . $row(!empty($v['manual']) ? 'Referencia' : 'Nº de transacción', '<span style="font-family:Courier New,monospace;font-size:13px;word-break:break-all">' . h(!empty($v['manual']) ? strtoupper(substr($tx, 4)) : $tx) . '</span>')
-        . $row('Estado', '<span style="color:#14864a;font-weight:bold">Pagado</span>')
-        . $row('Importe pagado', money($v['importe'] ?? 0), true)
+        . $row('Estado', !empty($v['pendiente']) ? '<span style="color:#b45309;font-weight:bold">Pendiente de pago</span>' : '<span style="color:#14864a;font-weight:bold">Pagado</span>')
+        . $row(!empty($v['pendiente']) ? 'Importe a pagar' : 'Importe pagado', money($v['importe'] ?? 0), true)
         . '</table>';
     $box = fn($title, $inner) => '<tr><td style="padding:0 32px 26px"><div style="font-size:12px;letter-spacing:2px;font-weight:bold;text-transform:uppercase;color:#d6339b;margin:0 0 8px">' . $title . '</div>' . $inner . '</td></tr>';
     $p = fn($t) => '<p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#2b2b31">' . $t . '</p>';
@@ -582,7 +594,9 @@ function receipt_html(array $v): array {
             . '<li>Unos días antes le mandamos el horario exacto y la ubicación. ¡A pilotar!</li></ol>';
         $main = $box('Cómo se canjea', $steps) . $box('Justificante de pago', $recibo);
     } else {
-        $intro = $p('¡Hola' . ($first ? ', ' . h($first) : '') . '! <b>Tu plaza está confirmada.</b> Te dejamos aquí los datos de tu reserva y el justificante de tu pago.');
+        $intro = !empty($v['pendiente'])
+            ? $p('¡Hola' . ($first ? ', ' . h($first) : '') . '! <b>Tu plaza está reservada.</b> Te dejamos aquí los datos de tu reserva. El pago queda pendiente: lo harás en nuestro taller antes de la experiencia.')
+            : $p('¡Hola' . ($first ? ', ' . h($first) : '') . '! <b>Tu plaza está confirmada.</b> Te dejamos aquí los datos de tu reserva y el justificante de tu pago.');
         $res = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
             . $row('Experiencia', h($exp), true)
             . ($when ? $row('Fecha y turno', h($when), true) : '')
@@ -594,7 +608,7 @@ function receipt_html(array $v): array {
             . '<li>Unos días antes te enviaremos el <b>horario exacto y la ubicación</b>.</li>'
             . '<li>Trae tu <b>carnet de conducir en vigor</b>.</li>'
             . '<li>¿Dudas o cambios? Escríbenos por <a href="' . h($wa) . '" style="color:#d6339b">WhatsApp</a> o responde a este email.</li></ul>';
-        $main = $box('Tu reserva', $res) . $box('Justificante de pago', $recibo) . $box('Próximos pasos', $next);
+        $main = $box('Tu reserva', $res) . $box(!empty($v['pendiente']) ? 'Pago' : 'Justificante de pago', $recibo) . $box('Próximos pasos', $next);
     }
     $html = '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' . h($subject) . '</title></head>'
         . '<body style="margin:0;padding:0;background:#f1f1f4">'
@@ -605,7 +619,7 @@ function receipt_html(array $v): array {
         . '<tr><td style="padding:28px 32px 10px">' . $intro . '</td></tr>'
         . $main
         . '<tr><td style="padding:18px 32px 26px;background:#fafafb;border-top:1px solid #ececf0;font-size:12px;line-height:1.6;color:#6b6b75">'
-        . 'Este email es el justificante de tu pago. Si necesitas factura, responde a este email con tus datos fiscales.<br><br>'
+        . (!empty($v['pendiente']) ? 'Cuando hagas el pago te daremos el justificante. Si necesitas factura,' : 'Este email es el justificante de tu pago. Si necesitas factura,') . ' responde a este email con tus datos fiscales.<br><br>'
         . '<b style="color:#2b2b31">' . EMPRESA['nombre'] . '</b> · CIF ' . EMPRESA['cif'] . '<br>' . EMPRESA['direccion'] . '<br>'
         . EMPRESA['telefono'] . ' · <a href="mailto:' . EMPRESA['email'] . '" style="color:#d6339b">' . EMPRESA['email'] . '</a> · <a href="' . SITE_URL . '" style="color:#d6339b">' . EMPRESA['web'] . '</a>'
         . '</td></tr></table></td></tr></table></body></html>';

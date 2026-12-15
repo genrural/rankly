@@ -358,3 +358,5 @@ code { background: var(--ink-3); padding: 1px 5px; border-radius: 3px; font-size
 .crm-manual { display: inline-block; background: rgba(74, 222, 128, .14); color: #4ade80; border-radius: 6px; padding: 1px 7px; font-size: .74rem; font-weight: 700; margin-right: 4px; }
 .crm-sale-del { margin-left: 6px; }
 #crm-sales [data-sale-del] { white-space: nowrap; }
+.crm-pend { display: inline-block; background: rgba(251, 191, 36, .14); color: #fbbf24; border-radius: 6px; padding: 1px 7px; font-size: .74rem; font-weight: 700; margin-right: 4px; }
+.crm-sale-paid { margin: 6px 6px 0 0; white-space: nowrap; }
