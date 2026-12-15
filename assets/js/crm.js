@@ -212,6 +212,19 @@
         return { ok: true, user: user, estados: ESTADOS, leads: db.leads, activity: db.activity, ediciones: db.ediciones && db.ediciones.length ? db.ediciones : (window.DM_EDICIONES || []),
           presupuestos: db.presupuestos, ventas: db.ventas, stripe: true };
       case "syncStripe": return { ok: true, nuevas: 0 };
+      case "saleCreate":
+        var sf = p.fields, sed = (db.ediciones && db.ediciones.length ? db.ediciones : (window.DM_EDICIONES || [])).filter(function (e) { return e.id === sf.edicion; })[0];
+        var sl = { id: "m" + Date.now(), nombre: sf.nombre, email: sf.email, telefono: sf.telefono, estado: "Ganado", valor: String(sf.importe), plazas: String(sf.plazas), edicion: sf.regalo ? "regalo" : sf.edicion,
+          servicio: sed ? sed.nombre : "Rally Experience", recibido: new Date().toISOString(), formulario: "crm-manual" };
+        db.leads.push(sl); db.ventas = db.ventas || [];
+        db.ventas.push({ session_id: "man_" + Date.now(), fecha: new Date(sf.fecha).toISOString(), cliente: sf.nombre, email: sf.email, importe: Number(sf.importe), plazas: Number(sf.plazas), edicion: sf.edicion,
+          experiencia: sl.servicio, fecha_edicion: sed ? sed.etiqueta : "Regalo · fecha abierta", lead_id: sl.id, estado: "Pagado", regalo: !!sf.regalo, manual: true, metodo: sf.metodo });
+        log(sl.id, "pago", "Venta añadida a mano (" + sf.metodo + ")"); save(); return { ok: true, enviado: false };
+      case "saleDelete":
+        var sd = (db.ventas || []).filter(function (x) { return x.session_id === p.session_id; })[0]; if (!sd) return { ok: false, error: "Venta no encontrada." };
+        db.ventas = db.ventas.filter(function (x) { return x !== sd; });
+        if (p.lead) db.leads = db.leads.filter(function (l) { return l.id !== sd.lead_id; }); else { var sdl = find(sd.lead_id); if (sdl && sdl.estado === "Ganado") sdl.estado = "Perdido"; }
+        save(); return { ok: true };
       case "receiptPreview": case "receiptSend":
         var dv = (db.ventas || []).filter(function (x) { return x.session_id === p.session_id; })[0];
         if (!dv) return { ok: false, error: "Venta no encontrada." };
@@ -520,7 +533,7 @@
   function byId(id) { return state.leads.filter(function (l) { return l.id === id; })[0]; }
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-open]");
-    if (t && !e.target.closest("a, select, input, textarea, label, [data-receipt]")) openDrawer(t.getAttribute("data-open"));
+    if (t && !e.target.closest("a, select, input, textarea, label, [data-receipt], [data-sale-del]")) openDrawer(t.getAttribute("data-open"));
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeDrawer();
@@ -734,7 +747,7 @@
     var cap = future.reduce(function (t, e) { return t + (parseInt(e.plazas, 10) || 0); }, 0);
     var sold = future.reduce(function (t, e) { return t + seats(e).ocupadas; }, 0);
     var pend = state.leads.filter(function (l) { return l.edicion && ["Ganado", "Perdido"].indexOf(l.estado) === -1; });
-    $("#crm-sales-kpis").innerHTML = [["Ingresos", money(total), sales.length + (sales.length === 1 ? " venta" : " ventas")], ["Plazas vendidas", seatsSold, "en Stripe"],
+    $("#crm-sales-kpis").innerHTML = [["Ingresos", money(total), sales.length + (sales.length === 1 ? " venta" : " ventas")], ["Plazas vendidas", seatsSold, "Stripe y ventas a mano"],
       ["Ocupación", cap ? Math.round(sold / cap * 100) + "%" : "—", sold + " de " + cap + " plazas de las próximas fechas"], ["Sin pagar", pend.length, "reservas pendientes de pago", pend.length ? "hot" : ""]].map(function (k) {
       return '<div class="kpi' + (k[3] ? " kpi--" + k[3] : "") + '"><span>' + k[0] + "</span><b>" + esc(k[1]) + "</b><small>" + esc(k[2]) + "</small></div>";
     }).join("");
@@ -745,9 +758,10 @@
     }).join("") + "</ul>" : '<p class="crm-empty">No hay fechas próximas.</p>';
     $("#crm-sales tbody").innerHTML = sales.map(function (v) {
       return '<tr' + (v.lead_id ? ' data-open="' + esc(v.lead_id) + '" tabindex="0"' : "") + '><td data-l="Fecha"><span class="crm-muted">' + fmtDate(parseDate(v.fecha), true) + '</span></td><td data-l="Cliente"><b>' + esc(v.cliente) + "</b><br><span class=\"crm-muted\">" + esc(v.email) + "</span></td>" +
-        '<td data-l="Experiencia">' + (v.regalo ? '<span class="crm-gift">🎁 Regalo</span> ' : "") + esc(v.experiencia) + '<br><span class="crm-muted">' + esc(v.fecha_edicion) + '</span></td><td data-l="Plazas">' + esc(v.plazas) + '</td><td data-l="Importe"><b>' + money2(num(v.importe)) + "</b></td>" +
+        '<td data-l="Experiencia">' + (v.manual ? '<span class="crm-manual">' + esc(v.metodo || "A mano") + "</span> " : "") + (v.regalo ? '<span class="crm-gift">🎁 Regalo</span> ' : "") + esc(v.experiencia) + '<br><span class="crm-muted">' + esc(v.fecha_edicion) + '</span></td><td data-l="Plazas">' + esc(v.plazas) + '</td><td data-l="Importe"><b>' + money2(num(v.importe)) + "</b></td>" +
         '<td data-l="Email de compra">' + (v.email_enviado ? '<span class="crm-sent">✓ Enviado ' + fmtDate(parseDate(v.email_enviado)) + "</span>" : '<span class="crm-unsent">Sin enviar</span>') +
-        '<button class="cbtn cbtn--sm ' + (v.email_enviado ? "cbtn--ghost" : "cbtn--pink") + '" type="button" data-receipt="' + esc(v.session_id) + '">' + (v.email_enviado ? "Ver / reenviar" : "Vista previa y enviar") + "</button></td></tr>";
+        '<button class="cbtn cbtn--sm ' + (v.email_enviado ? "cbtn--ghost" : "cbtn--pink") + '" type="button" data-receipt="' + esc(v.session_id) + '">' + (v.email_enviado ? "Ver / reenviar" : "Vista previa y enviar") + "</button>" +
+        (state.user && state.user.rol === "admin" ? '<button class="cbtn cbtn--sm cbtn--ghost crm-sale-del" type="button" data-sale-del="' + esc(v.session_id) + '" title="Borrar esta venta del CRM">Borrar</button>' : "") + "</td></tr>";
     }).join("") || '<tr><td colspan="6" class="crm-empty">' + (state.stripe || state.demo ? "Todavía no hay ventas." : "Conecta Stripe (arriba) para ver aquí los pagos.") + "</td></tr>";
     $("#crm-pending tbody").innerHTML = pend.map(function (l) {
       var e = edById(l.edicion);
@@ -757,6 +771,49 @@
     $("#crm-stripe-status").textContent = state.demo ? "Modo demostración: ventas de ejemplo." : state.stripe ? "Pagos de Stripe de las experiencias. Se sincronizan solos cada 15 minutos." : "Stripe aún no está conectado.";
     stripeUi();
   }
+  /* ---------------- ventas a mano y borrado de ventas ---------------- */
+  var saleDlg = $("#crm-sale");
+  function saleGift() { var g = $("#sl-regalo").checked; $("#sl-ed-wrap").hidden = g; $("#sl-para-wrap").hidden = !g; $("#sl-edicion").required = !g; }
+  function salePrice() {
+    var e = edById($("#sl-edicion").value), n = parseInt($("#sl-plazas").value, 10) || 1;
+    if (e && Number(e.precio)) $("#sl-importe").value = (Number(e.precio) * n).toFixed(2).replace(/\.00$/, "");
+  }
+  $("#crm-sale-new").addEventListener("click", function () {
+    var today = ymd(new Date());
+    var eds = state.ediciones.filter(function (e) { return e.estado !== "Cancelada"; }).sort(function (a, b) { return (a.fecha > b.fecha) - (a.fecha < b.fecha); });
+    var fut = eds.filter(function (e) { return e.fecha >= today; }), past = eds.filter(function (e) { return e.fecha < today; });
+    var opt = function (e) { var st = seats(e); return '<option value="' + esc(e.id) + '">' + esc(edTitle(e)) + (st.libres !== null ? " · " + st.libres + (st.libres === 1 ? " plaza libre" : " plazas libres") : "") + "</option>"; };
+    $("#sl-edicion").innerHTML = '<option value="">Elige la fecha…</option>' + (fut.length ? '<optgroup label="Próximas fechas">' + fut.map(opt).join("") + "</optgroup>" : "") +
+      (past.length ? '<optgroup label="Fechas pasadas">' + past.map(opt).join("") + "</optgroup>" : "");
+    $("#crm-sale-form").reset(); $("#sl-fecha").value = today; saleGift();
+    showDlg(saleDlg); $("#sl-nombre").focus();
+  });
+  $("#sl-regalo").addEventListener("change", saleGift);
+  $("#sl-edicion").addEventListener("change", salePrice);
+  $("#sl-plazas").addEventListener("input", salePrice);
+  $("#sl-cancel").addEventListener("click", function () { hideDlg(saleDlg); });
+  $("#crm-sale-form").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = { nombre: $("#sl-nombre").value.trim(), email: $("#sl-email").value.trim(), telefono: $("#sl-tel").value.trim(), regalo: $("#sl-regalo").checked,
+      edicion: $("#sl-edicion").value, para: $("#sl-para").value.trim(), plazas: $("#sl-plazas").value, importe: $("#sl-importe").value, metodo: $("#sl-metodo").value,
+      fecha: $("#sl-fecha").value + "T12:00:00", nota: $("#sl-nota").value.trim(), enviar: $("#sl-enviar").checked };
+    if (f.enviar && !f.email) { toast("Para enviar el email de confirmación hace falta el email del cliente.", true); $("#sl-email").focus(); return; }
+    var b = $("#sl-save"); b.disabled = true;
+    api("saleCreate", { fields: f }).then(function (res) {
+      hideDlg(saleDlg);
+      toast("Venta guardada" + (res.enviado ? " y email enviado" : "") + (res.aviso ? " · " + res.aviso : ""), !!res.aviso);
+      return load();
+    }).catch(function (e) { toast(e.message, true); }).then(function () { b.disabled = false; });
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-sale-del]"); if (!b) return;
+    e.preventDefault();
+    var v = saleById(b.getAttribute("data-sale-del")); if (!v) return;
+    if (!confirm("¿Borrar la venta de " + (v.cliente || v.email) + " (" + money2(num(v.importe)) + ") del CRM?\n\nSolo se borra del CRM: no toca el pago en Stripe ni hace devoluciones." + (v.manual ? "" : " Tampoco se volverá a importar."))) return;
+    var withLead = v.lead_id && byId(v.lead_id) ? confirm("¿Borrar también su ficha de contacto (lead)?\n\nAceptar: se borra la ficha (recomendado si era una prueba).\nCancelar: se queda la ficha, como «Perdido», y su plaza queda libre.") : false;
+    api("saleDelete", { session_id: v.session_id, lead: withLead }).then(function () { toast("Venta borrada"); return load(); }).catch(function (er) { toast(er.message, true); });
+  });
+
   /* ---------------- email de compra: justificante y tarjeta regalo ---------------- */
   var rc = { sid: null, timer: null, seq: 0 };
   function saleById(sid) { return state.ventas.filter(function (v) { return v.session_id === sid; })[0]; }

@@ -310,6 +310,10 @@ function api(array $req): array {
             save_users($all);
             return ['ok' => true, 'email' => $email, 'password' => $pass];
         case 'syncStripe': return sync_stripe();
+        case 'saleCreate': return sale_create($req, $s);
+        case 'saleDelete':
+            if (!$admin) return ['ok' => false, 'error' => 'Solo el administrador puede borrar ventas.'];
+            return sale_delete((string) ($req['session_id'] ?? ''), !empty($req['lead']), $s);
         case 'receiptPreview': return receipt_api($req, $s, false);
         case 'receiptSend': return receipt_api($req, $s, true);
         case 'stripeConnect':
@@ -392,9 +396,10 @@ function sync_stripe(int $days = STRIPE_SYNC_DAYS): array {
     $since = (int) kv_get('receipts_since', 0);
     if (!$since) { $since = time(); kv_set('receipts_since', $since); }
     $known = []; foreach (sales_all() as $v) $known[$v['session_id']] = 1;
+    $deleted = array_flip(kv_get('ventas_borradas', []));   // ventas borradas a mano (p. ej. pruebas): no se vuelven a importar
     $sys = ['nombre' => 'Stripe']; $nuevas = [];
     foreach ($sessions as $cs) {
-        if (isset($known[$cs['id']]) || !in_array($cs['payment_status'] ?? '', ['paid', 'no_payment_required'], true)) continue;
+        if (isset($known[$cs['id']]) || isset($deleted[$cs['id']]) || !in_array($cs['payment_status'] ?? '', ['paid', 'no_payment_required'], true)) continue;
         $importe = ($cs['amount_total'] ?? 0) / 100; $cd = $cs['customer_details'] ?? [];
         $leadId = !empty($cs['client_reference_id']) && lead_get($cs['client_reference_id']) ? $cs['client_reference_id'] : '';
         $lead = $leadId ? lead_get($leadId) : null;
@@ -425,6 +430,58 @@ function sync_stripe(int $days = STRIPE_SYNC_DAYS): array {
     }
     if ($nuevas) send_mail(NOTIFY_EMAIL, '💳 ' . count($nuevas) . (count($nuevas) === 1 ? ' venta nueva' : ' ventas nuevas') . ' en Stripe', '<ul>' . implode('', $nuevas) . '</ul><p><a href="' . CRM_URL . '">Ver en el CRM</a></p>');
     return ['ok' => true, 'nuevas' => count($nuevas), 'revisadas' => count($sessions)];
+}
+
+/* ---------------- ventas a mano (efectivo, Bizum…) y borrado de ventas ---------------- */
+const METODOS = ['Efectivo', 'Bizum', 'Transferencia', 'Tarjeta (datáfono)', 'Otro'];
+function sale_create(array $req, array $s): array {
+    $f = (array) ($req['fields'] ?? []);
+    $nombre = clean($f['nombre'] ?? ''); $email = strtolower(clean($f['email'] ?? ''));
+    if ($nombre === '') return ['ok' => false, 'error' => 'El nombre es obligatorio.'];
+    if ($email !== '' && !preg_match('/^[^@\s,;]+@[^@\s,;]+\.[^@\s,;]+$/', $email)) return ['ok' => false, 'error' => 'El email no es válido.'];
+    $gift = !empty($f['regalo']); $ed = null;
+    if (!$gift) {
+        foreach (site_editions() as $e) if (($e['id'] ?? '') === (string) ($f['edicion'] ?? '')) $ed = $e;
+        if (!$ed) return ['ok' => false, 'error' => 'Elige la fecha de la experiencia.'];
+    }
+    $plazas = max(1, min(50, (int) ($f['plazas'] ?? 1)));
+    $importe = round(num($f['importe'] ?? 0), 2);
+    if ($importe < 0) return ['ok' => false, 'error' => 'El importe no es válido.'];
+    $metodo = in_array($f['metodo'] ?? '', METODOS, true) ? $f['metodo'] : 'Efectivo';
+    $t = strtotime((string) ($f['fecha'] ?? '')) ?: time();
+    $exp = $ed['nombre'] ?? clean($f['experiencia'] ?? '') ?: 'Rally Experience';
+    $lead = create_lead(['nombre' => $nombre, 'email' => $email, 'telefono' => clean($f['telefono'] ?? ''), 'servicio' => $exp, 'origen' => 'Venta a mano · ' . $metodo,
+        'estado' => 'Ganado', 'valor' => (string) $importe, 'plazas' => (string) $plazas, 'edicion' => $gift ? 'regalo' : $ed['id'], 'mensaje' => clean($f['nota'] ?? '')], $s);
+    if (empty($lead['ok'])) return $lead;
+    $v = ['session_id' => 'man_' . uid(12), 'fecha' => gmdate('c', $t), 'cliente' => $nombre, 'email' => $email, 'telefono' => clean($f['telefono'] ?? ''),
+        'importe' => $importe, 'moneda' => 'EUR', 'plazas' => $plazas, 'edicion' => $ed['id'] ?? '', 'experiencia' => $exp,
+        'fecha_edicion' => $ed['etiqueta'] ?? ($gift ? 'Regalo · fecha abierta' : ''), 'lead_id' => $lead['id'], 'payment_link' => '', 'estado' => 'Pagado',
+        'payment_intent' => '', 'regalo' => $gift, 'para' => $gift ? clean($f['para'] ?? '') : '', 'manual' => true, 'metodo' => $metodo, 'nota' => clean($f['nota'] ?? ''),
+        'creado_por' => $s['nombre'] ?? ''];
+    sale_put($v);
+    log_activity($lead['id'], $s, 'pago', 'Venta añadida a mano (' . $metodo . '): ' . money($importe) . ($ed ? ' · ' . $ed['nombre'] . ' · ' . $ed['etiqueta'] : ' · regalo') . ' · ' . $plazas . ($plazas === 1 ? ' plaza' : ' plazas'));
+    $res = ['ok' => true, 'venta' => $v, 'enviado' => false];
+    if (!empty($f['enviar']) && $email) {
+        $r = send_receipt($v, $email, $s);
+        $res['enviado'] = !empty($r['ok']);
+        if (empty($r['ok'])) $res['aviso'] = $r['error'] ?? 'No se pudo enviar el email.';
+    }
+    return $res;
+}
+function sale_delete(string $sid, bool $withLead, array $s): array {
+    $v = sale_get($sid);
+    if (!$v) return ['ok' => false, 'error' => 'Venta no encontrada.'];
+    db()->prepare('DELETE FROM ventas WHERE session_id = ?')->execute([$sid]);
+    if (!str_starts_with($sid, 'man_')) { $del = kv_get('ventas_borradas', []); $del[] = $sid; kv_set('ventas_borradas', array_values(array_unique($del))); }
+    $lid = (string) ($v['lead_id'] ?? '');
+    if ($lid && lead_get($lid)) {
+        if ($withLead) { db()->prepare('DELETE FROM leads WHERE id = ?')->execute([$lid]); log_activity($lid, $s, 'borrado', 'Lead borrado junto con su venta'); }
+        else {
+            log_activity($lid, $s, 'borrado', 'Venta borrada del CRM: ' . money($v['importe'] ?? 0) . ' · ' . ($v['cliente'] ?? ''));
+            if ((lead_get($lid)['estado'] ?? '') === 'Ganado') update_lead($lid, ['estado' => 'Perdido'], $s);   // libera la plaza
+        }
+    }
+    return ['ok' => true];
 }
 
 /* ---------------- justificante de compra y tarjeta regalo ---------------- */
@@ -507,8 +564,8 @@ function receipt_html(array $v): array {
         . $row('Fecha del pago', h(fecha_es($v['fecha'] ?? '')))
         . $row('Concepto', $concepto)
         . $row('Titular', h($name ?: ($v['email'] ?? '')) . ($v['email'] ? '<br><span style="color:#6b6b75">' . h($v['email']) . '</span>' : ''))
-        . $row('Forma de pago', 'Pago online con tarjeta (Stripe)')
-        . $row('Nº de transacción', '<span style="font-family:Courier New,monospace;font-size:13px;word-break:break-all">' . h($tx) . '</span>')
+        . $row('Forma de pago', !empty($v['manual']) ? h($v['metodo'] ?? 'Efectivo') : 'Pago online con tarjeta (Stripe)')
+        . $row(!empty($v['manual']) ? 'Referencia' : 'Nº de transacción', '<span style="font-family:Courier New,monospace;font-size:13px;word-break:break-all">' . h(!empty($v['manual']) ? strtoupper(substr($tx, 4)) : $tx) . '</span>')
         . $row('Estado', '<span style="color:#14864a;font-weight:bold">Pagado</span>')
         . $row('Importe pagado', money($v['importe'] ?? 0), true)
         . '</table>';

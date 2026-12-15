@@ -3753,6 +3753,7 @@ def crm_page():
     <section class="crm-view" id="view-ventas" hidden>
       <div class="crm-cal-head"><p class="crm-muted" id="crm-stripe-status">Pagos de Stripe de las experiencias. Se sincronizan solos cada 15 minutos.</p>
         <div class="crm-stripe-btns"><button class="cbtn cbtn--sm" type="button" id="crm-stripe-off" data-admin hidden>Desconectar Stripe</button>
+        <button class="cbtn cbtn--sm" type="button" id="crm-sale-new">+ Añadir venta a mano</button>
         <button class="cbtn cbtn--pink cbtn--sm" type="button" id="crm-sync-stripe">↻ Sincronizar con Stripe</button></div></div>
       <form class="crm-box crm-form crm-stripe" id="crm-stripe-connect" hidden>
         <h2>Conectar Stripe</h2>
@@ -3852,6 +3853,27 @@ def crm_page():
   </div>
 </dialog>
 
+<dialog class="crm-dialog crm-dialog--wide" id="crm-sale">
+  <form class="crm-form" id="crm-sale-form">
+    <h2>Añadir venta a mano</h2>
+    <p class="crm-muted">Para pagos en efectivo, Bizum o transferencia. La persona queda apuntada en la fecha (ocupa su plaza) y como «Ganado» en Leads.</p>
+    <div class="dw-grid">
+      <label class="dw-full">Nombre y apellidos<input class="cin" id="sl-nombre" required autocomplete="off"></label>
+      <label>Email <span class="crm-muted">(opcional)</span><input class="cin" id="sl-email" type="email" autocomplete="off"></label>
+      <label>Teléfono <span class="crm-muted">(opcional)</span><input class="cin" id="sl-tel" type="tel" autocomplete="off"></label>
+      <label class="dw-full crm-check"><input type="checkbox" id="sl-regalo"> Es un regalo con fecha abierta (sin fecha todavía)</label>
+      <label class="dw-full" id="sl-ed-wrap">Experiencia y fecha<select class="cin" id="sl-edicion"></select></label>
+      <label class="dw-full" id="sl-para-wrap" hidden>Para quién es el regalo <span class="crm-muted">(opcional)</span><input class="cin" id="sl-para" autocomplete="off"></label>
+      <label>Plazas<input class="cin" id="sl-plazas" type="number" min="1" max="50" value="1" required></label>
+      <label>Importe cobrado (€)<input class="cin" id="sl-importe" type="number" min="0" step="0.01" required></label>
+      <label>Forma de pago<select class="cin" id="sl-metodo"><option>Efectivo</option><option>Bizum</option><option>Transferencia</option><option>Tarjeta (datáfono)</option><option>Otro</option></select></label>
+      <label>Fecha del pago<input class="cin" id="sl-fecha" type="date" required></label>
+      <label class="dw-full">Nota <span class="crm-muted">(opcional)</span><input class="cin" id="sl-nota" autocomplete="off" placeholder="Ej.: pagado en mano en el taller"></label>
+      <label class="dw-full crm-check"><input type="checkbox" id="sl-enviar"> Enviarle ahora el email de confirmación y justificante (necesita email)</label>
+    </div>
+    <div class="crm-dialog__btns"><button class="cbtn cbtn--ghost" type="button" id="sl-cancel">Cancelar</button><button class="cbtn cbtn--pink" type="submit" id="sl-save">Guardar venta</button></div>
+  </form>
+</dialog>
 <dialog class="crm-dialog crm-dialog--wide crm-dialog--receipt" id="crm-receipt">
   <form class="crm-form" id="crm-receipt-form">
     <h2 id="rc-title">Email de compra</h2>
