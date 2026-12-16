@@ -1945,7 +1945,7 @@ def event_page(slug):
 {others_sec}
 {mega_cta("Reserva tu <span class='outline'>experiencia rally</span>", "Plazas limitadas por turno. Elige fecha y reserva en un minuto, o regálala con fecha abierta.", ev["name"], ("Ver fechas", "#fechas"))}
 """
-    return event_cta(html + footer(), eds)
+    return event_cta(html.replace('<main id="main">', '<main id="main" class="xp-page">', 1) + footer(), eds)
 
 
 MAPS_HITO = "https://www.google.com/maps/search/?api=1&query=Circuito+Liebre+Racing+El+Hito+Cuenca"
@@ -4117,7 +4117,7 @@ def llms_full(pages):
         html = pages.get(PUBLIC_SLUG.get(k, k)) or pages.get(k)
         if not html:
             continue
-        main_html = html.split('<main id="main">', 1)[-1].split("</main>", 1)[0]
+        main_html = re.split(r'<main id="main"[^>]*>', html, maxsplit=1)[-1].split("</main>", 1)[0]
         main_html = re.sub(r"(?is)<(script|style|svg|form|picture|noscript)\b.*?</\1>", " ", main_html)
         main_html = re.sub(r"(?i)<(h[1-3])[^>]*>", lambda m: "\n\n" + "#" * int(m.group(1)[1]) + " ", main_html)
         main_html = re.sub(r"(?i)</(p|li|h[1-6]|dt|dd|div)>", "\n", main_html)

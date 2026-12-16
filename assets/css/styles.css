@@ -2112,3 +2112,11 @@ body.cc-open .mobile-cta { display: none; }
 body.lb-open { overflow: hidden; }
 .xg__intro { max-width: 860px; margin: -6px 0 8px; }
 .xg__intro strong { color: #fff; }
+/* Experiencia rally: títulos más contenidos */
+.hero--xp .hero__slogan { font-size: clamp(2.2rem, 5.4vw, 4.6rem); margin-bottom: 18px; }
+.xp-page h2 { font-size: clamp(1.7rem, 3.3vw, 2.9rem); }
+.xp-page .mega-cta h2 { font-size: clamp(2.2rem, 6vw, 5rem); }
+@media (max-width: 760px) {
+  .xp-page h2 { font-size: clamp(1.5rem, 7vw, 2.1rem); }
+  .hero--xp .hero__slogan { font-size: clamp(2rem, 10vw, 2.8rem); }
+}
