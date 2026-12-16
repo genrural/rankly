@@ -1870,6 +1870,9 @@ def event_page(slug):
   </div>
 </section>"""
     others = "".join(event_card(s, x) for s, x in pub_events().items() if s != slug)
+    others_sec = ('<section class="section section--ink section--tight"><div class="container">'
+                  + section_head("También te puede gustar", "Más experiencias <span class='outline'>de conducción</span>")
+                  + f'<div class="exps exps--2">{others}</div></div></section>') if others else ""
     html += f"""<section class="section" id="fechas">
   <div class="container">
     {section_head("Fechas y plazas", "Fechas de la experiencia rally: <span class='outline'>elige turno</span>", "Elige turno o regálalo con fecha abierta, deja tus datos y paga en un minuto.")}
@@ -1937,12 +1940,7 @@ def event_page(slug):
   </div>
 </section>
 {related_section(slug)}
-{f"""<section class="section section--ink section--tight">
-  <div class="container">
-    {section_head("También te puede gustar", "Más experiencias <span class='outline'>de conducción</span>")}
-    <div class="exps exps--2">{others}</div>
-  </div>
-</section>""" if others else ""}
+{others_sec}
 {mega_cta("Reserva tu <span class='outline'>experiencia rally</span>", "Plazas limitadas por turno. Elige fecha y reserva en un minuto, o regálala con fecha abierta.", ev["name"], ("Ver fechas", "#fechas"))}
 """
     return event_cta(html + footer(), eds)
