@@ -142,6 +142,18 @@
      "widget": "select",
      "options": [
       {
+       "label": "BMW Compact de rally de frente con la pancarta de Deyscom Motorsport al fondo (experiencia-rally-eurocem-bmw-compact-pancarta-deyscom)",
+       "value": "experiencia-rally-eurocem-bmw-compact-pancarta-deyscom"
+      },
+      {
+       "label": "BMW Compact de rally de lado levantando tierra en el circuito (experiencia-rally-eurocem-bmw-compact-lateral-tierra)",
+       "value": "experiencia-rally-eurocem-bmw-compact-lateral-tierra"
+      },
+      {
+       "label": "BMW Compact de rally de propulsión trasera saliendo de una curva de tierra (experiencia-rally-eurocem-bmw-compact-curva-tierra)",
+       "value": "experiencia-rally-eurocem-bmw-compact-curva-tierra"
+      },
+      {
        "label": "BMW E30 clásicos para restomod en Deyscom (bmw-e30-clasicos-restomod-deyscom)",
        "value": "bmw-e30-clasicos-restomod-deyscom"
       },
@@ -198,6 +210,18 @@
        "value": "rally-experience-bmw-e36-salto-tierra"
       },
       {
+       "label": "BMW E36 de rally de propulsión trasera de frente sobre tierra (experiencia-rally-eurocem-bmw-e36-frontal)",
+       "value": "experiencia-rally-eurocem-bmw-e36-frontal"
+      },
+      {
+       "label": "BMW E36 de rally en la pista de tierra con el público de Eurocem detrás de la cinta (experiencia-rally-eurocem-bmw-e36-publico)",
+       "value": "experiencia-rally-eurocem-bmw-e36-publico"
+      },
+      {
+       "label": "BMW E36 de rally pasando junto a la pancarta de Deyscom Motorsport (experiencia-rally-eurocem-bmw-e36-pancarta-deyscom)",
+       "value": "experiencia-rally-eurocem-bmw-e36-pancarta-deyscom"
+      },
+      {
        "label": "BMW clásicos en el taller de Deyscom (bmw-clasicos-restomod-taller-deyscom)",
        "value": "bmw-clasicos-restomod-taller-deyscom"
       },
@@ -212,6 +236,10 @@
       {
        "label": "Baquet Sparco con arneses y jaula de seguridad (baquet-sparco-arneses-jaula-competicion)",
        "value": "baquet-sparco-arneses-jaula-competicion"
+      },
+      {
+       "label": "Briefing de seguridad del equipo Deyscom con los participantes de la Experiencia Rally Eurocem (experiencia-rally-eurocem-briefing-participantes)",
+       "value": "experiencia-rally-eurocem-briefing-participantes"
       },
       {
        "label": "Caja de cambios de competición en preparación (caja-cambios-competicion-preparacion)",
@@ -338,6 +366,18 @@
        "value": "extintor-baquet-sparco-coche-competicion"
       },
       {
+       "label": "Ford Focus de rally blanco con decoración Eurocem y Deyscom de frente sobre tierra (experiencia-rally-eurocem-ford-focus-frontal-tierra)",
+       "value": "experiencia-rally-eurocem-ford-focus-frontal-tierra"
+      },
+      {
+       "label": "Ford Focus de rally con llantas rosas en la zona de ejercicios de tierra (experiencia-rally-eurocem-ford-focus-lateral)",
+       "value": "experiencia-rally-eurocem-ford-focus-lateral"
+      },
+      {
+       "label": "Ford Focus de rally en la pista con participantes mirando desde la zona de público (experiencia-rally-eurocem-ford-focus-publico)",
+       "value": "experiencia-rally-eurocem-ford-focus-publico"
+      },
+      {
        "label": "Interior de un Defender restomod con asientos de cuero rojo (defender-restomod-interior-asientos-rojos)",
        "value": "defender-restomod-interior-asientos-rojos"
       },
@@ -388,6 +428,10 @@
       {
        "label": "Latiguillos de freno de competición (latiguillos-freno-competicion-detalle)",
        "value": "latiguillos-freno-competicion-detalle"
+      },
+      {
+       "label": "Los cuatro coches de rally de Deyscom preparados en los boxes antes de la jornada (experiencia-rally-eurocem-coches-boxes)",
+       "value": "experiencia-rally-eurocem-coches-boxes"
       },
       {
        "label": "Mapa general de los seis tramos del Rallye Comunidad de Madrid – Colmenar Viejo 2026: El Vellón, El Atazar, Torrelaguna, Canencia, La Cabrera y Guadalix (rallye-comunidad-madrid-2026-mapa-general-tramos)",
@@ -460,6 +504,22 @@
       {
        "label": "Parque de asistencia de Deyscom Motorsport con el BMW y el Peugeot 206 bajo las carpas de GT2i en el slalom de Leganés (slalom-leganes-2026-parque-asistencia-deyscom)",
        "value": "slalom-leganes-2026-parque-asistencia-deyscom"
+      },
+      {
+       "label": "Participante y monitor con casco junto a un BMW de rally antes de su tanda (experiencia-rally-eurocem-participante-monitor-casco)",
+       "value": "experiencia-rally-eurocem-participante-monitor-casco"
+      },
+      {
+       "label": "Participante y monitor con casco junto al Peugeot 206 de rally de Deyscom (experiencia-rally-eurocem-peugeot-206-participantes)",
+       "value": "experiencia-rally-eurocem-peugeot-206-participantes"
+      },
+      {
+       "label": "Participantes con casco esperando su turno bajo la carpa (experiencia-rally-eurocem-carpa-participantes-casco)",
+       "value": "experiencia-rally-eurocem-carpa-participantes-casco"
+      },
+      {
+       "label": "Participantes de la Experiencia Rally Eurocem en el photocall con sus bolsas de bienvenida (experiencia-rally-eurocem-photocall-participantes)",
+       "value": "experiencia-rally-eurocem-photocall-participantes"
       },
       {
        "label": "Peugeot 206 1.6 XS de Deyscom Motorsport en acción en rally (peugeot-206-1-6-xs-rally-deyscom-motorsport)",
@@ -540,6 +600,18 @@
       {
        "label": "Peugeot 206 de rally de Deyscom Motorsport saliendo de una curva con biondas (peugeot-206-deyscom-curva-rallye-asfalto)",
        "value": "peugeot-206-deyscom-curva-rallye-asfalto"
+      },
+      {
+       "label": "Peugeot 206 de rally de Deyscom de frente en el circuito de tierra (experiencia-rally-eurocem-peugeot-206-frontal)",
+       "value": "experiencia-rally-eurocem-peugeot-206-frontal"
+      },
+      {
+       "label": "Peugeot 206 de rally de Deyscom derrapando sobre tierra en la Experiencia Rally Eurocem (experiencia-rally-eurocem-peugeot-206-derrape-tierra)",
+       "value": "experiencia-rally-eurocem-peugeot-206-derrape-tierra"
+      },
+      {
+       "label": "Peugeot 206 de rally de tracción delantera trazando una curva en la pista de tierra (experiencia-rally-eurocem-peugeot-206-curva-tierra)",
+       "value": "experiencia-rally-eurocem-peugeot-206-curva-tierra"
       },
       {
        "label": "Peugeot 206 en preparación para rally en el taller de Torrelaguna (peugeot-206-preparacion-rally-taller-torrelaguna)",

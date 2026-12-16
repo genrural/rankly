@@ -1496,7 +1496,7 @@ EVENTS = {
         name="Rally Experience", short="Rally Experience", intro_title="¿En qué consiste la experiencia <span class='pink'>rally</span>?", kicker="Curso de conducción · 23 y 24 de enero", tag="23-24 ene · Cuenca",
         teaser="Curso de rally de 4 horas sobre tierra: dos coches de tracción delantera y dos de propulsión trasera, instructor por grupo y grupos reducidos.",
         hero="rally-experience-peugeot-206-derrape-tierra", card="peugeot-206-deyscom-curva-tramo-rally-paisaje", intro_img="bmw-e36-rally-tierra-contraluz-deyscom",
-        lines=["Aprende", "<span class='pink'>a pilotar</span>", "<span class='outline'>en tierra</span>"],
+        lines=["Conduce un", "<span class='pink'>coche de rally</span>"], badge="Rally <span>Experience</span>",
         lead="¡Siente la emoción de conducir un auténtico coche de rally! 4 horas de adrenalina sobre tierra con dos coches de tracción delantera y dos de propulsión trasera, con instructores especializados.",
         chips=["23 y 24 de enero", "4 horas · 3 turnos", "299 €", "También para regalar"],
         keywords="curso de pilotaje, curso conducción rally, curso conducción tierra, curso pilotaje Cuenca, curso de derrape, conducir coche de rally",
@@ -1845,6 +1845,8 @@ def event_page(slug):
     lds = [breadcrumbs_ld(slug, CRUMB_NAME.get(slug, ev["name"])), faq_ld(faqs)] + [event_ld(e) for e in eds] + ([course_ld(slug, eds)] if slug == "ds-pilot-course" else [])
     html = head(ev["name"] + " | Deyscom Motorsport", ev["lead"][:160], slug, ev["name"], ev["hero"], lds, ev["keywords"]) + header(slug)
     html += hero(ev["kicker"], ev["lines"], ev["lead"], "299", ev["hero"], ev["chips"], ev["name"], ("Ver fechas y reservar", "#fechas")).replace('<section class="hero page-hero">', '<section class="hero page-hero hero--xp">', 1)
+    if ev.get("badge"):
+        html = html.replace('<p class="hero__slogan">', f'<span class="xp-badge">{ev["badge"]}</span>\n    <p class="hero__slogan">', 1)
     html += ticker(["Conduce", "Aprende", "Disfruta", "En equipo" if ev.get("teams") else "Delantera vs trasera", "Tracción delantera", "Propulsión trasera", "Liebre Racing - El Hito"], dark=True)
     html += xp_stats(ev, eds)
     ej = "".join(f'<article class="card reveal" data-delay="{i % 3}"><span class="ej-n">{i + 1}</span><h3>{t}</h3><p>{d}</p></article>'
@@ -1939,6 +1941,7 @@ def event_page(slug):
     {faq(faqs)}
   </div>
 </section>
+{xp_albums(slug)}
 {related_section(slug)}
 {others_sec}
 {mega_cta("Reserva tu <span class='outline'>experiencia rally</span>", "Plazas limitadas por turno. Elige fecha y reserva en un minuto, o regálala con fecha abierta.", ev["name"], ("Ver fechas", "#fechas"))}
@@ -1999,6 +2002,38 @@ def xp_place(slug):
     {section_head("Ubicación", "¿Dónde es la experiencia rally <span class='outline'>cerca de Madrid?</span>")}
     <div class="book-info reveal"><ul class="book-info__list">{li}</ul>
       <a class="book-info__wa" href="{MAPS_HITO}" target="_blank" rel="noopener">{I['pin']} Ver el Circuito Liebre Racing - El Hito en Google Maps</a></div>
+  </div>
+</section>"""
+
+
+def xp_albums(slug):
+    """Galería de experiencias anteriores (content/galerias.json): un álbum por jornada, con visor a pantalla completa."""
+    if slug != "ds-pilot-course":
+        return ""
+    f = ROOT / "content/galerias.json"
+    albums = json.loads(f.read_text(encoding="utf-8")).get("galerias", []) if f.exists() else []
+    albums = [a for a in albums if a.get("publicado", True) and [x for x in a.get("fotos") or [] if x.get("foto") in IMG]]
+    if not albums:
+        return ""
+    out = ""
+    for a in albums:
+        fotos = [x for x in a["fotos"] if x.get("foto") in IMG]
+        when = ""
+        if re.match(r"^\d{4}-\d{2}", a.get("fecha", "")):
+            when = f'{MESES[int(a["fecha"][5:7]) - 1].capitalize()} de {a["fecha"][:4]}'
+        meta = " · ".join(x for x in (when, a.get("lugar", ""), f"{len(fotos)} fotos") if x)
+        credit = f'<p class="xg__credit">Fotos: {escape(a["credito"])}</p>' if a.get("credito") else ""
+        items = "".join(f'<a class="xg__item{" xg__item--big" if i == 0 else ""}" href="assets/img/fotos/{x["foto"]}.jpg" data-lb="{escape(x.get("alt") or IMG[x["foto"]]["alt"])}">'
+                        f'{pic(x["foto"], sizes="(max-width: 700px) 50vw, 25vw")}</a>' for i, x in enumerate(fotos))
+        out += f"""<div class="xg reveal">
+      <div class="xg__head"><h3>{escape(a["titulo"])}</h3><p class="xg__meta">{I["cal"]} {escape(meta)}</p>
+        <p class="muted">{escape(a.get("texto", ""))}</p>{credit}</div>
+      <div class="xg__grid" data-lb-group>{items}</div>
+    </div>"""
+    return f"""<section class="section section--ink" id="galeria-experiencias">
+  <div class="container">
+    {section_head("Galería", "Experiencias que <span class='outline'>ya hemos vivido</span>", "Fotos reales de nuestras jornadas de rally sobre tierra. Toca cualquier foto para verla en grande.")}
+    {out}
   </div>
 </section>"""
 
