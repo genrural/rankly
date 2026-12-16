@@ -2023,7 +2023,7 @@ def xp_albums(slug):
         meta = " · ".join(x for x in (when, a.get("lugar", ""), f"{len(fotos)} fotos") if x)
         credit = f'<p class="xg__credit">Fotos: {escape(a["credito"])}</p>' if a.get("credito") else ""
         items = "".join(f'<a class="xg__item{" xg__item--big" if i == 0 else ""}" href="assets/img/fotos/{x["foto"]}.jpg" data-lb="{escape(x.get("alt") or IMG[x["foto"]]["alt"])}">'
-                        f'{pic(x["foto"], sizes="(max-width: 700px) 50vw, 25vw")}</a>' for i, x in enumerate(fotos))
+                        f'{pic(x["foto"], sizes="(max-width: 700px) 50vw, " + ("66vw" if i == 0 else "33vw"))}</a>' for i, x in enumerate(fotos))
         out += f"""<div class="xg reveal">
       <div class="xg__head"><h3>{escape(a["titulo"])}</h3><p class="xg__meta">{I["cal"]} {escape(meta)}</p>
         <p class="muted">{escape(a.get("texto", ""))}</p>{credit}</div>
