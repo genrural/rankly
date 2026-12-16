@@ -2110,3 +2110,5 @@ body.cc-open .mobile-cta { display: none; }
 .lb__prev { left: 10px; top: 50%; transform: translateY(-50%); }
 .lb__next { right: 10px; top: 50%; transform: translateY(-50%); }
 body.lb-open { overflow: hidden; }
+.xg__intro { max-width: 860px; margin: -6px 0 8px; }
+.xg__intro strong { color: #fff; }

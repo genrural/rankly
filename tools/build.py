@@ -1842,7 +1842,7 @@ def event_page(slug):
     ev = EVENTS[slug]
     eds = editions(slug)
     faqs = FAQ_OVERRIDE.get(slug) or []
-    lds = [breadcrumbs_ld(slug, CRUMB_NAME.get(slug, ev["name"])), faq_ld(faqs)] + [event_ld(e) for e in eds] + ([course_ld(slug, eds)] if slug == "ds-pilot-course" else [])
+    lds = [breadcrumbs_ld(slug, CRUMB_NAME.get(slug, ev["name"])), faq_ld(faqs)] + [event_ld(e) for e in eds] + ([course_ld(slug, eds), gallery_ld(slug)] if slug == "ds-pilot-course" else [])
     html = head(ev["name"] + " | Deyscom Motorsport", ev["lead"][:160], slug, ev["name"], ev["hero"], lds, ev["keywords"]) + header(slug)
     html += hero(ev["kicker"], ev["lines"], ev["lead"], "299", ev["hero"], ev["chips"], ev["name"], ("Ver fechas y reservar", "#fechas")).replace('<section class="hero page-hero">', '<section class="hero page-hero hero--xp">', 1)
     if ev.get("badge"):
@@ -1925,12 +1925,12 @@ def event_page(slug):
     </aside>
   </div>
 </section>
-<section class="section">
+{xp_albums(slug) if slug == "ds-pilot-course" else f'''<section class="section">
   <div class="container">
-    {section_head("Galería", "Fotos de la experiencia <span class='outline'>rally en tierra</span>", "Nuestros coches de rally sobre tierra. Los mismos que conducirás tú.")}
+    {section_head("Galería", "Así se vive <span class='outline'>la jornada</span>")}
     {gallery(ev.get("gallery", []), "RALLY")}
   </div>
-</section>
+</section>'''}
 {poster}
 {xp_compare(slug)}
 {xp_place(slug)}
@@ -1941,7 +1941,6 @@ def event_page(slug):
     {faq(faqs)}
   </div>
 </section>
-{xp_albums(slug)}
 {related_section(slug)}
 {others_sec}
 {mega_cta("Reserva tu <span class='outline'>experiencia rally</span>", "Plazas limitadas por turno. Elige fecha y reserva en un minuto, o regálala con fecha abierta.", ev["name"], ("Ver fechas", "#fechas"))}
@@ -2030,12 +2029,38 @@ def xp_albums(slug):
         <p class="muted">{escape(a.get("texto", ""))}</p>{credit}</div>
       <div class="xg__grid" data-lb-group>{items}</div>
     </div>"""
+    n = sum(len([x for x in a["fotos"] if x.get("foto") in IMG]) for a in albums)
     return f"""<section class="section section--ink" id="galeria-experiencias">
   <div class="container">
-    {section_head("Galería", "Experiencias que <span class='outline'>ya hemos vivido</span>", "Fotos reales de nuestras jornadas de rally sobre tierra. Toca cualquier foto para verla en grande.")}
+    {section_head("Galería de experiencias", "Experiencias rally que <span class='outline'>ya hemos realizado</span>", "Fotos reales de nuestras jornadas de conducción de rally sobre tierra: los mismos coches, monitores y circuito que te esperan. Toca cualquier foto para verla en grande.")}
+    <p class="muted xg__intro">Cada jornada de <strong>experiencia rally</strong> de Deyscom se hace en el <strong>Circuito Liebre Racing - El Hito (Cuenca)</strong> con cuatro coches de rally preparados en nuestro taller: dos de tracción delantera (Peugeot 206 y Ford Focus) y dos de propulsión trasera (BMW E36 y BMW Compact). También organizamos jornadas privadas para empresas. Aquí tienes {n} fotos de las que ya hemos realizado.</p>
     {out}
   </div>
 </section>"""
+
+
+def gallery_ld(slug):
+    """ImageGallery con las fotos de las experiencias realizadas (Google Imágenes y asistentes de IA)."""
+    f = ROOT / "content/galerias.json"
+    albums = json.loads(f.read_text(encoding="utf-8")).get("galerias", []) if f.exists() else []
+    media = []
+    for a in albums:
+        if not a.get("publicado", True):
+            continue
+        for x in a.get("fotos") or []:
+            if x.get("foto") not in IMG:
+                continue
+            m = IMG[x["foto"]]
+            o = {"@type": "ImageObject", "contentUrl": f'{SITE}/assets/img/fotos/{x["foto"]}.jpg', "caption": x.get("alt") or m["alt"],
+                 "width": m["w"], "height": m["h"], "contentLocation": {"@type": "Place", "name": a.get("lugar") or "Circuito Liebre Racing - El Hito (Cuenca)"},
+                 "copyrightHolder": {"@id": SITE + "/#organizacion"}}
+            if a.get("credito"):
+                o["creator"] = {"@type": "Person", "name": a["credito"]}
+            media.append(o)
+    return {"@context": "https://schema.org", "@type": "ImageGallery", "@id": f"{SITE}/{slug}.html#galeria-experiencias",
+            "name": "Galería de experiencias rally realizadas por Deyscom Motorsport",
+            "description": "Fotos reales de jornadas de experiencia rally sobre tierra en el Circuito Liebre Racing - El Hito (Cuenca).",
+            "url": f"{SITE}/{slug}.html#galeria-experiencias", "associatedMedia": media}
 
 
 def course_ld(slug, eds):
