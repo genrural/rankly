@@ -1,6 +1,6 @@
 {
   "pagina": "Rally Experience",
-  "intro": "El curso consiste en **4 horas de conducción práctica sobre tierra**, donde aprenderás diferentes técnicas de pilotaje al volante de vehículos de **tracción delantera y trasera**.\n\nDurante las **primeras 2 horas**, dividimos el circuito en **4 zonas**, cada una con un ejercicio diferente. Los participantes van rotando por las distintas zonas, repitiendo cada ejercicio entre 4 y 5 veces para mejorar progresivamente su técnica.\n\nEn las **últimas 2 horas**, abrimos el **circuito completo** para que puedas poner en práctica todo lo aprendido, dando vueltas tanto con vehículos de tracción delantera como de tracción trasera.\n\nEl curso es **totalmente práctico, sin clases teóricas**. En cada ejercicio, nuestros monitores explican cómo realizarlo y acompañan al alumno, corrigiendo su conducción para ayudarle a mejorar.\n\nDisponemos de **4 vehículos** (2 de tracción delantera y 2 de tracción trasera) y trabajamos con grupos reducidos de **máximo 16 participantes**, para evitar largas esperas y aprovechar al máximo el tiempo de conducción.\n\n📍 **Circuito El Hito**, a 1 hora de Madrid.\n\nMás información e inscripciones: [elige día y turno](#fechas).",
+  "intro": "La **experiencia rally** de Deyscom es un curso de **4 horas de conducción práctica sobre tierra**, donde aprenderás diferentes técnicas de pilotaje al volante de vehículos de **tracción delantera y trasera**.\n\nDurante las **primeras 2 horas**, dividimos el circuito en **4 zonas**, cada una con un ejercicio diferente. Los participantes van rotando por las distintas zonas, repitiendo cada ejercicio entre 4 y 5 veces para mejorar progresivamente su técnica.\n\nEn las **últimas 2 horas**, abrimos el **circuito completo** para que puedas poner en práctica todo lo aprendido, dando vueltas tanto con vehículos de tracción delantera como de tracción trasera.\n\nEl curso es **totalmente práctico, sin clases teóricas**. En cada ejercicio, nuestros monitores explican cómo realizarlo y acompañan al alumno, corrigiendo su conducción para ayudarle a mejorar.\n\nDisponemos de **4 vehículos** (2 de tracción delantera y 2 de tracción trasera) y trabajamos con grupos reducidos de **máximo 16 participantes**, para evitar largas esperas y aprovechar al máximo el tiempo de conducción.\n\n📍 **Circuito Liebre Racing - El Hito (Cuenca)**, a 1 hora de Madrid.\n\nMás información e inscripciones: [elige día y turno](#fechas).",
   "ejercicios": [
     {
       "titulo": "Control y cambios de peso",
@@ -24,7 +24,7 @@
     }
   ],
   "incluye": [
-    "4 horas de práctica en el Circuito El Hito (Cuenca): sábado por la mañana, sábado por la tarde o domingo por la mañana",
+    "4 horas de práctica en el Circuito Liebre Racing - El Hito (Cuenca): sábado por la mañana, sábado por la tarde o domingo por la mañana",
     "2 horas de ejercicios en 4 zonas + 2 horas de circuito completo",
     "4 coches de rally: 2 de tracción delantera y 2 de propulsión trasera",
     "Coches equipados para competir: arco de seguridad, arneses y extinción",
@@ -33,6 +33,10 @@
     "Seguro de responsabilidad civil para el día del curso"
   ],
   "datos_clave": [
+    {
+      "dato": "Qué es",
+      "valor": "Experiencia rally: curso práctico de conducción de rally sobre tierra, sin clases teóricas"
+    },
     {
       "dato": "Fechas",
       "valor": "23 y 24 de enero de 2027: sábado por la mañana, sábado por la tarde o domingo por la mañana"
@@ -43,7 +47,7 @@
     },
     {
       "dato": "Lugar",
-      "valor": "Circuito El Hito (Cuenca), a 1 hora de Madrid"
+      "valor": "Circuito Liebre Racing - El Hito (Cuenca), circuito de tierra a 1 hora de Madrid"
     },
     {
       "dato": "Plazas",
@@ -56,26 +60,38 @@
     {
       "dato": "Precio",
       "valor": "299 € por persona, con seguro de responsabilidad civil incluido"
+    },
+    {
+      "dato": "Requisitos",
+      "valor": "No hace falta experiencia previa ni licencia federativa"
+    },
+    {
+      "dato": "Regalo",
+      "valor": "Se puede regalar con fecha abierta: quien la recibe elige día y turno"
     }
   ],
   "guias": [
     {
-      "pregunta": "¿Qué vas a aprender en el Rally Experience?",
+      "pregunta": "¿Qué técnicas de rally vas a dominar?",
       "respuesta": "A **controlar un coche de rally sobre tierra**: usar los cambios de peso, frenar con el **pie izquierdo** como los pilotos de rally, dominar un coche de **propulsión trasera** y corregir el **sobreviraje**. Al final lo aplicas todo en una **vuelta completa al circuito**.\n\nEs la mejor forma de [empezar en los rallies](blog-como-empezar-en-los-rallies.html) antes de pensar en licencia o coche propio."
     },
     {
-      "pregunta": "¿Tracción delantera o propulsión trasera?",
-      "respuesta": "Las dos. Los dos primeros ejercicios se hacen con un coche de **tracción delantera** y los dos siguientes con uno de **propulsión trasera**, para que notes cómo cambia la forma de conducir. Si quieres saber más, lee [qué es un coche de rally](blog-coche-de-rally-que-es-y-categorias.html)."
+      "pregunta": "¿Qué se aprende en una jornada sobre tierra?",
+      "respuesta": "A **leer el agarre** y a mover el coche con las transferencias de peso: provocar y corregir un derrape, frenar fuerte y elegir la trazada. Haces los dos primeros ejercicios con un coche de **tracción delantera** y los dos siguientes con uno de **propulsión trasera**, para que notes cómo cambia la forma de conducir. Es la base de cualquier piloto de rally y, además, te hace mejor conductor en el día a día. Lo explicamos a fondo en [técnicas de conducción en tierra](blog-tecnicas-conduccion-en-tierra.html)."
     },
     {
-      "pregunta": "¿Se puede regalar la Rally Experience?",
+      "pregunta": "¿Se puede regalar la experiencia rally?",
       "respuesta": "Sí, y **para cualquier fecha**. En el formulario de reserva elige **«Regalar · fecha abierta»**: pagas la plaza ahora y **la persona que lo recibe elige el día y el turno** que mejor le venga entre las fechas que publiquemos. Es uno de los regalos favoritos de quien disfruta del motor: cumpleaños, Reyes, aniversarios o despedidas."
     }
   ],
   "faq": [
     {
       "pregunta": "¿Necesito experiencia o licencia?",
-      "respuesta": "No. Solo carnet de conducir en vigor. No hay parte teórica: el monitor te explica cada ejercicio en pista y te va corrigiendo, adaptándose a tu nivel."
+      "respuesta": "No. No hace falta experiencia previa ni licencia federativa. No hay parte teórica: el monitor te explica cada ejercicio en pista y te va corrigiendo, adaptándose a tu nivel."
+    },
+    {
+      "pregunta": "¿Cuánto cuesta la experiencia rally?",
+      "respuesta": "299 € por persona. Incluye el curso de 4 horas, los coches de rally, el monitor en pista y el seguro de responsabilidad civil del día. Se paga online al reservar, con pago seguro."
     },
     {
       "pregunta": "¿Puedo regalar el curso sin elegir fecha?",
@@ -98,25 +114,33 @@
       "respuesta": "Trabajamos con grupos reducidos de máximo 16 participantes, para evitar largas esperas y aprovechar al máximo el tiempo de conducción. Disponemos de 4 coches: dos de tracción delantera y dos de propulsión trasera. Si un turno no llega a completarse, te reubicamos en otro turno."
     },
     {
-      "pregunta": "¿Qué incluye el precio?",
-      "respuesta": "299 € por persona: el curso de 4 horas, los coches, el monitor y el seguro de responsabilidad civil del día."
-    },
-    {
       "pregunta": "¿Es seguro?",
       "respuesta": "Los coches están equipados para competir, con arco de seguridad, arneses y extinción, y cada grupo va con su instructor. Además, el curso incluye seguro de responsabilidad civil para ese día."
     },
     {
-      "pregunta": "¿Dónde es?",
-      "respuesta": "En el Circuito El Hito (Cuenca), un circuito de tierra a 1 hora de Madrid."
+      "pregunta": "¿Dónde es la experiencia rally?",
+      "respuesta": "En el Circuito Liebre Racing - El Hito, un circuito de tierra en El Hito (Cuenca), a 1 hora de Madrid. Al confirmar tu plaza te enviamos la ubicación exacta y el horario de tu turno."
     },
     {
       "pregunta": "¿Puedo ir con amigos?",
       "respuesta": "Sí. Reserva una plaza por persona y dinos que queréis ir en el mismo grupo."
+    },
+    {
+      "pregunta": "¿Qué diferencia hay entre una experiencia rally y un curso de conducción deportiva?",
+      "respuesta": "Un curso de conducción deportiva suele hacerse en un circuito de asfalto y se centra en trazadas y velocidad. La experiencia rally se hace sobre tierra, con poco agarre: aprendes a controlar el coche con los cambios de peso, el freno con pie izquierdo y el derrape, con coches de rally de tracción delantera y de propulsión trasera."
+    },
+    {
+      "pregunta": "¿Cuánto tiempo conduces de verdad?",
+      "respuesta": "La experiencia dura 4 horas: 2 de ejercicios en 4 zonas, repitiendo cada uno entre 4 y 5 veces, y 2 de circuito completo. Con 4 coches y grupos de máximo 16 personas, las esperas son cortas."
+    },
+    {
+      "pregunta": "¿Sirve para empezar a competir en rallies?",
+      "respuesta": "Sí, es el mejor primer paso: aprendes las técnicas básicas de rally antes de pensar en licencia o coche propio. Te lo contamos en [cómo empezar en los rallies](blog-como-empezar-en-los-rallies.html)."
     }
   ],
   "articulos_relacionados": [
-    "blog-slalom-de-coches-que-es",
-    "blog-como-empezar-en-los-rallies",
-    "blog-coche-de-rally-que-es-y-categorias"
+    "blog-curso-de-rally-en-tierra-madrid",
+    "blog-tecnicas-conduccion-en-tierra",
+    "blog-como-empezar-en-los-rallies"
   ]
 }

@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from creatividades import LOGO, ICON, foto  # noqa: E402
 from qr import qr_svg  # noqa: E402
 
-QR_URL = "https://deyscom.com/ds-pilot-course/?utm_source=flyer"
+QR_URL = "https://deyscom.com/experiencia-rally/?utm_source=flyer"
 W, H, B = 154, 216, 3          # mm: página con sangrado y sangrado
 SAFE = B + 7                    # margen de seguridad para textos
 
@@ -125,7 +125,7 @@ def back():
     <div style="flex:none;width:28mm;height:28mm">{qr_svg(QR_URL, "M", quiet=2).replace('<svg ', '<svg style="width:100%;height:100%;display:block" ', 1)}</div>
     <div style="flex:1">
       <p class="disp" style="font-size:6mm;line-height:.95;white-space:nowrap">Escanea y <span style="color:#e0359f">reserva</span><br>tu plaza</p>
-      <p style="font-size:3.2mm;font-weight:600;margin-top:1.8mm">deyscom.com/ds-pilot-course</p>
+      <p style="font-size:3.2mm;font-weight:600;margin-top:1.8mm">deyscom.com/experiencia-rally</p>
       <p style="font-size:2.9mm;color:#55555f;line-height:1.45;margin-top:1.4mm">WhatsApp 615 97 22 33 · info@deyscom.com<br>Deyscom Motorsport · Torrelaguna (Madrid)</p>
     </div>
     <div class="price" style="font-size:10mm;color:var(--ink);align-self:center">299€<small style="color:#77777f">por persona</small></div>

@@ -1,6 +1,6 @@
 # Deyscom Motorsport
 
-> Taller de motorsport en Torrelaguna (Madrid, España): preparación de coches de competición (rally, slalom, montaña y circuito), restomod y restauración de clásicos y 4x4, pintura y chapa en cabina, banco de potencia, experiencias de conducción de rally sobre tierra (Rally Experience) en el Circuito El Hito (Cuenca).
+> Taller de motorsport en Torrelaguna (Madrid, España): preparación de coches de competición (rally, slalom, montaña y circuito), restomod y restauración de clásicos y 4x4, pintura y chapa en cabina, banco de potencia, experiencias de conducción de rally sobre tierra (Rally Experience) en el Circuito Liebre Racing - El Hito (Cuenca).
 
 - Dirección: C/ Canal de Isabel II, 2, Nave 3, 28180 Torrelaguna (Madrid)
 - Teléfono y WhatsApp: (+34) 615 97 22 33
@@ -23,8 +23,8 @@ Torrelaguna y su entorno (El Molar, Talamanca de Jarama, Uceda, San Agustín del
 - Razón social: DEYSCOM MOTORSPORT, S.L. · CIF B09939471 · sociedad constituida en 2022 · actividad desde 2011 (Deyscom Sport)
 - Texto completo de las páginas principales para modelos de lenguaje: https://deyscom.com/llms-full.txt
 
-## Experiencias de conducción (Circuito El Hito, Cuenca · 299 € por persona · pago con Stripe)
-- [Rally Experience](https://deyscom.com/ds-pilot-course/): ¡Siente la emoción de conducir un auténtico coche de rally! 4 horas de adrenalina sobre tierra con dos coches de tracción delantera y dos de propulsión trasera, con instructores especializados. Fechas: Sábado 23 de enero · turno de mañana; Sábado 23 de enero · turno de tarde; Domingo 24 de enero · turno de mañana.
+## Experiencias de conducción (Circuito Liebre Racing - El Hito, Cuenca · 299 € por persona · pago con Stripe)
+- [Rally Experience](https://deyscom.com/experiencia-rally/): ¡Siente la emoción de conducir un auténtico coche de rally! 4 horas de adrenalina sobre tierra con dos coches de tracción delantera y dos de propulsión trasera, con instructores especializados. Fechas: Sábado 23 de enero · turno de mañana; Sábado 23 de enero · turno de tarde; Domingo 24 de enero · turno de mañana.
 
 ## Tienda
 - [Tienda](https://deyscom.com/tienda/): merchandising oficial (camiseta, sudadera, chaqueta, gorra, pegatinas y edición especial El Molar 2026) y coches en venta en Wallapop.
@@ -33,7 +33,7 @@ Torrelaguna y su entorno (El Molar, Talamanca de Jarama, Uceda, San Agustín del
 - [Winter Endurance Jarama 2026: 8 horas de resistencia con nuestro BMW E36](https://deyscom.com/blog-winter-endurance-jarama-2026/): Guía del Winter Endurance 2026 en el Circuito del Jarama (19 de diciembre): qué es, formato de 8 horas, clases por relación peso/potencia, relevos, paradas, puntuación con supervuelta y cómo seguir en directo al BMW E36 de Deyscom Motorsport.
 - [Clasificación Final Rallye Comunidad de Madrid – Colmenar Viejo 2026](https://deyscom.com/blog-clasificacion-final-rallye-comunidad-de-madrid-colmenar-viejo-2026/): Clasificación final y crónica tramo a tramo del Rallye Comunidad de Madrid – Colmenar Viejo 2026 para CDE. Deyscom Sport: el Citroën AX de El Plan, 4.º de la general y ganador de la 4C con el 2.º mejor tiempo en el último tramo; el Mégane RS, 6.º y ganador de la clase 2; y el 206, 18.º y 3.º de la 4C. Tiempos de los 12 tramos, fotos y vídeo.
 - [Tiempos online del Rallye Comunidad de Madrid 2026: clasificación, inscritos y resultados](https://deyscom.com/blog-tiempos-online-rallye-comunidad-de-madrid-2026/): Tiempos online del Rallye Comunidad de Madrid – Colmenar Viejo 2026: dónde seguir el cronometraje oficial en directo, los 12 tramos del sábado 12 de diciembre, la lista de inscritos con todos los participantes y, entre ellos, los tres equipos de CDE. Deyscom Sport, cuyos tiempos y un breve resumen publicamos aquí al terminar cada tramo.
-- [Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta](https://deyscom.com/blog-curso-de-rally-en-tierra-madrid/): Guía del curso de rally en tierra: qué es, para quién es, qué se aprende, cuánto cuesta y cómo elegir uno bueno. Con los turnos de la Rally Experience de Deyscom Motorsport del 23 y 24 de enero en el Circuito El Hito (Cuenca), a 1 hora de Madrid, y la opción de regalarlo con fecha abierta.
+- [Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta](https://deyscom.com/blog-curso-de-rally-en-tierra-madrid/): Guía del curso de rally en tierra: qué es, para quién es, qué se aprende, cuánto cuesta y cómo elegir uno bueno. Con los turnos de la Rally Experience de Deyscom Motorsport del 23 y 24 de enero en el Circuito Liebre Racing - El Hito (Cuenca), a 1 hora de Madrid, y la opción de regalarlo con fecha abierta.
 - [Técnicas de conducción en tierra: las 6 claves que se aprenden en un curso de rally](https://deyscom.com/blog-tecnicas-conduccion-en-tierra/): Las técnicas básicas de la conducción en tierra explicadas por un equipo de rally: mirada, cambios de peso, freno con pie izquierdo, control del sobreviraje, tracción delantera frente a propulsión trasera y cómo frenar y trazar en tierra. Y dónde practicarlas con seguridad cerca de Madrid.
 - [Rallye Comunidad de Madrid – Colmenar Viejo 2026: tramos, horarios, cortes de carretera y piloto de Deyscom](https://deyscom.com/blog-rallye-comunidad-de-madrid-colmenar-viejo-2026/): Guía completa del Rallye Comunidad de Madrid – Colmenar Viejo 2026, la última prueba del Campeonato Madrileño de Rallyes de Asfalto: los 12 tramos con la hora de paso del primer coche, los cortes de carretera, los mapas oficiales, el horario del viernes 11 y del sábado 12 de diciembre, dónde verlo y el piloto confirmado de Deyscom Motorsport: Juan Álvaro Filip, al volante del Citroën AX.
 - [II Slalom Ciudad del Automóvil de Leganés 2026: resultados, fotos y recorrido](https://deyscom.com/blog-slalom-ciudad-del-automovil-leganes-2026/): Crónica y resultados del II Slalom Ciudad del Automóvil de Leganés (21 de noviembre de 2026): victoria de David Guzmán en Slalom Sport clase 4 con Héctor segundo, triple trofeo para Jonatan Villanueva y segundo puesto de Raúl Barderas en Street Propulsión. Con fotos, horario, las 8 figuras del recorrido y los inscritos.
@@ -84,7 +84,7 @@ Competición
 Rallyes, rallysprints, slalom y resistencia, con asistencia técnica por toda España
 
 Experiencias
-Rally Experience: 4 horas de rally sobre tierra en el Circuito El Hito (Cuenca), 23 y 24 de enero de 2027 · 299 € · también como regalo con fecha abierta
+Rally Experience: 4 horas de rally sobre tierra en el Circuito Liebre Racing - El Hito (Cuenca), 23 y 24 de enero de 2027 · 299 € · también como regalo con fecha abierta
 
 Horario
 Lunes a viernes, de 07:00 a 15:00
@@ -155,7 +155,7 @@ Vive la emoción del rally sobre tierra.
 
 ¡Reserva tu experiencia!
 
-23 y 24 de enero 3 turnos en el Circuito El Hito (Cuenca): sábado por la mañana, sábado por la tarde, domingo por la mañana.
+23 y 24 de enero 3 turnos en el Circuito Liebre Racing - El Hito (Cuenca): sábado por la mañana, sábado por la tarde, domingo por la mañana.
 
 Regálala con fecha abierta Quien la recibe elige día y turno cuando quiera.
 
@@ -1326,191 +1326,14 @@ WhatsApp
 
 ---
 
-# Experiencias de rally: conduce un coche de rally | Deyscom
-URL: https://deyscom.com/experiencias/
-
-XP
-
-Inicio / Experiencias
-
-# Experiencias de rally: conduce un coche de rally sobre tierra
-
-Ponte al volante de un rally
-
-Rally Experience: 4 horas de rally sobre tierra en el Circuito El Hito (Cuenca) con dos coches de tracción delantera y dos de propulsión trasera. 23 y 24 de enero: sábado por la mañana, sábado por la tarde o domingo por la mañana. También para regalar con fecha abierta. 299 €.
-
-23 y 24 de enero 3 turnos 299 € · también para regalar
-
-Ver fechas
-WhatsApp
-
-Rally Experience Circuito El Hito Tracción delantera Propulsión trasera Tierra 4 horas
-
-Elige tu experiencia
-
-## Conduce un coche de rally
-
-4 horas de práctica sobre tierra con instructores especializados.
-
-RALLY EXPERIENCE
-
-23-24 ene · Cuenca
-Curso de conducción · 23 y 24 de enero
-
-### Rally Experience
-Curso de rally de 4 horas sobre tierra: dos coches de tracción delantera y dos de propulsión trasera, instructor por grupo y grupos reducidos.
-
-23 de enero · 24 de enero · 299 €
-
-Ver fechas y reservar
-
-Próximas fechas
-
-## Reserva tu turno
-
-Deja tus datos, elige día y turno y paga online.
-
-23 ene
-Rally Experience Sábado 23 de enero · Mañana Horario exacto al confirmar · Circuito El Hito (Cuenca)
-Plazas limitadas
-299 €
-Elegir este turno
-
-23 ene
-Rally Experience Sábado 23 de enero · Tarde Horario exacto al confirmar · Circuito El Hito (Cuenca)
-Plazas limitadas
-299 €
-Elegir este turno
-
-24 ene
-Rally Experience Domingo 24 de enero · Mañana Horario exacto al confirmar · Circuito El Hito (Cuenca)
-Plazas limitadas
-299 €
-Elegir este turno
-
-Al ser una actividad al aire libre, por motivos meteorológicos o del estado de la pista puede haber cambios de horario o de fecha: somos exigentes con que el circuito esté en las condiciones apropiadas para que la jornada se haga con total garantía de calidad.
-
-Cómo funciona
-
-## De la reserva a la meta
-
-Paso 01
-
-### Elige
-Experiencia, día y turno.
-
-Paso 02
-
-### Reserva
-Deja tus datos, elige día y turno y paga online.
-
-Paso 03
-
-### Recibe
-Confirmación por email y, unos días antes, el horario y la ubicación.
-
-Paso 04
-
-### Pilota
-4 horas de ejercicios y circuito completo con tu monitor.
-
-En resumen
-
-## Datos clave
-
-Experiencias
-Rally Experience: curso de rally sobre tierra de 4 horas (23 y 24 de enero de 2027)
-
-Lugar
-Circuito El Hito (Cuenca), circuito de tierra
-
-Coches
-4 coches de rally preparados para competición: 2 de tracción delantera y 2 de propulsión trasera
-
-Formato
-Sábado por la mañana, sábado por la tarde o domingo por la mañana: 2 h de ejercicios en 4 zonas y 2 h de circuito completo, en grupos reducidos
-
-Precio
-299 € por persona, pago online seguro al reservar
-
-Requisitos
-Carnet de conducir en vigor; no hace falta experiencia
-
-Cómo elegir
-
-## ¿Cuál es la tuya?
-
-## ¿Qué es la Rally Experience?
-La Rally Experience es el curso de rally de Deyscom: 4 horas de práctica sobre tierra con dos coches de tracción delantera y dos de propulsión trasera, con monitor que te explica cada ejercicio y te corrige en pista. Seguro de responsabilidad civil incluido. Eliges turno (sábado 23 de enero por la mañana o por la tarde, o domingo 24 por la mañana) o la regalas con fecha abierta .
-
-## ¿Qué se aprende en una jornada sobre tierra?
-A leer el agarre y a mover el coche con las transferencias de peso: provocar y corregir un derrape, frenar fuerte, usar el freno de mano y elegir la trazada. Es la base de cualquier piloto de rally y, además, te hace mejor conductor en el día a día. Si te interesa la competición, lee cómo empezar en los rallies .
-
-Preguntas frecuentes
-
-## Todo claro
-
-¿Necesito experiencia o licencia? No. Solo carnet de conducir en vigor. Los monitores adaptan cada ejercicio a tu nivel.
-¿Cuánto cuesta? 299 € por persona en cualquiera de las fechas. Se paga online al reservar.
-¿Dónde son? En el Circuito El Hito, en la provincia de Cuenca. Al reservar te enviamos la ubicación exacta y el horario de tu turno.
-¿Se puede regalar? Sí, y para cualquier fecha: al reservar la Rally Experience elige «Regalar · fecha abierta» y quien la recibe escoge día y turno cuando quiera.
-¿Qué coches se usan? Cuatro coches de rally preparados en nuestro taller de Torrelaguna: dos de tracción delantera y dos de propulsión trasera.
-
-Del blog
-
-## Artículos relacionados
-
-Guías escritas por el equipo del taller, con fuentes oficiales.
-
-COMPETICIÓN
-
-Competición · 6 min
-
-### Slalom de coches: qué es, cómo funciona y cómo empezar a competir
-
-Qué es el slalom de coches, cómo es una prueba (recorrido con conos, mangas y penalizaciones), qué coche y licencia necesitas y por qué es la mejor forma de empezar.
-
-Néstor Aguado · 23 de octubre de 2026
-
-COMPETICIÓN
-
-Competición · 8 min
-
-### Cómo empezar en los rallies: licencia, coche, equipamiento y presupuesto
-
-Guía práctica para correr tu primer rally en España: qué licencia necesitas, qué coche elegir, el equipamiento obligatorio, el copiloto y cómo planificar el presupuesto.
-
-Néstor Aguado · 12 de octubre de 2026
-
-COMPETICIÓN
-
-Competición · 8 min
-
-### Coche de rally: qué es, categorías (Rally1 a Rally5) y cómo elegir uno
-
-Qué es un coche de rally, en qué se diferencia de uno de calle, las categorías FIA de Rally1 a Rally5, qué lleva por dentro y cómo elegir uno para empezar.
-
-Néstor Aguado · 23 de octubre de 2026
-
-## Regala adrenalina
-
-Una jornada de rally en tierra es el regalo perfecto para cualquier apasionado del motor.
-
-Regalar con fecha abierta
-WhatsApp
-(+34) 615 97 22 33
-
-
----
-
-# Rally Experience · Curso de rally en tierra en Cuenca | Deyscom
-URL: https://deyscom.com/ds-pilot-course/
+# Experiencia rally cerca de Madrid · Curso de rally en tierra
+URL: https://deyscom.com/experiencia-rally/
 
 299
 
-Inicio / Experiencias / Rally Experience
+Inicio / Experiencia rally
 
-# Rally Experience: curso de conducción de rally sobre tierra
+# Experiencia rally: curso de conducción de rally en tierra cerca de Madrid
 
 Aprende a pilotar en tierra
 
@@ -1521,7 +1344,7 @@ Aprende a pilotar en tierra
 Ver fechas y reservar
 WhatsApp
 
-Conduce Aprende Disfruta Delantera vs trasera Tracción delantera Propulsión trasera Circuito El Hito
+Conduce Aprende Disfruta Delantera vs trasera Tracción delantera Propulsión trasera Liebre Racing - El Hito
 
 4 horas de práctica
 4 coches de rally
@@ -1531,20 +1354,20 @@ Conduce Aprende Disfruta Delantera vs trasera Tracción delantera Propulsión tr
 
 Fechas y plazas
 
-## Elige día y turno
+## Fechas de la experiencia rally: elige turno
 
 Elige turno o regálalo con fecha abierta, deja tus datos y paga en un minuto.
 
 Antes de reservar
 4 horas de conducción 2 h de ejercicios en 4 zonas y 2 h de circuito completo.
 
-Circuito El Hito (Cuenca) A 1 hora de Madrid. Te enviamos el horario exacto al confirmar.
+Circuito Liebre Racing - El Hito (Cuenca) A 1 hora de Madrid. Te enviamos el horario exacto al confirmar.
 
 4 coches de rally 2 de tracción delantera y 2 de propulsión trasera, con monitor en pista.
 
 Grupos reducidos Máximo 16 participantes por turno. Si un turno no se completa, te reubicamos en otro.
 
-Seguro incluido Seguro de responsabilidad civil del día. Solo necesitas carnet de conducir.
+Seguro incluido Seguro de responsabilidad civil del día. No hace falta experiencia previa ni licencia federativa.
 
 Al ser una actividad al aire libre, por motivos meteorológicos o del estado de la pista puede haber cambios de horario o de fecha: somos exigentes con que el circuito esté en las condiciones apropiadas para que la jornada se haga con total garantía de calidad.
 
@@ -1552,9 +1375,9 @@ Al ser una actividad al aire libre, por motivos meteorológicos o del estado de 
 
 Tarjeta regalo
 
-## Regala la Rally Experience con fecha abierta
+## Regala una experiencia rally con fecha abierta
 
-Un regalo para quien vive el motor: 4 horas al volante de coches de rally sobre tierra, con monitor y en el Circuito El Hito. Sin preocuparte por el calendario.
+Un regalo para quien vive el motor: 4 horas al volante de coches de rally sobre tierra, con monitor y en el Circuito Liebre Racing - El Hito. Sin preocuparte por el calendario.
 
 01 Elige «Regalar» al reservar En el formulario de reserva marca «Regalar · fecha abierta» y paga online en un minuto.
 
@@ -1567,14 +1390,20 @@ Regalar la experiencia Consultar por WhatsApp
 Tarjeta regalo
 
 Experiencia de conducción Rally Experience
-4 horas sobre tierra · Circuito El Hito
+4 horas sobre tierra · Liebre Racing - El Hito
 
 Para
 Fecha abierta 299 €
 
+¿Qué es la experiencia rally de Deyscom?
+Es un curso de conducción de rally sobre tierra de 4 horas en el Circuito Liebre Racing - El Hito (Cuenca) , a 1 hora de Madrid. Conduces coches de rally de tracción delantera y de propulsión trasera con un monitor que te corrige en pista, en grupos de máximo 16 personas. Cuesta 299 € por persona con seguro incluido, no hace falta experiencia previa y se puede regalar con fecha abierta . Próximas fechas: 23 de enero y 24 de enero.
+
 En resumen
 
-## La jornada en datos
+## La experiencia rally en datos
+
+Qué es
+Experiencia rally: curso práctico de conducción de rally sobre tierra, sin clases teóricas
 
 Fechas
 23 y 24 de enero de 2027: sábado por la mañana, sábado por la tarde o domingo por la mañana
@@ -1583,7 +1412,7 @@ Duración
 4 horas de práctica: 2 h de ejercicios en 4 zonas y 2 h de circuito completo
 
 Lugar
-Circuito El Hito (Cuenca), a 1 hora de Madrid
+Circuito Liebre Racing - El Hito (Cuenca), circuito de tierra a 1 hora de Madrid
 
 Plazas
 Grupos reducidos con monitor. Si un turno no se completa, te reubicamos en otro
@@ -1594,11 +1423,17 @@ Coches
 Precio
 299 € por persona, con seguro de responsabilidad civil incluido
 
-¿En qué consiste?
+Requisitos
+No hace falta experiencia previa ni licencia federativa
 
-## La Experiencia Rally Deyscom
+Regalo
+Se puede regalar con fecha abierta: quien la recibe elige día y turno
 
-El curso consiste en 4 horas de conducción práctica sobre tierra , donde aprenderás diferentes técnicas de pilotaje al volante de vehículos de tracción delantera y trasera .
+Curso de rally en tierra
+
+## ¿En qué consiste la experiencia rally ?
+
+La experiencia rally de Deyscom es un curso de 4 horas de conducción práctica sobre tierra , donde aprenderás diferentes técnicas de pilotaje al volante de vehículos de tracción delantera y trasera .
 
 Durante las primeras 2 horas , dividimos el circuito en 4 zonas , cada una con un ejercicio diferente. Los participantes van rotando por las distintas zonas, repitiendo cada ejercicio entre 4 y 5 veces para mejorar progresivamente su técnica.
 
@@ -1608,17 +1443,17 @@ El curso es totalmente práctico, sin clases teóricas . En cada ejercicio, nues
 
 Disponemos de 4 vehículos (2 de tracción delantera y 2 de tracción trasera) y trabajamos con grupos reducidos de máximo 16 participantes , para evitar largas esperas y aprovechar al máximo el tiempo de conducción.
 
-📍 Circuito El Hito , a 1 hora de Madrid.
+📍 Circuito Liebre Racing - El Hito (Cuenca) , a 1 hora de Madrid.
 
 Más información e inscripciones: elige día y turno .
 
 RALLY
 
-Circuito El Hito · Cuenca
+Liebre Racing - El Hito · Cuenca
 
 5 ejercicios
 
-## Lo que vas a hacer
+## ¿Qué aprendes en el curso de rally?
 
 Tu instructor te acompaña y te corrige en cada ejercicio.
 
@@ -1645,7 +1480,7 @@ Las dos últimas horas se abre el circuito entero y das vueltas aplicando lo apr
 
 Tu día
 
-## Así se vive la jornada
+## ¿Cómo es el día de la experiencia?
 
 Toca cada momento para ver qué te espera.
 
@@ -1688,7 +1523,7 @@ Las dos últimas horas se abre el circuito entero: das vueltas aplicando lo apre
 
 Los coches
 
-## Tracción delantera y propulsión
+## ¿Con qué coches de rally conduces?
 
 Coches de rally equipados para competir (arco de seguridad, arneses y extinción), preparados en nuestro taller de Torrelaguna.
 
@@ -1701,7 +1536,7 @@ RALLY
 
 Duelo en tierra
 
-## Delantera vs trasera
+## Juego: delantera vs trasera
 
 Tracción delantera contra propulsión trasera. Elige coche, espera a que se apaguen los semáforos y acelera. En el curso no tienes que elegir: conduces los dos .
 
@@ -1723,9 +1558,9 @@ Hazlo de verdad · 299 € ↻ Revancha
 
 Qué incluye
 
-## Lo que incluye
+## ¿Qué incluye el precio?
 
-4 horas de práctica en el Circuito El Hito (Cuenca): sábado por la mañana, sábado por la tarde o domingo por la mañana
+4 horas de práctica en el Circuito Liebre Racing - El Hito (Cuenca): sábado por la mañana, sábado por la tarde o domingo por la mañana
 2 horas de ejercicios en 4 zonas + 2 horas de circuito completo
 4 coches de rally: 2 de tracción delantera y 2 de propulsión trasera
 Coches equipados para competir: arco de seguridad, arneses y extinción
@@ -1740,20 +1575,18 @@ Rally Experience
 Precio por persona 299 €
 
 23 de enero · 24 de enero
-Circuito El Hito (Cuenca)
+Circuito Liebre Racing - El Hito (Cuenca)
 Plazas limitadas por turno
 Instructor cualificado por grupo
 
 Elegir fecha y pagar
 Preguntar por WhatsApp
 
-Así se vive
+Galería
 
-## Rally de verdad
+## Fotos de la experiencia rally en tierra
 
-Nuestros coches en carrera. Los mismos que conducirás tú.
-
-RALLY
+Nuestros coches de rally sobre tierra. Los mismos que conducirás tú.
 
 RALLY
 
@@ -1764,36 +1597,66 @@ RALLY
 RALLY
 
 RALLY
+
+RALLY
+
+Compara
+
+## ¿Experiencia rally o curso de conducción deportiva?
+
+Las dos son formación práctica al volante, pero no se parecen en nada. Así se diferencian:
+
+Experiencia rally en tierra (Deyscom) Curso de conducción deportiva en circuito
+Superficie Tierra: poco agarre, el coche se mueve y aprendes a controlarlo Asfalto: mucho agarre, se trabaja la trazada y la velocidad Qué aprendes Cambios de peso, freno con pie izquierdo, derrape y control del sobreviraje Trazadas, puntos de frenada y conducción rápida y limpia Coches Coches de rally de tracción delantera y de propulsión trasera Normalmente un deportivo o tu propio coche Velocidad Moderada: el reto es el control, no la velocidad punta Alta: rectas y curvas rápidas Para quién Quien quiere sentir un rally de verdad o empezar en los rallies Quien quiere rodar más rápido en tandas de circuito
+
+Si quieres rodar en asfalto, lee nuestra guía del Circuito del Jarama y sus tandas . Si lo tuyo es la tierra, también te contamos las técnicas de conducción en tierra .
+
+Ubicación
+
+## ¿Dónde es la experiencia rally cerca de Madrid?
+
+Circuito Liebre Racing - El Hito Circuito de tierra en El Hito (Cuenca), con zonas de ejercicios y un trazado completo para dar vueltas.
+
+A 1 hora de Madrid Muy cómodo desde Madrid, Guadalajara o Cuenca capital. Al confirmar tu plaza te enviamos la ubicación exacta y el horario.
+
+Para cualquier conductor No hace falta experiencia previa ni licencia federativa: el monitor adapta cada ejercicio a tu nivel.
+
+También para regalar Cumpleaños, Reyes, aniversarios o despedidas: regálala con fecha abierta y que elija el día.
+
+Ver el Circuito Liebre Racing - El Hito en Google Maps
 
 Guía rápida
 
-## Lo que debes saber
+## Lo que debes saber antes de reservar
 
-## ¿Qué vas a aprender en el Rally Experience?
+## ¿Qué técnicas de rally vas a dominar?
 A controlar un coche de rally sobre tierra : usar los cambios de peso, frenar con el pie izquierdo como los pilotos de rally, dominar un coche de propulsión trasera y corregir el sobreviraje . Al final lo aplicas todo en una vuelta completa al circuito .
 
 Es la mejor forma de empezar en los rallies antes de pensar en licencia o coche propio.
 
-## ¿Tracción delantera o propulsión trasera?
-Las dos. Los dos primeros ejercicios se hacen con un coche de tracción delantera y los dos siguientes con uno de propulsión trasera , para que notes cómo cambia la forma de conducir. Si quieres saber más, lee qué es un coche de rally .
+## ¿Qué se aprende en una jornada sobre tierra?
+A leer el agarre y a mover el coche con las transferencias de peso: provocar y corregir un derrape, frenar fuerte y elegir la trazada. Haces los dos primeros ejercicios con un coche de tracción delantera y los dos siguientes con uno de propulsión trasera , para que notes cómo cambia la forma de conducir. Es la base de cualquier piloto de rally y, además, te hace mejor conductor en el día a día. Lo explicamos a fondo en técnicas de conducción en tierra .
 
-## ¿Se puede regalar la Rally Experience?
+## ¿Se puede regalar la experiencia rally?
 Sí, y para cualquier fecha . En el formulario de reserva elige «Regalar · fecha abierta» : pagas la plaza ahora y la persona que lo recibe elige el día y el turno que mejor le venga entre las fechas que publiquemos. Es uno de los regalos favoritos de quien disfruta del motor: cumpleaños, Reyes, aniversarios o despedidas.
 
 Preguntas frecuentes
 
-## Antes de arrancar
+## Preguntas frecuentes sobre la experiencia rally
 
-¿Necesito experiencia o licencia? No. Solo carnet de conducir en vigor. No hay parte teórica: el monitor te explica cada ejercicio en pista y te va corrigiendo, adaptándose a tu nivel.
+¿Necesito experiencia o licencia? No. No hace falta experiencia previa ni licencia federativa. No hay parte teórica: el monitor te explica cada ejercicio en pista y te va corrigiendo, adaptándose a tu nivel.
+¿Cuánto cuesta la experiencia rally? 299 € por persona. Incluye el curso de 4 horas, los coches de rally, el monitor en pista y el seguro de responsabilidad civil del día. Se paga online al reservar, con pago seguro.
 ¿Puedo regalar el curso sin elegir fecha? Sí. Elige «Regalar · fecha abierta» al reservar: pagas ahora y quien lo recibe escoge el día y el turno que quiera entre las fechas disponibles. El precio es el mismo, 299 €.
 ¿Cuánto dura? 4 horas de práctica. Hay tres turnos: sábado 23 de enero por la mañana y por la tarde, y domingo 24 por la mañana. Las dos primeras, ejercicios por zonas; las dos últimas, circuito completo. Al confirmar tu plaza te enviamos el horario exacto.
 ¿Y si hace mal tiempo? Al ser una actividad al aire libre, por motivos meteorológicos o del estado de la pista el curso puede sufrir cambios de horario o de fecha. Somos exigentes con que el circuito esté en las condiciones apropiadas para que el curso se haga con total garantía de calidad. Si hay cambios, te avisamos y te ofrecemos otra fecha.
 ¿Qué pasa si mi turno no se completa? Si un turno no llega a completarse, te reubicamos en otro turno (de mañana o de tarde, u otro día) y te avisamos con antelación para que te venga bien.
 ¿Cuántas personas hay por turno? Trabajamos con grupos reducidos de máximo 16 participantes, para evitar largas esperas y aprovechar al máximo el tiempo de conducción. Disponemos de 4 coches: dos de tracción delantera y dos de propulsión trasera. Si un turno no llega a completarse, te reubicamos en otro turno.
-¿Qué incluye el precio? 299 € por persona: el curso de 4 horas, los coches, el monitor y el seguro de responsabilidad civil del día.
 ¿Es seguro? Los coches están equipados para competir, con arco de seguridad, arneses y extinción, y cada grupo va con su instructor. Además, el curso incluye seguro de responsabilidad civil para ese día.
-¿Dónde es? En el Circuito El Hito (Cuenca), un circuito de tierra a 1 hora de Madrid.
+¿Dónde es la experiencia rally? En el Circuito Liebre Racing - El Hito, un circuito de tierra en El Hito (Cuenca), a 1 hora de Madrid. Al confirmar tu plaza te enviamos la ubicación exacta y el horario de tu turno.
 ¿Puedo ir con amigos? Sí. Reserva una plaza por persona y dinos que queréis ir en el mismo grupo.
+¿Qué diferencia hay entre una experiencia rally y un curso de conducción deportiva? Un curso de conducción deportiva suele hacerse en un circuito de asfalto y se centra en trazadas y velocidad. La experiencia rally se hace sobre tierra, con poco agarre: aprendes a controlar el coche con los cambios de peso, el freno con pie izquierdo y el derrape, con coches de rally de tracción delantera y de propulsión trasera.
+¿Cuánto tiempo conduces de verdad? La experiencia dura 4 horas: 2 de ejercicios en 4 zonas, repitiendo cada uno entre 4 y 5 veces, y 2 de circuito completo. Con 4 coches y grupos de máximo 16 personas, las esperas son cortas.
+¿Sirve para empezar a competir en rallies? Sí, es el mejor primer paso: aprendes las técnicas básicas de rally antes de pensar en licencia o coche propio. Te lo contamos en [cómo empezar en los rallies](/blog-como-empezar-en-los-rallies/).
 
 Del blog
 
@@ -1801,15 +1664,25 @@ Del blog
 
 Guías escritas por el equipo del taller, con fuentes oficiales.
 
-COMPETICIÓN
+FORMACIÓN
 
-Competición · 6 min
+Formación · 7 min
 
-### Slalom de coches: qué es, cómo funciona y cómo empezar a competir
+### Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta
 
-Qué es el slalom de coches, cómo es una prueba (recorrido con conos, mangas y penalizaciones), qué coche y licencia necesitas y por qué es la mejor forma de empezar.
+Guía del curso de rally en tierra: qué es, para quién es, qué se aprende, cuánto cuesta y cómo elegir uno bueno. Con los turnos de la Rally Experience de Deyscom Motorsport del 23 y 24 de enero en el Circuito Liebre Racing - El Hito (Cuenca), a 1 hora de Madrid, y la opción de regalarlo con fecha abierta.
 
-Néstor Aguado · 23 de octubre de 2026
+Néstor Aguado · 2 de diciembre de 2026
+
+FORMACIÓN
+
+Formación · 7 min
+
+### Técnicas de conducción en tierra: las 6 claves que se aprenden en un curso de rally
+
+Las técnicas básicas de la conducción en tierra explicadas por un equipo de rally: mirada, cambios de peso, freno con pie izquierdo, control del sobreviraje, tracción delantera frente a propulsión trasera y cómo frenar y trazar en tierra. Y dónde practicarlas con seguridad cerca de Madrid.
+
+Néstor Aguado · 2 de diciembre de 2026
 
 COMPETICIÓN
 
@@ -1821,23 +1694,9 @@ Guía práctica para correr tu primer rally en España: qué licencia necesitas,
 
 Néstor Aguado · 12 de octubre de 2026
 
-COMPETICIÓN
+## Reserva tu experiencia rally
 
-Competición · 8 min
-
-### Coche de rally: qué es, categorías (Rally1 a Rally5) y cómo elegir uno
-
-Qué es un coche de rally, en qué se diferencia de uno de calle, las categorías FIA de Rally1 a Rally5, qué lleva por dentro y cómo elegir uno para empezar.
-
-Néstor Aguado · 23 de octubre de 2026
-
-También te puede gustar
-
-## Otra forma de acelerar
-
-## ¿Te atreves?
-
-Plazas limitadas por turno. Elige fecha y reserva en un minuto.
+Plazas limitadas por turno. Elige fecha y reserva en un minuto, o regálala con fecha abierta.
 
 Ver fechas
 WhatsApp
@@ -2085,7 +1944,7 @@ Respuesta rápida El Winter Endurance 2026 es una carrera de resistencia para tu
 Rally Experience · Curso de rally en tierra
 Pilota un coche de rally de verdad
 
-23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+23 o 24 de enero Liebre Racing - El Hito (Cuenca) · a 1 h de Madrid
 
 Reservar plaza · 299 € Regalar
 
@@ -2242,7 +2101,7 @@ Respuesta rápida En la clasificación final del Rallye Comunidad de Madrid – 
 Rally Experience · Curso de rally en tierra
 Pilota un coche de rally de verdad
 
-23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+23 o 24 de enero Liebre Racing - El Hito (Cuenca) · a 1 h de Madrid
 
 Reservar plaza · 299 € Regalar
 
@@ -2443,7 +2302,7 @@ Respuesta rápida Los tiempos online de todos los participantes del Rallye Comun
 Rally Experience · Curso de rally en tierra
 Pilota un coche de rally de verdad
 
-23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+23 o 24 de enero Liebre Racing - El Hito (Cuenca) · a 1 h de Madrid
 
 Reservar plaza · 299 € Regalar
 
@@ -2644,19 +2503,19 @@ Formación · 7 min de lectura
 
 # Curso de rally en tierra cerca de Madrid
 
-Guía del curso de rally en tierra: qué es, para quién es, qué se aprende, cuánto cuesta y cómo elegir uno bueno. Con los turnos de la Rally Experience de Deyscom Motorsport del 23 y 24 de enero en el Circuito El Hito (Cuenca), a 1 hora de Madrid, y la opción de regalarlo con fecha abierta.
+Guía del curso de rally en tierra: qué es, para quién es, qué se aprende, cuánto cuesta y cómo elegir uno bueno. Con los turnos de la Rally Experience de Deyscom Motorsport del 23 y 24 de enero en el Circuito Liebre Racing - El Hito (Cuenca), a 1 hora de Madrid, y la opción de regalarlo con fecha abierta.
 
 NA
 Néstor Aguado Fundador y propietario de Deyscom Motorsport
 Publicado el 2 de diciembre de 2026 · Actualizado el 16 de diciembre de 2026 · Edición: Héctor Guzmán
 
 Peugeot 206 de Deyscom Motorsport derrapando en una curva de tierra con público
-Respuesta rápida Un curso de rally en tierra es una jornada práctica en la que conduces coches de rally sobre una pista de tierra, con monitores que te enseñan a controlar el coche cuando desliza. No necesitas experiencia , solo carnet. Cerca de Madrid, la Rally Experience de Deyscom Motorsport se hace en el Circuito El Hito (Cuenca) , a 1 hora de Madrid, el sábado 23 o el domingo 24 de enero , por 299 € con seguro incluido. También se puede regalar con fecha abierta .
+Respuesta rápida Un curso de rally en tierra es una jornada práctica en la que conduces coches de rally sobre una pista de tierra, con monitores que te enseñan a controlar el coche cuando desliza. No necesitas experiencia , solo carnet. Cerca de Madrid, la Rally Experience de Deyscom Motorsport se hace en el Circuito Liebre Racing - El Hito (Cuenca) , a 1 hora de Madrid, el sábado 23 o el domingo 24 de enero , por 299 € con seguro incluido. También se puede regalar con fecha abierta .
 
 Rally Experience · Curso de rally en tierra
 Pilota un coche de rally de verdad
 
-23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+23 o 24 de enero Liebre Racing - El Hito (Cuenca) · a 1 h de Madrid
 
 Reservar plaza · 299 € Regalar
 
@@ -2676,7 +2535,7 @@ La tierra es la mejor escuela de conducción: con menos agarre, todo pasa más d
 Un coche de rally sobre tierra: menos agarre, más técnica y mucha diversión.
 
 ## Para quién es un curso de rally
-Un buen curso de rally en tierra está pensado para cualquiera con carnet de conducir en vigor . No hace falta experiencia previa ni licencia de competición.
+Un buen curso de rally en tierra está pensado para cualquier aficionado : no hace falta experiencia previa ni licencia de competición.
 
 Aficionados al motor que siempre han querido saber qué se siente dentro de un coche de rally.
 Futuros pilotos que quieren dar el primer paso antes de pensar en licencia o coche propio. Te lo contamos en cómo empezar en los rallies .
@@ -2709,9 +2568,9 @@ Seguro de responsabilidad civil incluido.
 
 Próximas fechas: elige tu turno
 
-Día Turno Lugar Sábado 23 de enero Mañana Circuito El Hito (Cuenca) Sábado 23 de enero Tarde Circuito El Hito (Cuenca) Domingo 24 de enero Mañana Circuito El Hito (Cuenca)
+Día Turno Lugar Sábado 23 de enero Mañana Circuito Liebre Racing - El Hito (Cuenca) Sábado 23 de enero Tarde Circuito Liebre Racing - El Hito (Cuenca) Domingo 24 de enero Mañana Circuito Liebre Racing - El Hito (Cuenca)
 
-El Circuito El Hito está a 1 hora de Madrid . Reserva tu plaza en la Rally Experience .
+El Circuito Liebre Racing - El Hito está a 1 hora de Madrid . Reserva tu plaza en la Rally Experience .
 
 ## Cuánto cuesta un curso de rally en tierra
 El precio de un curso de rally en tierra depende sobre todo de cuatro cosas: cuánto tiempo conduces de verdad , qué coches usas , cuántas personas hay por monitor y si el seguro está incluido . Antes de comparar precios, compara eso.
@@ -2746,8 +2605,8 @@ El regalo que no se olvida: pilotar un coche de rally de verdad.
 
 ## Preguntas frecuentes
 
-¿Necesito experiencia para hacer un curso de rally en tierra? No. Solo necesitas carnet de conducir en vigor. Los monitores te explican cada ejercicio en pista y se adaptan a tu nivel.
-¿Dónde hay un curso de rally en tierra cerca de Madrid? La Rally Experience de Deyscom Motorsport se hace en el Circuito El Hito (Cuenca), a 1 hora de Madrid.
+¿Necesito experiencia para hacer un curso de rally en tierra? No. No hace falta experiencia previa ni licencia de competición. Los monitores te explican cada ejercicio en pista y se adaptan a tu nivel.
+¿Dónde hay un curso de rally en tierra cerca de Madrid? La Rally Experience de Deyscom Motorsport se hace en el Circuito Liebre Racing - El Hito (Cuenca), a 1 hora de Madrid.
 ¿Cuándo es el próximo curso de rally? El sábado 23 de enero (turno de mañana o de tarde) y el domingo 24 de enero (turno de mañana), con un máximo de 16 participantes por turno.
 ¿Cuánto cuesta el curso de rally en tierra? La Rally Experience cuesta 299 € por persona, con los coches, los monitores y el seguro de responsabilidad civil incluidos.
 ¿Se puede regalar un curso de rally? Sí. Al reservar eliges «Regalar · fecha abierta», pagas online y la persona que lo recibe elige día y turno entre las fechas disponibles.
@@ -2827,12 +2686,12 @@ Néstor Aguado Fundador y propietario de Deyscom Motorsport
 Publicado el 2 de diciembre de 2026 · Actualizado el 16 de diciembre de 2026 · Edición: Héctor Guzmán
 
 BMW E36 de Deyscom Motorsport derrapando entre el polvo a contraluz en un tramo de tierra
-Respuesta rápida Conducir en tierra exige mirar lejos , usar los cambios de peso para que el coche gire, frenar en recto y dejar que el coche deslice de forma controlada. En tracción delantera se usa el freno con pie izquierdo para colocar el coche; en propulsión trasera se controla el sobreviraje con gas y contravolante. La mejor forma de aprenderlo es en un circuito cerrado con monitores, como en la Rally Experience de Deyscom Motorsport, el 23 o 24 de enero en el Circuito El Hito (Cuenca), a 1 h de Madrid.
+Respuesta rápida Conducir en tierra exige mirar lejos , usar los cambios de peso para que el coche gire, frenar en recto y dejar que el coche deslice de forma controlada. En tracción delantera se usa el freno con pie izquierdo para colocar el coche; en propulsión trasera se controla el sobreviraje con gas y contravolante. La mejor forma de aprenderlo es en un circuito cerrado con monitores, como en la Rally Experience de Deyscom Motorsport, el 23 o 24 de enero en el Circuito Liebre Racing - El Hito (Cuenca), a 1 h de Madrid.
 
 Rally Experience · Curso de rally en tierra
 Pilota un coche de rally de verdad
 
-23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+23 o 24 de enero Liebre Racing - El Hito (Cuenca) · a 1 h de Madrid
 
 Reservar plaza · 299 € Regalar
 
@@ -2906,7 +2765,7 @@ Ejercicios por zonas para practicar cada técnica varias veces.
 Vueltas al circuito completo para juntarlo todo.
 Monitores en pista , grupos reducidos (máximo 16 por turno) y seguro incluido .
 
-Próximas fechas en el Circuito El Hito (Cuenca), a 1 h de Madrid:
+Próximas fechas en el Circuito Liebre Racing - El Hito (Cuenca), a 1 h de Madrid:
 
 Día Turno Sábado 23 de enero Mañana o tarde Domingo 24 de enero Mañana
 
@@ -2917,7 +2776,7 @@ Reserva tu plaza en la Rally Experience por 299 € , o regálala con fecha abie
 ¿Qué es el freno con pie izquierdo? Es una técnica de rally que consiste en frenar con el pie izquierdo sin soltar el acelerador. Carga el eje delantero y ayuda a girar a un coche de tracción delantera sin que pierda tracción.
 ¿Cómo se controla un derrape en tierra? Mirando hacia la salida de la curva, girando el volante hacia el lado al que se va la trasera (contravolante) y dosificando el acelerador con suavidad.
 ¿Es más fácil conducir en tierra un tracción delantera o una propulsión trasera? La tracción delantera es más estable y fácil para empezar. La propulsión trasera es más exigente porque tiende a derrapar de cola, pero es la que más se disfruta cuando la dominas.
-¿Dónde puedo practicar conducción en tierra cerca de Madrid? En la Rally Experience de Deyscom Motorsport, en el Circuito El Hito (Cuenca), a 1 hora de Madrid. Próximos turnos: sábado 23 de enero por la mañana o por la tarde y domingo 24 por la mañana.
+¿Dónde puedo practicar conducción en tierra cerca de Madrid? En la Rally Experience de Deyscom Motorsport, en el Circuito Liebre Racing - El Hito (Cuenca), a 1 hora de Madrid. Próximos turnos: sábado 23 de enero por la mañana o por la tarde y domingo 24 por la mañana.
 
 ## Fuentes y referencias
 
@@ -2944,7 +2803,7 @@ Formación · 7 min
 
 ### Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta
 
-Guía del curso de rally en tierra: qué es, para quién es, qué se aprende, cuánto cuesta y cómo elegir uno bueno. Con los turnos de la Rally Experience de Deyscom Motorsport del 23 y 24 de enero en el Circuito El Hito (Cuenca), a 1 hora de Madrid, y la opción de regalarlo con fecha abierta.
+Guía del curso de rally en tierra: qué es, para quién es, qué se aprende, cuánto cuesta y cómo elegir uno bueno. Con los turnos de la Rally Experience de Deyscom Motorsport del 23 y 24 de enero en el Circuito Liebre Racing - El Hito (Cuenca), a 1 hora de Madrid, y la opción de regalarlo con fecha abierta.
 
 Néstor Aguado · 2 de diciembre de 2026
 
@@ -2999,7 +2858,7 @@ Respuesta rápida El Rallye Comunidad de Madrid – Colmenar Viejo 2026 se corre
 Rally Experience · Curso de rally en tierra
 Pilota un coche de rally de verdad
 
-23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+23 o 24 de enero Liebre Racing - El Hito (Cuenca) · a 1 h de Madrid
 
 Reservar plaza · 299 € Regalar
 
@@ -3096,7 +2955,7 @@ En diciembre toca abrigo y paraguas: el asfalto de la sierra puede estar mojado.
 
 ### ¿Y si en vez de mirarlo quieres pilotarlo?
 
-Si después de ver el rallye te quedas con ganas de ponerte al volante, en la Rally Experience, nuestro curso de rally en tierra pilotas coches de rally de verdad en el Circuito El Hito (Cuenca), a 1 h de Madrid, con monitores en pista y sin necesidad de experiencia. Próximos turnos: sábado 23 de enero (mañana o tarde) y domingo 24 de enero (mañana). Y si buscas un regalo para Reyes, también puedes regalar la Rally Experience con fecha abierta .
+Si después de ver el rallye te quedas con ganas de ponerte al volante, en la Rally Experience, nuestro curso de rally en tierra pilotas coches de rally de verdad en el Circuito Liebre Racing - El Hito (Cuenca), a 1 h de Madrid, con monitores en pista y sin necesidad de experiencia. Próximos turnos: sábado 23 de enero (mañana o tarde) y domingo 24 de enero (mañana). Y si buscas un regalo para Reyes, también puedes regalar la Rally Experience con fecha abierta .
 
 ## Inscripciones para equipos
 Las inscripciones están abiertas en la plataforma de inscripciones de la FMA (fma-fedeauto.podiumsoft.info). Para dudas, la organización atiende en deportivo@fmautomovilismo.com y en el 913 646 319 , de lunes a viernes de 10:00 a 14:00.
@@ -3116,7 +2975,7 @@ Dorsal, patrocinadores y a por el tramo.
 ¿Dónde se puede ver la salida del rallye? La salida protocolaria es el viernes 11 de diciembre a las 20:30 en la Plaza del Pueblo de Colmenar Viejo. El sábado, la llegada del primer coche es a las 21:10 y la entrega de trofeos a las 21:50, en el mismo sitio.
 ¿Corre Deyscom Motorsport en el Rallye Comunidad de Madrid? Sí. Deyscom Motorsport toma la salida con el Citroën AX y con Juan Álvaro Filip al volante, un piloto madrileño que corrió muchos años con el equipo.
 ¿Quién es Juan Álvaro Filip? Un piloto de rallyes madrileño que corrió muchos años con Deyscom Motorsport. Fue décimo en el Rallye de Ávila 2012 en su cuarto rally, subió al podio de la Mitsubishi Evo Cup en 2015 con un Lancer Evo X y dominó la Dacia Sandero Rallye Cup en el Rallye Sierra Morena 2016.
-¿Dónde puedo pilotar un coche de rally cerca de Madrid? En la Rally Experience de Deyscom Motorsport, un curso de rally en tierra en el Circuito El Hito (Cuenca), a 1 hora de Madrid, sin experiencia previa. Próximos turnos: sábado 23 de enero (mañana o tarde) y domingo 24 de enero (mañana). También se puede regalar con fecha abierta.
+¿Dónde puedo pilotar un coche de rally cerca de Madrid? En la Rally Experience de Deyscom Motorsport, un curso de rally en tierra en el Circuito Liebre Racing - El Hito (Cuenca), a 1 hora de Madrid, sin experiencia previa. Próximos turnos: sábado 23 de enero (mañana o tarde) y domingo 24 de enero (mañana). También se puede regalar con fecha abierta.
 
 ## Fuentes y referencias
 
@@ -3199,7 +3058,7 @@ Respuesta rápida El II Slalom Ciudad del Automóvil de Leganés se corrió el s
 Rally Experience · Curso de rally en tierra
 Pilota un coche de rally de verdad
 
-23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+23 o 24 de enero Liebre Racing - El Hito (Cuenca) · a 1 h de Madrid
 
 Reservar plaza · 299 € Regalar
 
@@ -3389,7 +3248,7 @@ Respuesta rápida El Circuito del Jarama está en San Sebastián de los Reyes (M
 Rally Experience · Curso de rally en tierra
 Pilota un coche de rally de verdad
 
-23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+23 o 24 de enero Liebre Racing - El Hito (Cuenca) · a 1 h de Madrid
 
 Reservar plaza · 299 € Regalar
 
@@ -3519,7 +3378,7 @@ Respuesta rápida Un coche de rally es un coche derivado de serie y preparado pa
 Rally Experience · Curso de rally en tierra
 Pilota un coche de rally de verdad
 
-23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+23 o 24 de enero Liebre Racing - El Hito (Cuenca) · a 1 h de Madrid
 
 Reservar plaza · 299 € Regalar
 
@@ -3659,7 +3518,7 @@ Respuesta rápida El precio de pintar un coche depende sobre todo de cuánta pre
 Rally Experience · Curso de rally en tierra
 Pilota un coche de rally de verdad
 
-23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+23 o 24 de enero Liebre Racing - El Hito (Cuenca) · a 1 h de Madrid
 
 Reservar plaza · 299 € Regalar
 
@@ -3784,7 +3643,7 @@ Respuesta rápida En España, cualquier modificación que altere las caracterís
 Rally Experience · Curso de rally en tierra
 Pilota un coche de rally de verdad
 
-23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+23 o 24 de enero Liebre Racing - El Hito (Cuenca) · a 1 h de Madrid
 
 Reservar plaza · 299 € Regalar
 
@@ -3911,7 +3770,7 @@ Respuesta rápida El slalom de coches es una disciplina de automovilismo en la q
 Rally Experience · Curso de rally en tierra
 Pilota un coche de rally de verdad
 
-23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+23 o 24 de enero Liebre Racing - El Hito (Cuenca) · a 1 h de Madrid
 
 Reservar plaza · 299 € Regalar
 
@@ -4043,7 +3902,7 @@ Respuesta rápida Un banco de potencia mide la potencia y el par reales de un co
 Rally Experience · Curso de rally en tierra
 Pilota un coche de rally de verdad
 
-23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+23 o 24 de enero Liebre Racing - El Hito (Cuenca) · a 1 h de Madrid
 
 Reservar plaza · 299 € Regalar
 
@@ -4167,7 +4026,7 @@ Respuesta rápida Para correr tu primer rally en España necesitas cuatro cosas:
 Rally Experience · Curso de rally en tierra
 Pilota un coche de rally de verdad
 
-23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+23 o 24 de enero Liebre Racing - El Hito (Cuenca) · a 1 h de Madrid
 
 Reservar plaza · 299 € Regalar
 
@@ -4326,7 +4185,7 @@ Respuesta rápida Un restomod combina restauración y modificación : conserva e
 Rally Experience · Curso de rally en tierra
 Pilota un coche de rally de verdad
 
-23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+23 o 24 de enero Liebre Racing - El Hito (Cuenca) · a 1 h de Madrid
 
 Reservar plaza · 299 € Regalar
 
@@ -4447,7 +4306,7 @@ Respuesta rápida El copiloto de rally guía al piloto cantando las notas del tr
 Rally Experience · Curso de rally en tierra
 Pilota un coche de rally de verdad
 
-23 o 24 de enero Circuito El Hito · a 1 h de Madrid
+23 o 24 de enero Liebre Racing - El Hito (Cuenca) · a 1 h de Madrid
 
 Reservar plaza · 299 € Regalar
 
@@ -4521,7 +4380,7 @@ Formación · 7 min
 
 ### Curso de rally en tierra cerca de Madrid: qué es, qué aprendes y cuánto cuesta
 
-Guía del curso de rally en tierra: qué es, para quién es, qué se aprende, cuánto cuesta y cómo elegir uno bueno. Con los turnos de la Rally Experience de Deyscom Motorsport del 23 y 24 de enero en el Circuito El Hito (Cuenca), a 1 hora de Madrid, y la opción de regalarlo con fecha abierta.
+Guía del curso de rally en tierra: qué es, para quién es, qué se aprende, cuánto cuesta y cómo elegir uno bueno. Con los turnos de la Rally Experience de Deyscom Motorsport del 23 y 24 de enero en el Circuito Liebre Racing - El Hito (Cuenca), a 1 hora de Madrid, y la opción de regalarlo con fecha abierta.
 
 Néstor Aguado · 2 de diciembre de 2026
 

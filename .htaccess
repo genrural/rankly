@@ -15,7 +15,8 @@ RewriteRule ^(_headers|_redirects|netlify\.toml|requirements\.txt)$ - [F,L]
 
 # Redirecciones 301 de la web antigua → nueva (una línea por URL antigua; ver README → IONOS)
 # RewriteRule ^antigua-url/?$ https://deyscom.com/competicion/ [R=301,L,NC]
-RewriteRule ^experiencia-rally-eurocem(\.html|/)?$ https://deyscom.com/experiencias/ [R=301,L]
+# Experiencia rally: /ds-pilot-course/ y /experiencias/ se unificaron en /experiencia-rally/ (los parámetros UTM de las campañas se conservan)
+RewriteRule ^(ds-pilot-course|experiencias|experiencia-rally-eurocem)(\.html|/)?$ https://deyscom.com/experiencia-rally/ [R=301,L,NC]
 RewriteRule ^camiseta-edicion-especial-el-molar-2026(\.html|/)?$ https://deyscom.com/tienda/ [R=301,L]
 RewriteRule ^blog-tiempos-online-rally-comunidad-de-madrid-2026(\.html|/)?$ https://deyscom.com/blog-tiempos-online-rallye-comunidad-de-madrid-2026/ [R=301,L]
 
@@ -27,7 +28,7 @@ RewriteRule ^(taller|preparacion|preparaciones|taller-competicion|coches-de-comp
 RewriteRule ^(chapa-y-pintura|chapa|carroceria)/?$ https://deyscom.com/pintura/ [R=301,L,NC]
 RewriteRule ^(restauracion|restauraciones|clasicos)/?$ https://deyscom.com/restomod/ [R=301,L,NC]
 RewriteRule ^(banco|dinamometro|potencia)/?$ https://deyscom.com/banco-de-potencia/ [R=301,L,NC]
-RewriteRule ^(cursos|curso|experiencia|rally-experience|alquiler|alquiler-coches)/?$ https://deyscom.com/experiencias/ [R=301,L,NC]
+RewriteRule ^(cursos|curso|curso-de-rally|curso-rally|experiencia|experiencias-rally|rally-experience|alquiler|alquiler-coches)/?$ https://deyscom.com/experiencia-rally/ [R=301,L,NC]
 RewriteRule ^(shop|productos|merchandising|coches-en-venta|venta)/?$ https://deyscom.com/tienda/ [R=301,L,NC]
 RewriteRule ^(noticias|news|actualidad)/?$ https://deyscom.com/blog/ [R=301,L,NC]
 

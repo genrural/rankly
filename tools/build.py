@@ -177,7 +177,7 @@ NAV = [
     ("restomod.html", "Restomod"),
     ("pintura.html", "Chapa y pintura"),
     ("banco-de-potencia.html", "Banco de potencia"),
-    ("experiencias.html", "Experiencias"),
+    ("experiencia-rally.html", "Experiencia rally"),
 ]
 FOOTER_NAV = NAV + [("tienda.html", "Tienda online"), ("nosotros.html", "Nosotros"), ("contacto.html", "Contacto")]
 
@@ -225,7 +225,7 @@ ORG_LD = {
     "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": n, "url": f"{SITE}/{u}"}} for n, u in (
         ("Preparación de coches de rally y competición", "competicion.html"), ("Restomod y restauración de coches clásicos", "restomod.html"),
         ("Pintura de coches en cabina", "pintura.html"), ("Banco de potencia", "banco-de-potencia.html"),
-        ("Rally Experience: curso de conducción de rally en tierra", "ds-pilot-course.html"),)],
+        ("Experiencia rally: curso de conducción de rally en tierra cerca de Madrid", "ds-pilot-course.html"),)],
     "foundingDate": "2011",
     "slogan": "Hechos para correr. Pensados para ti.",
     "geo": {"@type": "GeoCoordinates", "latitude": 40.8277, "longitude": -3.5381},
@@ -429,7 +429,6 @@ MENU_CAPTION = {
 def subnav():
     """Submenús del menú principal (se calculan en tiempo de ejecución)."""
     return {
-        "experiencias.html": ([(f"{k}.html", e["name"], e["kicker"].split(" · ")[-1].capitalize() + " · Circuito El Hito") for k, e in pub_events().items()], "Ver todas las fechas"),
     }
 
 
@@ -490,7 +489,7 @@ def header(slug):
 
 def footer():
     col1 = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV[:4])
-    col2 = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in [("experiencias.html", "Experiencias")] + [(f"{k}.html", e["name"]) for k, e in pub_events().items()]
+    col2 = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in [("experiencia-rally.html", "Experiencia rally"), ("experiencia-rally.html#regalo", "Regalar una experiencia rally")]
                    + [("tienda.html", "Tienda"), ("tienda.html#coches", "Coches en venta"), ("blog.html", "Blog")])
     return f"""</main>
 <footer class="footer">
@@ -590,13 +589,13 @@ PARENTS = {
     "ds-pilot-weekend-slalom": [("experiencias.html", "Experiencias")], "ds-copilot-course": [("cursos.html", "Cursos")],
     "alquiler-coche-de-rally": [("competicion.html", "Competición")], "coches-de-rally-en-venta": [("competicion.html", "Competición")],
     "contacto": [], "blog": [],
-    "experiencia-rally-eurocem": [("experiencias.html", "Experiencias")], "ds-pilot-course": [("experiencias.html", "Experiencias")],
+    "experiencia-rally-eurocem": [], "ds-pilot-course": [],
 }
 CRUMB_NAME = {"competicion": "Competición", "restomod": "Restomod", "pintura": "Pintura", "banco-de-potencia": "Banco de potencia",
               "experiencias": "Experiencias", "cursos": "Cursos", "tienda": "Tienda online", "nosotros": "Nosotros",
               "ds-pilot-weekend-circuit": "Circuit", "ds-pilot-weekend-rally": "Rally", "ds-pilot-weekend-slalom": "Slalom",
               "ds-copilot-course": "DS Copilot Course", "contacto": "Contacto", "blog": "Blog", "alquiler-coche-de-rally": "Alquiler de coche de rally", "coches-de-rally-en-venta": "Coches en venta",
-              "experiencia-rally-eurocem": "Experiencia Rally Eurocem", "ds-pilot-course": "Rally Experience"}
+              "experiencia-rally-eurocem": "Experiencia Rally Eurocem", "ds-pilot-course": "Experiencia rally"}
 
 
 def crumbs_html(slug):
@@ -1476,14 +1475,14 @@ EVENTS = {
         teaser="Jornada de rally sobre tierra con Eurocem Morteros: 5 ejercicios puntuables, equipos y comida con barra libre.",
         hero="peugeot-206-deyscom-rally-frontal-pilotos", card="bmw-e36-deyscom-salida-tramo-rally", intro_img="peugeot-206-rally-tierra-deyscom-motorsport",
         lines=["Conduce,", "<span class='pink'>aprende,</span>", "<span class='outline'>disfruta</span>"],
-        lead="Jornada de conducción deportiva sobre tierra en el Circuito El Hito (Cuenca) con BMW E36 y Peugeot 206 preparados para competición: 5 ejercicios puntuables por equipos, monitores y comida con barra libre.",
-        chips=["Viernes 4 de diciembre", "Circuito El Hito · Cuenca", "299 €"],
-        keywords="experiencia rally, conducir coche de rally, experiencia rally Cuenca, Circuito El Hito, jornada conducción tierra, Eurocem Morteros",
+        lead="Jornada de conducción deportiva sobre tierra en el Circuito Liebre Racing - El Hito (Cuenca) con BMW E36 y Peugeot 206 preparados para competición: 5 ejercicios puntuables por equipos, monitores y comida con barra libre.",
+        chips=["Viernes 4 de diciembre", "Liebre Racing - El Hito · Cuenca", "299 €"],
+        keywords="experiencia rally, conducir coche de rally, experiencia rally Cuenca, Circuito Liebre Racing - El Hito, jornada conducción tierra, Eurocem Morteros",
         partner=("Eurocem Morteros", "eurocem-morteros.png"), organizers=["Deyscom Motorsport", "Liebre Racing"],
         poster="cartel-experiencia-rally-eurocem-4-diciembre", teams=True, intro="", ejercicios=[], incluye=[],
         team_size=5, team_note="cada uno con su color y su camiseta personalizada", duration="", staff="Monitores especializados",
         stats=[("4", "coches de rally"), ("5", "ejercicios puntuables"), ("20", "plazas por turno"), ("4", "equipos")], tee=True,
-        day=[("Bienvenida", "Llegas al Circuito El Hito, recoges tu camiseta y conoces a tu equipo.", "equipo-deyscom-motorsport-atardecer"),
+        day=[("Bienvenida", "Llegas al Circuito Liebre Racing - El Hito, recoges tu camiseta y conoces a tu equipo.", "equipo-deyscom-motorsport-atardecer"),
              ("Briefing", "Seguridad, coches y reglas del juego: así se puntúa cada ejercicio.", "piloto-copiloto-rally-interior-coche-competicion"),
              ("Control y frenada", "Derrapes, transferencias de peso, freno de mano y trazadas sobre tierra.", "peugeot-206-rally-tierra-deyscom-motorsport"),
              ("Slalom y cambio de coche", "Precisión entre conos y la diferencia entre tracción delantera y propulsión.", "bmw-e36-rally-tierra-contraluz-deyscom"),
@@ -1494,7 +1493,7 @@ EVENTS = {
                  ("peugeot-206-deyscom-tramo-rally-vista-panoramica", "Paisaje de rally"), ("bmw-e36-rally-tierra-deyscom-motorsport", "BMW E36 en el aire")],
     ),
     "ds-pilot-course": dict(
-        name="Rally Experience", short="Rally Experience", intro_title="La Experiencia <span class='pink'>Rally</span> Deyscom", kicker="Curso de conducción · 23 y 24 de enero", tag="23-24 ene · Cuenca",
+        name="Rally Experience", short="Rally Experience", intro_title="¿En qué consiste la experiencia <span class='pink'>rally</span>?", kicker="Curso de conducción · 23 y 24 de enero", tag="23-24 ene · Cuenca",
         teaser="Curso de rally de 4 horas sobre tierra: dos coches de tracción delantera y dos de propulsión trasera, instructor por grupo y grupos reducidos.",
         hero="rally-experience-peugeot-206-derrape-tierra", card="peugeot-206-deyscom-curva-tramo-rally-paisaje", intro_img="bmw-e36-rally-tierra-contraluz-deyscom",
         lines=["Aprende", "<span class='pink'>a pilotar</span>", "<span class='outline'>en tierra</span>"],
@@ -1589,8 +1588,8 @@ def gift_block(slug):
   <div class="container gift__inner">
     <div class="gift__copy reveal">
       <span class="eyebrow">Tarjeta regalo</span>
-      <h2>Regala la Rally Experience <span class="outline">con fecha abierta</span></h2>
-      <p class="lead">Un regalo para quien vive el motor: 4 horas al volante de coches de rally sobre tierra, con monitor y en el Circuito El Hito. Sin preocuparte por el calendario.</p>
+      <h2>Regala una experiencia rally <span class="outline">con fecha abierta</span></h2>
+      <p class="lead">Un regalo para quien vive el motor: 4 horas al volante de coches de rally sobre tierra, con monitor y en el Circuito Liebre Racing - El Hito. Sin preocuparte por el calendario.</p>
       <ol class="gift__steps">{ol}</ol>
       <div class="btn-row mt-2"><a class="btn" href="ds-pilot-course.html#regalar">{I['gift']} Regalar la experiencia</a><a class="btn btn--ghost" data-wa="un regalo de la Rally Experience" data-loc="regalo" href="#">{I['wa']} Consultar por WhatsApp</a></div>
     </div>
@@ -1598,7 +1597,7 @@ def gift_block(slug):
       <div class="gcard">
         <div class="gcard__top">{logo_svg("gcard__logo", label=False)}<span class="gcard__tag">Tarjeta regalo</span></div>
         <div class="gcard__mid"><span class="gcard__kicker">Experiencia de conducción</span><b class="gcard__title">Rally <span>Experience</span></b>
-          <span class="gcard__sub">4 horas sobre tierra · Circuito El Hito</span></div>
+          <span class="gcard__sub">4 horas sobre tierra · Liebre Racing - El Hito</span></div>
         <div class="gcard__bot"><div><small>Para</small><span class="gcard__line"></span></div><div class="gcard__price"><small>Fecha abierta</small><b>299 €</b></div></div>
       </div>
     </div>
@@ -1609,10 +1608,10 @@ def gift_block(slug):
 def book_info(slug):
     """Columna izquierda de la reserva: lo esencial del curso antes de pagar (sin repetir la lista de fechas)."""
     items = [("clock", "4 horas de conducción", "2 h de ejercicios en 4 zonas y 2 h de circuito completo."),
-             ("pin", "Circuito El Hito (Cuenca)", "A 1 hora de Madrid. Te enviamos el horario exacto al confirmar."),
+             ("pin", "Circuito Liebre Racing - El Hito (Cuenca)", "A 1 hora de Madrid. Te enviamos el horario exacto al confirmar."),
              ("car", "4 coches de rally", "2 de tracción delantera y 2 de propulsión trasera, con monitor en pista."),
              ("users", "Grupos reducidos", "Máximo 16 participantes por turno. Si un turno no se completa, te reubicamos en otro."),
-             ("shield", "Seguro incluido", "Seguro de responsabilidad civil del día. Solo necesitas carnet de conducir.")]
+             ("shield", "Seguro incluido", "Seguro de responsabilidad civil del día. No hace falta experiencia previa ni licencia federativa.")]
     li = "".join(f'<li><span class="ic">{I[ic]}</span><div><b>{t}</b><span>{d}</span></div></li>' for ic, t, d in items)
     return f"""<div class="book-info reveal">
         <span class="eyebrow">Antes de reservar</span>
@@ -1687,7 +1686,7 @@ def buy_dialog(eds):
 
 def event_ld(e):
     ev = EVENTS[e["experiencia"]]
-    lugar = e.get("lugar") or "Circuito El Hito (Cuenca)"
+    lugar = e.get("lugar") or "Circuito Liebre Racing - El Hito (Cuenca)"
     m = re.match(r"(.+?)\s*\((.+)\)", lugar)
     place, region = (m.group(1), m.group(2)) if m else (lugar, "")
     org = [{"@id": SITE + "/#organizacion"}] + [{"@type": "Organization", "name": n} for n in ev["organizers"] if n != "Deyscom Motorsport"]
@@ -1777,7 +1776,7 @@ def race_block(ev):
     return f"""<div class="race" data-race>
       <div class="race__intro reveal">
         <span class="eyebrow">Duelo en tierra</span>
-        <h2>Delantera <span class="pink">vs</span> <span class="outline">trasera</span></h2>
+        <h2>Juego: delantera <span class="pink">vs</span> <span class="outline">trasera</span></h2>
         <p class="lead mt-2"><strong>Tracción delantera contra propulsión trasera.</strong> Elige coche, espera a que se apaguen los semáforos y acelera. En el curso no tienes que elegir: <strong>conduces los dos</strong>.</p>
         <p class="tp-step"><b>1</b> Elige tu coche</p>
         <div class="race-cars" role="radiogroup" aria-label="Elige tu coche">{picks}</div>
@@ -1829,7 +1828,7 @@ def day_block(ev):
                      for i, (t, d, img) in enumerate(steps))
     return f"""<section class="section section--ink">
   <div class="container">
-    {section_head("Tu día", "Así se vive <span class='outline'>la jornada</span>", "Toca cada momento para ver qué te espera.")}
+    {section_head("Tu día", "¿Cómo es el día <span class='outline'>de la experiencia?</span>", "Toca cada momento para ver qué te espera.")}
     <div class="day reveal" data-dayplan>
       <div class="day__tabs" role="tablist" aria-label="Momentos de la jornada">{tabs}</div>
       <div class="day__progress" aria-hidden="true"><i data-day-bar></i></div>
@@ -1843,10 +1842,10 @@ def event_page(slug):
     ev = EVENTS[slug]
     eds = editions(slug)
     faqs = FAQ_OVERRIDE.get(slug) or []
-    lds = [breadcrumbs_ld(slug, ev["name"], ("experiencias.html", "Experiencias")), faq_ld(faqs)] + [event_ld(e) for e in eds]
+    lds = [breadcrumbs_ld(slug, CRUMB_NAME.get(slug, ev["name"])), faq_ld(faqs)] + [event_ld(e) for e in eds] + ([course_ld(slug, eds)] if slug == "ds-pilot-course" else [])
     html = head(ev["name"] + " | Deyscom Motorsport", ev["lead"][:160], slug, ev["name"], ev["hero"], lds, ev["keywords"]) + header(slug)
     html += hero(ev["kicker"], ev["lines"], ev["lead"], "299", ev["hero"], ev["chips"], ev["name"], ("Ver fechas y reservar", "#fechas")).replace('<section class="hero page-hero">', '<section class="hero page-hero hero--xp">', 1)
-    html += ticker(["Conduce", "Aprende", "Disfruta", "En equipo" if ev.get("teams") else "Delantera vs trasera", "Tracción delantera", "Propulsión trasera", "Circuito El Hito"], dark=True)
+    html += ticker(["Conduce", "Aprende", "Disfruta", "En equipo" if ev.get("teams") else "Delantera vs trasera", "Tracción delantera", "Propulsión trasera", "Liebre Racing - El Hito"], dark=True)
     html += xp_stats(ev, eds)
     ej = "".join(f'<article class="card reveal" data-delay="{i % 3}"><span class="ej-n">{i + 1}</span><h3>{t}</h3><p>{d}</p></article>'
                  for i, (t, d) in enumerate(ev["ejercicios"]))
@@ -1873,7 +1872,7 @@ def event_page(slug):
     others = "".join(event_card(s, x) for s, x in pub_events().items() if s != slug)
     html += f"""<section class="section" id="fechas">
   <div class="container">
-    {section_head("Fechas y plazas", "Elige día <span class='outline'>y turno</span>", "Elige turno o regálalo con fecha abierta, deja tus datos y paga en un minuto.")}
+    {section_head("Fechas y plazas", "Fechas de la experiencia rally: <span class='outline'>elige turno</span>", "Elige turno o regálalo con fecha abierta, deja tus datos y paga en un minuto.")}
     <div class="book-wrap">
       {book_left(slug)}
       {buy_dialog(eds)}
@@ -1881,22 +1880,23 @@ def event_page(slug):
   </div>
 </section>
 {gift_block(slug)}
-{facts_box(slug, "La jornada en datos")}
+{xp_answer(slug, eds)}
+{facts_box(slug, "La experiencia rally en datos")}
 <section class="section section--ink">
   <div class="container">
-    {split("¿En qué consiste?", ev.get("intro_title", "Tierra, <span class='pink'>derrapes</span> y cronómetro"), ev["intro"] + partner, "RALLY", ev["intro_img"], "Circuito El Hito · Cuenca")}
+    {split("Curso de rally en tierra", ev.get("intro_title", "Tierra, <span class='pink'>derrapes</span> y cronómetro"), ev["intro"] + partner, "RALLY", ev["intro_img"], "Liebre Racing - El Hito · Cuenca")}
   </div>
 </section>
 <section class="section">
   <div class="container">
-    {section_head("5 ejercicios puntuables" if ev.get("teams") else "5 ejercicios", "Lo que vas <span class='outline'>a hacer</span>", "Monitores especializados te acompañan y puntúan cada ejercicio." if ev.get("teams") else "Tu instructor te acompaña y te corrige en cada ejercicio.")}
+    {section_head("5 ejercicios puntuables" if ev.get("teams") else "5 ejercicios", "¿Qué aprendes en el <span class='outline'>curso de rally?</span>", "Monitores especializados te acompañan y puntúan cada ejercicio." if ev.get("teams") else "Tu instructor te acompaña y te corrige en cada ejercicio.")}
     <div class="cards ej-cards">{ej}</div>
   </div>
 </section>
 {day_block(ev)}
 <section class="section">
   <div class="container">
-    {section_head("Los coches", "Tracción delantera <span class='outline'>y propulsión</span>", "Coches de rally equipados para competir (arco de seguridad, arneses y extinción), preparados en nuestro taller de Torrelaguna.")}
+    {section_head("Los coches", "¿Con qué coches <span class='outline'>de rally conduces?</span>", "Coches de rally equipados para competir (arco de seguridad, arneses y extinción), preparados en nuestro taller de Torrelaguna.")}
     <div class="carpicks carpicks--static">{cars}</div>
   </div>
 </section>
@@ -1907,14 +1907,14 @@ def event_page(slug):
   <div class="container exp-layout">
     <div>
       <span class="eyebrow reveal">Qué incluye</span>
-      <h2 class="reveal">Lo que <span class="outline">incluye</span></h2>
+      <h2 class="reveal">¿Qué incluye <span class="outline">el precio?</span></h2>
       {includes_list(ev["incluye"])}
     </div>
     <aside class="buybox reveal">
       <span class="buybox__tag">{ev["short"]}</span>
       <h3>{ev["name"]}</h3>
       <div class="buybox__price"><small>Precio por persona</small><span>{money_eur(eds[0]["precio"]) if eds else "Consultar"}</span></div>
-      <ul class="buybox__list"><li>{I["cal"]} {" · ".join(dict.fromkeys(ed_date(x, False) for x in eds)) or "Próximamente"}</li><li>{I["pin"]} Circuito El Hito (Cuenca)</li><li>{I["users"]} Plazas limitadas por turno</li><li>{I["shield"]} {ev.get("staff", "Monitores especializados")}</li></ul>
+      <ul class="buybox__list"><li>{I["cal"]} {" · ".join(dict.fromkeys(ed_date(x, False) for x in eds)) or "Próximamente"}</li><li>{I["pin"]} Circuito Liebre Racing - El Hito (Cuenca)</li><li>{I["users"]} Plazas limitadas por turno</li><li>{I["shield"]} {ev.get("staff", "Monitores especializados")}</li></ul>
       <a class="btn btn--block" href="#fechas">{I["ticket"]} Elegir fecha y pagar</a>
       <a class="btn btn--wa btn--block mt-1" data-wa="{escape(ev['name'])}" data-loc="buybox" href="#">{I['wa']} Preguntar por WhatsApp</a>
     </aside>
@@ -1922,28 +1922,109 @@ def event_page(slug):
 </section>
 <section class="section">
   <div class="container">
-    {section_head("Así se vive", "Rally <span class='outline'>de verdad</span>", "Nuestros coches en carrera. Los mismos que conducirás tú.")}
+    {section_head("Galería", "Fotos de la experiencia <span class='outline'>rally en tierra</span>", "Nuestros coches de rally sobre tierra. Los mismos que conducirás tú.")}
     {gallery(ev.get("gallery", []), "RALLY")}
   </div>
 </section>
 {poster}
-{guides_section(slug)}
+{xp_compare(slug)}
+{xp_place(slug)}
+{guides_section(slug, "Guía rápida", "Lo que debes saber <span class='outline'>antes de reservar</span>")}
 <section class="section">
   <div class="container">
-    {section_head("Preguntas frecuentes", "Antes de <span class='outline'>arrancar</span>")}
+    {section_head("Preguntas frecuentes", "Preguntas frecuentes sobre la <span class='outline'>experiencia rally</span>")}
     {faq(faqs)}
   </div>
 </section>
 {related_section(slug)}
-<section class="section section--ink section--tight">
+{f"""<section class="section section--ink section--tight">
   <div class="container">
-    {section_head("También te puede gustar", "Otra forma <span class='outline'>de acelerar</span>")}
+    {section_head("También te puede gustar", "Más experiencias <span class='outline'>de conducción</span>")}
     <div class="exps exps--2">{others}</div>
   </div>
-</section>
-{mega_cta("¿Te <span class='outline'>atreves?</span>", "Plazas limitadas por turno. Elige fecha y reserva en un minuto.", ev["name"], ("Ver fechas", "#fechas"))}
+</section>""" if others else ""}
+{mega_cta("Reserva tu <span class='outline'>experiencia rally</span>", "Plazas limitadas por turno. Elige fecha y reserva en un minuto, o regálala con fecha abierta.", ev["name"], ("Ver fechas", "#fechas"))}
 """
     return event_cta(html + footer(), eds)
+
+
+MAPS_HITO = "https://www.google.com/maps/search/?api=1&query=Circuito+Liebre+Racing+El+Hito+Cuenca"
+
+
+def xp_answer(slug, eds):
+    """Respuesta rápida (la que citan Google y los asistentes de IA): qué es, dónde, cuánto, cuándo."""
+    if slug != "ds-pilot-course":
+        return ""
+    price = money_eur(eds[0]["precio"]) if eds else "299 €"
+    when = " y ".join(dict.fromkeys(ed_date(x, False) for x in eds)) if eds else "próximas fechas por anunciar"
+    return f"""<section class="section section--tight">
+  <div class="container">
+    <aside class="tldr reveal" aria-label="Respuesta rápida"><span class="tldr__lbl">{I['bolt']} ¿Qué es la experiencia rally de Deyscom?</span>
+      <p>Es un <strong>curso de conducción de rally sobre tierra de 4 horas</strong> en el <strong>Circuito Liebre Racing - El Hito (Cuenca)</strong>, a 1 hora de Madrid. Conduces <strong>coches de rally de tracción delantera y de propulsión trasera</strong> con un monitor que te corrige en pista, en grupos de máximo 16 personas. Cuesta <strong>{price} por persona</strong> con seguro incluido, no hace falta experiencia previa y se puede <strong>regalar con fecha abierta</strong>. Próximas fechas: {when}.</p>
+    </aside>
+  </div>
+</section>"""
+
+
+def xp_compare(slug):
+    """Tabla comparativa: experiencia rally en tierra frente a un curso de conducción deportiva en circuito de asfalto."""
+    if slug != "ds-pilot-course":
+        return ""
+    rows = [("Superficie", "Tierra: poco agarre, el coche se mueve y aprendes a controlarlo", "Asfalto: mucho agarre, se trabaja la trazada y la velocidad"),
+            ("Qué aprendes", "Cambios de peso, freno con pie izquierdo, derrape y control del sobreviraje", "Trazadas, puntos de frenada y conducción rápida y limpia"),
+            ("Coches", "Coches de rally de tracción delantera y de propulsión trasera", "Normalmente un deportivo o tu propio coche"),
+            ("Velocidad", "Moderada: el reto es el control, no la velocidad punta", "Alta: rectas y curvas rápidas"),
+            ("Para quién", "Quien quiere sentir un rally de verdad o empezar en los rallies", "Quien quiere rodar más rápido en tandas de circuito")]
+    tr = "".join(f'<tr><td><strong>{a}</strong></td><td data-l="Experiencia rally">{b}</td><td data-l="Curso en circuito">{c}</td></tr>' for a, b, c in rows)
+    return f"""<section class="section">
+  <div class="container">
+    {section_head("Compara", "¿Experiencia rally o curso de <span class='outline'>conducción deportiva?</span>", "Las dos son formación práctica al volante, pero no se parecen en nada. Así se diferencian:")}
+    <div class="table-wrap xp-compare reveal"><table>
+      <thead><tr><th></th><th>Experiencia rally en tierra (Deyscom)</th><th>Curso de conducción deportiva en circuito</th></tr></thead>
+      <tbody>{tr}</tbody></table></div>
+    <p class="muted mt-2">Si quieres rodar en asfalto, lee nuestra guía del <a class="pink" href="blog-circuito-del-jarama-tandas.html">Circuito del Jarama y sus tandas</a>. Si lo tuyo es la tierra, también te contamos las <a class="pink" href="blog-tecnicas-conduccion-en-tierra.html">técnicas de conducción en tierra</a>.</p>
+  </div>
+</section>"""
+
+
+def xp_place(slug):
+    """Dónde es: el circuito, cómo llegar desde Madrid y a quién está dirigida."""
+    if slug != "ds-pilot-course":
+        return ""
+    items = [("pin", "Circuito Liebre Racing - El Hito", "Circuito de tierra en El Hito (Cuenca), con zonas de ejercicios y un trazado completo para dar vueltas."),
+             ("car", "A 1 hora de Madrid", "Muy cómodo desde Madrid, Guadalajara o Cuenca capital. Al confirmar tu plaza te enviamos la ubicación exacta y el horario."),
+             ("users", "Para cualquier conductor", "No hace falta experiencia previa ni licencia federativa: el monitor adapta cada ejercicio a tu nivel."),
+             ("gift", "También para regalar", "Cumpleaños, Reyes, aniversarios o despedidas: regálala con fecha abierta y que elija el día.")]
+    li = "".join(f'<li><span class="ic">{I[ic]}</span><div><b>{t}</b><span>{d}</span></div></li>' for ic, t, d in items)
+    return f"""<section class="section section--ink">
+  <div class="container">
+    {section_head("Ubicación", "¿Dónde es la experiencia rally <span class='outline'>cerca de Madrid?</span>")}
+    <div class="book-info reveal"><ul class="book-info__list">{li}</ul>
+      <a class="book-info__wa" href="{MAPS_HITO}" target="_blank" rel="noopener">{I['pin']} Ver el Circuito Liebre Racing - El Hito en Google Maps</a></div>
+  </div>
+</section>"""
+
+
+def course_ld(slug, eds):
+    """Course + CourseInstance: el curso de rally como formación, con sus turnos y precio."""
+    ev = EVENTS[slug]
+    url = f"{SITE}/{slug}.html"
+    inst = [{"@type": "CourseInstance", "courseMode": "Onsite", "name": f'{ed_date(e, False)} · turno de {e.get("turno", "").lower()}',
+             "startDate": e["fecha"], "endDate": e["fecha"], "courseWorkload": "PT4H",
+             "location": {"@type": "Place", "name": "Circuito Liebre Racing - El Hito",
+                          "address": {"@type": "PostalAddress", "addressLocality": "El Hito", "addressRegion": "Cuenca", "addressCountry": "ES"}},
+             "offers": {"@type": "Offer", "price": str(e.get("precio") or 0), "priceCurrency": "EUR", "category": "Paid", "url": url + "#fechas",
+                        "availability": "https://schema.org/SoldOut" if e.get("estado") == "Completa" else "https://schema.org/LimitedAvailability"}}
+            for e in eds]
+    return {"@context": "https://schema.org", "@type": "Course", "@id": url + "#curso", "name": "Experiencia rally: curso de conducción de rally en tierra",
+            "alternateName": ["Rally Experience", "Curso de rally en tierra", "Curso de pilotaje de rally"], "url": url,
+            "description": "Curso práctico de conducción de rally sobre tierra de 4 horas en el Circuito Liebre Racing - El Hito (Cuenca), a 1 hora de Madrid: "
+                           "cambios de peso, freno con pie izquierdo y control del sobreviraje con coches de tracción delantera y de propulsión trasera, monitor en pista y grupos reducidos.",
+            "provider": {"@id": SITE + "/#organizacion"}, "inLanguage": "es", "image": [img_url(ev["hero"])],
+            "teaches": ["Cambios de peso", "Freno con pie izquierdo", "Conducción en tierra con propulsión trasera", "Control del sobreviraje", "Trazada en circuito de tierra"],
+            "educationalLevel": "Iniciación", "isAccessibleForFree": False,
+            "offers": {"@type": "Offer", "price": str(eds[0].get("precio") or 299) if eds else "299", "priceCurrency": "EUR", "category": "Paid", "url": url + "#fechas"},
+            **({"hasCourseInstance": inst} if inst else {})}
 
 
 def event_cta(html, eds):
@@ -1962,12 +2043,12 @@ def experiencias():
     lds += [event_ld(e) for e in eds]
     html = head("Experiencias de rally | Deyscom Motorsport", "Experiencias de conducción de rally sobre tierra con Deyscom Motorsport.",
                 "experiencias", "las experiencias de rally", "bmw-e36-rally-tierra-contraluz-deyscom", lds,
-                "experiencia rally, conducir coche de rally, curso de pilotaje, curso conducción tierra, regalo experiencia motor, Circuito El Hito") + header("experiencias")
+                "experiencia rally, conducir coche de rally, curso de pilotaje, curso conducción tierra, regalo experiencia motor, Circuito Liebre Racing - El Hito") + header("experiencias")
     html += hero("Experiencias", ["Ponte", "<span class='pink'>al volante</span>", "<span class='outline'>de un rally</span>"],
-                 "Rally Experience: 4 horas de rally sobre tierra en el Circuito El Hito (Cuenca) con dos coches de tracción delantera y dos de propulsión trasera. 23 y 24 de enero: sábado por la mañana, sábado por la tarde o domingo por la mañana. También para regalar con fecha abierta. 299 €.",
+                 "Rally Experience: 4 horas de rally sobre tierra en el Circuito Liebre Racing - El Hito (Cuenca) con dos coches de tracción delantera y dos de propulsión trasera. 23 y 24 de enero: sábado por la mañana, sábado por la tarde o domingo por la mañana. También para regalar con fecha abierta. 299 €.",
                  "XP", "bmw-e36-rally-tierra-contraluz-deyscom", ["23 y 24 de enero", "3 turnos", "299 € · también para regalar"], "las experiencias de rally",
                  ("Ver fechas", "#fechas"))
-    html += ticker(["Rally Experience", "Circuito El Hito", "Tracción delantera", "Propulsión trasera", "Tierra", "4 horas"])
+    html += ticker(["Rally Experience", "Circuito Liebre Racing - El Hito", "Tracción delantera", "Propulsión trasera", "Tierra", "4 horas"])
     html += f"""<section class="section" id="experiencias">
   <div class="container">
     {section_head("Elige tu experiencia", "Conduce <span class='outline'>un coche de rally</span>", "4 horas de práctica sobre tierra con instructores especializados.")}
@@ -2011,7 +2092,7 @@ def events_promo():
     days = [str(int(f[8:])) for f in fechas]
     mes = MESES[int(fechas[-1][5:7]) - 1] if fechas else ""
     when = (", ".join(days[:-1]) + " y " + days[-1] + f" de {mes}") if len(days) > 1 else (f"{days[0]} de {mes}" if days else "Próximas fechas")
-    feats = [("cal", when, f"{len(eds)} turnos en el Circuito El Hito (Cuenca): " + ", ".join(f"{DIAS[date(*map(int, e['fecha'].split('-'))).weekday()]} por la {e.get('turno', '').lower()}" for e in eds) + "." if eds else "Circuito El Hito (Cuenca)."),
+    feats = [("cal", when, f"{len(eds)} turnos en el Circuito Liebre Racing - El Hito (Cuenca): " + ", ".join(f"{DIAS[date(*map(int, e['fecha'].split('-'))).weekday()]} por la {e.get('turno', '').lower()}" for e in eds) + "." if eds else "Circuito Liebre Racing - El Hito (Cuenca)."),
              ("gift", "Regálala con fecha abierta", "Quien la recibe elige día y turno cuando quiera."),
              ("car", "4 coches de rally", "Dos de tracción delantera y dos de propulsión trasera, preparados para competir."),
              ("ticket", "299 € por persona", "Grupos reducidos. Si un turno no se completa, te reubicamos en otro.")]
@@ -3141,9 +3222,10 @@ def legal_pages():
 <p>Si eres consumidor, dispones de <strong>14 días naturales</strong> desde la recepción del producto para desistir de la compra sin necesidad de justificación. Comunícanoslo por escrito a <a href="mailto:{EMAIL}">{EMAIL}</a> (puedes usar el modelo de abajo) y devuélvenos el producto sin usar y en su estado original en los 14 días siguientes. Te reembolsaremos el importe, incluidos los gastos de envío estándar, en un máximo de 14 días desde que recibamos tu comunicación, por el mismo medio de pago. Los gastos de devolución corren de tu cuenta. No se admite el desistimiento de productos personalizados.</p>
 <div class="legal-box"><p><strong>Modelo de desistimiento:</strong> «A la atención de DEYSCOM MOTORSPORT, S.L., C/ Canal de Isabel II, 2, Nave 3, 28180 Torrelaguna (Madrid), {EMAIL}: le comunico que desisto de mi contrato de compra del siguiente producto: [producto], pedido el [fecha] / recibido el [fecha]. Nombre, dirección, firma (solo en papel) y fecha.»</p></div>
 <h2>6. Experiencias y cursos</h2>
-<p>Las experiencias y cursos de conducción (como la Rally Experience) son servicios de ocio y formación con fecha determinada, por lo que, conforme al artículo 103.l) del RDL 1/2007, <strong>no les es aplicable el derecho de desistimiento</strong>. Se aplica la siguiente política de cancelación:</p>
+<p>Las experiencias y cursos de conducción (como la Rally Experience o experiencia rally) son servicios de ocio y formación con fecha determinada, por lo que, conforme al artículo 103.l) del RDL 1/2007, <strong>no les es aplicable el derecho de desistimiento</strong>. Se aplica la siguiente política de cancelación:</p>
 <ul>{cancel}</ul>
-<p><strong>Requisitos:</strong> para conducir es necesario ser mayor de edad, tener carnet de conducir en vigor y, en pruebas federadas, la licencia correspondiente (te ayudamos a tramitarla). Debes seguir en todo momento las indicaciones de seguridad del equipo y de la organización. Deyscom podrá excluir de la actividad a quien ponga en riesgo su seguridad o la de terceros. Antes de la experiencia te informaremos de las condiciones de uso del coche, del seguro y, en su caso, de la fianza.</p>
+<p><strong>Carnet de conducir en la Rally Experience (experiencia rally):</strong> no es necesario tener carnet de conducir para realizar el curso, ya que se desarrolla íntegramente en un circuito cerrado, fuera de la vía pública y con monitor.</p>
+<p><strong>Requisitos:</strong> en el resto de actividades de conducción (alquiler de coches de competición y pruebas federadas) es necesario ser mayor de edad, tener carnet de conducir en vigor y, en pruebas federadas, la licencia correspondiente (te ayudamos a tramitarla). En todas las actividades debes seguir en todo momento las indicaciones de seguridad del equipo y de la organización. Deyscom podrá excluir de la actividad a quien ponga en riesgo su seguridad o la de terceros. Antes de la experiencia te informaremos de las condiciones de uso del coche, del seguro y, en su caso, de la fianza.</p>
 <h2>7. Garantía</h2>
 <p>Los productos tienen la garantía legal de conformidad de <strong>3 años</strong> desde la entrega prevista en la normativa de consumo. Si un producto llega dañado o no es conforme, escríbenos y lo sustituiremos, repararemos o reembolsaremos.</p>
 <h2>8. Atención al cliente y reclamaciones</h2>
@@ -3390,7 +3472,7 @@ def rally_promo(slug):
       <div class="promo__body">
         <span class="promo__tag">Rally Experience · Curso de rally en tierra</span>
         <p class="promo__title">Pilota un coche de rally de verdad</p>
-        <p class="promo__meta"><span>{when}</span><span>{I['pin']} Circuito El Hito · a 1 h de Madrid</span></p>
+        <p class="promo__meta"><span>{when}</span><span>{I['pin']} Liebre Racing - El Hito (Cuenca) · a 1 h de Madrid</span></p>
         <div class="promo__btns"><a class="btn btn--sm" href="ds-pilot-course.html" data-promo="reservar" data-from="{slug}">Reservar plaza · {money_eur(price)}</a><a class="btn btn--sm btn--ghost" href="ds-pilot-course.html#regalar" data-promo="regalar" data-from="{slug}">{I['gift']} Regalar</a></div>
       </div>
     </aside>"""
@@ -3920,7 +4002,7 @@ def crm_page():
 def llms_txt():
     return f"""# Deyscom Motorsport
 
-> Taller de motorsport en Torrelaguna (Madrid, España): preparación de coches de competición (rally, slalom, montaña y circuito), restomod y restauración de clásicos y 4x4, pintura y chapa en cabina, banco de potencia, experiencias de conducción de rally sobre tierra (Rally Experience) en el Circuito El Hito (Cuenca).
+> Taller de motorsport en Torrelaguna (Madrid, España): preparación de coches de competición (rally, slalom, montaña y circuito), restomod y restauración de clásicos y 4x4, pintura y chapa en cabina, banco de potencia, experiencias de conducción de rally sobre tierra (Rally Experience) en el Circuito Liebre Racing - El Hito (Cuenca).
 
 - Dirección: C/ Canal de Isabel II, 2, Nave 3, 28180 Torrelaguna (Madrid)
 - Teléfono y WhatsApp: {PHONE_TXT}
@@ -3943,7 +4025,7 @@ Torrelaguna y su entorno (El Molar, Talamanca de Jarama, Uceda, San Agustín del
 - Razón social: DEYSCOM MOTORSPORT, S.L. · CIF B09939471 · sociedad constituida en 2022 · actividad desde 2011 (Deyscom Sport)
 - Texto completo de las páginas principales para modelos de lenguaje: {SITE}/llms-full.txt
 
-## Experiencias de conducción (Circuito El Hito, Cuenca · 299 € por persona · pago con Stripe)
+## Experiencias de conducción (Circuito Liebre Racing - El Hito, Cuenca · 299 € por persona · pago con Stripe)
 """ + "".join(f"- [{e['name']}]({SITE}/{k}.html): {e['lead']} Fechas: " + "; ".join(ed_label(x) for x in editions(k)) + ".\n" for k, e in pub_events().items()) + f"""
 ## Tienda
 - [Tienda]({SITE}/tienda.html): merchandising oficial (camiseta, sudadera, chaqueta, gorra, pegatinas y edición especial El Molar 2026) y coches en venta en Wallapop.
@@ -3971,10 +4053,12 @@ def page_404():
 
 def llms_full(pages):
     """Texto plano de las páginas clave para modelos de lenguaje (llms-full.txt)."""
-    keys = ["index", "competicion", "restomod", "pintura", "banco-de-potencia", "experiencias", *pub_events(), "nosotros", "contacto"] + [pp["slug"] for pp in POSTS]
+    keys = ["index", "competicion", "restomod", "pintura", "banco-de-potencia", *pub_events(), "nosotros", "contacto"] + [pp["slug"] for pp in POSTS]
     out = [llms_txt().strip(), ""]
     for k in keys:
-        html = pages[k]
+        html = pages.get(PUBLIC_SLUG.get(k, k)) or pages.get(k)
+        if not html:
+            continue
         main_html = html.split('<main id="main">', 1)[-1].split("</main>", 1)[0]
         main_html = re.sub(r"(?is)<(script|style|svg|form|picture|noscript)\b.*?</\1>", " ", main_html)
         main_html = re.sub(r"(?i)<(h[1-3])[^>]*>", lambda m: "\n\n" + "#" * int(m.group(1)[1]) + " ", main_html)
@@ -4024,6 +4108,9 @@ def config_js():
     pay = {x["producto"]: x.get("url", "") for x in a.get("enlaces_pago") or [] if x.get("producto")}
     for k in ["ds-copilot-course", "ds-pilot-weekend-circuit", "ds-pilot-weekend-rally", "ds-pilot-weekend-slalom", *PRODUCTS]:
         pay.setdefault(k, "")
+    for k, v in PUBLIC_SLUG.items():  # la experiencia se ve en /experiencia-rally/: mismo enlace de pago
+        if pay.get(k):
+            pay.setdefault(v, pay[k])
     j = lambda v: json.dumps(v, ensure_ascii=False)
     return f"""/* =========================================================
    CONFIGURACIÓN DEYSCOM MOTORSPORT
@@ -4059,6 +4146,15 @@ window.DEYSCOM = {{
 ROOT_FILES = ("favicon.ico", "site.webmanifest", "ediciones.json", "llms.txt", "llms-full.txt", "robots.txt", "sitemap.xml")
 
 
+PUBLIC_SLUG = {"ds-pilot-course": "experiencia-rally", "experiencias": "experiencia-rally"}
+
+
+def public_urls(text):
+    """Enlaces a las direcciones antiguas de la experiencia → /experiencia-rally/ (evita pasar por la redirección 301)."""
+    text = re.sub(r"(?<![a-z0-9-])(ds-pilot-course|experiencias)\.html", lambda m: PUBLIC_SLUG[m.group(1)] + ".html", text)
+    return re.sub(re.escape(SITE) + r"/(ds-pilot-course|experiencias)/", lambda m: f"{SITE}/{PUBLIC_SLUG[m.group(1)]}/", text)
+
+
 def clean_urls(text, names):
     """Direcciones limpias: «restomod.html» → «/restomod/», «index.html» → «/» y rutas de archivos desde la raíz
     («assets/…» → «/assets/…»), para que todo funcione igual desde /restomod/ que desde la portada."""
@@ -4090,7 +4186,7 @@ def main():
     for f in sorted(list((ROOT / "assets/js").glob("*.js")) + list((ROOT / "assets/css").glob("*.css"))):
         hsh.update(f.read_bytes())
     VERSION = hsh.hexdigest()[:10]
-    pages = {"index": home(), "experiencias": experiencias(), "nosotros": nosotros(), "contacto": contacto(), "tienda": tienda()}
+    pages = {"index": home(), "nosotros": nosotros(), "contacto": contacto(), "tienda": tienda()}
     for s in pub_events():
         pages[s] = event_page(s)
     pages["gracias"] = gracias_page()
@@ -4104,16 +4200,21 @@ def main():
     pages["crm"] = crm_page()
     for pp in POSTS:
         pages[pp["slug"]] = blog_post(pp)
-    (ROOT / "llms.txt").write_text(llms_txt(), encoding="utf-8")
+    # Dirección pública de la experiencia: /experiencia-rally/ (la clave interna sigue siendo «ds-pilot-course» para Stripe, CRM y fechas).
+    # /experiencias/ y /ds-pilot-course/ redirigen con 301 (.htaccess).
+    if "ds-pilot-course" in pages:
+        pages[PUBLIC_SLUG["ds-pilot-course"]] = pages.pop("ds-pilot-course")
+    pages = {k: public_urls(v) for k, v in pages.items()}
+    (ROOT / "llms.txt").write_text(public_urls(llms_txt()), encoding="utf-8")
     import admin_config
     admin_config.write(globals(), ROOT)
-    (ROOT / "llms-full.txt").write_text(llms_full(pages), encoding="utf-8")
+    (ROOT / "llms-full.txt").write_text(public_urls(llms_full(pages)), encoding="utf-8")
     (ROOT / "ediciones.json").write_text(json.dumps({"actualizado": TODAY, "ediciones": [ed_public(e) for e in editions(upcoming=False)]},
                                                     ensure_ascii=False, indent=1), encoding="utf-8")
     names = set(pages)
     for f in ("llms.txt", "llms-full.txt", "ediciones.json"):
         (ROOT / f).write_text(clean_urls((ROOT / f).read_text(encoding="utf-8"), names), encoding="utf-8")
-    for old in ("performance", "legal", *RESERVED, *RETIRED_PRODUCTS):  # páginas retiradas o en la recámara
+    for old in ("performance", "legal", "experiencias", "ds-pilot-course", *RESERVED, *RETIRED_PRODUCTS):  # páginas retiradas o en la recámara
         f = ROOT / f"{old}.html"
         if f.exists():
             f.unlink()
@@ -4122,7 +4223,7 @@ def main():
         html = facts_to_bottom(html)
         html = clean_urls(html, names)
         (ROOT / f"{name}.html").write_text(html, encoding="utf-8")
-    prio = {"index": "1.0", "experiencias": "0.9", "experiencia-rally-eurocem": "0.9", "ds-pilot-course": "0.9", "competicion": "0.8", "restomod": "0.8",
+    prio = {"index": "1.0", "experiencia-rally": "0.9", "competicion": "0.8", "restomod": "0.8",
             "pintura": "0.8", "banco-de-potencia": "0.8", "tienda": "0.8", "blog": "0.7"}
     def imgs_of(html):
         found = []
